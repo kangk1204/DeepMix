@@ -281,6 +281,19 @@ class TestEMTRegressor:
         assert aux.ndim == 0
         assert aux.item() >= 0.0
 
+    def test_drop_path_and_layerscale(self):
+        model = EMTRegressor(
+            p=3, k=0, d_model=16, n_heads=2, n_layers=2,
+            drop_path_rate=0.2, layer_scale_init=0.1,
+        )
+        X = torch.randn(8, 3)
+        y = model(X)
+        assert y.shape == (8,)
+
+    def test_invalid_drop_path_raises(self):
+        with pytest.raises(ValueError, match="drop_path_rate"):
+            EMTRegressor(p=3, k=0, d_model=16, n_heads=2, n_layers=1, drop_path_rate=1.0)
+
 
 # ---------------------------------------------------------------------------
 # Training functions
@@ -310,6 +323,7 @@ class TestTraining:
         assert "best_epoch" in result
         assert "best_metric" in result
         assert result["best_epoch"] >= 1
+        assert result["ema_enabled"] is False
 
     def test_train_emt(self):
         model = EMTRegressor(p=3, k=0, d_model=16, n_heads=2, n_layers=1)
@@ -324,6 +338,22 @@ class TestTraining:
             cfg=cfg, patience=10,
         )
         assert result["best_epoch"] >= 1
+
+    def test_train_with_ema(self):
+        model = EMTRegressor(p=3, k=0, d_model=16, n_heads=2, n_layers=1)
+        X = np.random.randn(60, 3).astype(np.float32)
+        y = X @ np.array([0.8, -0.4, 0.2]) + np.random.randn(60).astype(np.float32) * 0.1
+        cfg = TrainConfig(epochs=8, lr=1e-3, batch_size=32, device="cpu", ema_decay=0.99)
+        result = train_deepmix_early_stopping(
+            model,
+            X_train=X[:45], C_train=None, y_train=y[:45],
+            X_val=X[45:], C_val=None, y_val=y[45:],
+            sample_weight_train=None, sample_weight_val=None,
+            cfg=cfg, patience=4,
+        )
+        assert result["best_epoch"] >= 1
+        assert result["ema_enabled"] is True
+        assert result["best_source"] in ("model", "ema")
 
     def test_grad_weights(self):
         model = DeepMixRegressor(p=3, k=0, hidden_dim=16)
@@ -347,3 +377,19 @@ class TestResolveDevice:
     def test_empty(self):
         dev = _resolve_device("")
         assert dev in ("cpu", "mps", "cuda")
+
+    def test_auto_prefers_cuda_when_available(self, monkeypatch):
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+        monkeypatch.setattr(torch.backends.mps, "is_built", lambda: True)
+        assert _resolve_device("auto") == "cuda"
+
+    def test_cuda_falls_back_to_cpu_when_unavailable(self, monkeypatch):
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+        assert _resolve_device("cuda") == "cpu"
+        assert _resolve_device("cuda:0") == "cpu"
+
+    def test_cuda_respects_explicit_index_when_available(self, monkeypatch):
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        assert _resolve_device("cuda") == "cuda"
+        assert _resolve_device("cuda:1") == "cuda:1"

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import importlib.util
+import os
 import platform
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +25,209 @@ def _module_available(name: str) -> bool:
     return importlib.util.find_spec(str(name)) is not None
 
 
-def _doctor_report() -> dict[str, object]:
+_OFFICIAL_R_BASELINE_PACKAGES = ("qgcomp", "gWQS", "bkmr")
+
+
+def _resolve_r_libs_user(path_like: str | None) -> str | None:
+    if path_like is None:
+        return None
+    s = str(path_like).strip()
+    if not s:
+        return None
+    return str(Path(s).expanduser())
+
+
+def _pick_r_libs_user(cli_value: str | None) -> str | None:
+    explicit = _resolve_r_libs_user(cli_value)
+    if explicit is not None:
+        return explicit
+    from_env = _resolve_r_libs_user(os.environ.get("R_LIBS_USER"))
+    if from_env is not None:
+        return from_env
+    local_default = Path.home() / ".deepmix_r_lib"
+    if local_default.exists():
+        return str(local_default)
+    return None
+
+
+def _r_package_status(
+    *,
+    rscript_bin: str,
+    packages: tuple[str, ...],
+    r_libs_user: str | None,
+) -> dict[str, object]:
+    script = r"""
+args <- commandArgs(trailingOnly=TRUE)
+out_pkg <- args[[1]]
+out_lib <- args[[2]]
+pkg_csv <- args[[3]]
+pkgs <- strsplit(pkg_csv, ",", fixed=TRUE)[[1]]
+rows <- data.frame(package=character(), installed=logical(), version=character(), stringsAsFactors=FALSE)
+for (p in pkgs) {
+  ok <- requireNamespace(p, quietly=TRUE)
+  ver <- if (ok) as.character(utils::packageVersion(p)) else ""
+  rows <- rbind(rows, data.frame(package=p, installed=ok, version=ver, stringsAsFactors=FALSE))
+}
+write.csv(rows, out_pkg, row.names=FALSE)
+writeLines(.libPaths(), out_lib)
+"""
+    with tempfile.TemporaryDirectory(prefix="deepmix_r_doctor_") as td:
+        td_path = Path(td)
+        script_path = td_path / "check_packages.R"
+        pkg_path = td_path / "packages.csv"
+        lib_path = td_path / "libpaths.txt"
+        script_path.write_text(script, encoding="utf-8")
+
+        env = os.environ.copy()
+        if r_libs_user:
+            env["R_LIBS_USER"] = str(r_libs_user)
+
+        proc = subprocess.run(
+            [
+                str(rscript_bin),
+                str(script_path),
+                str(pkg_path),
+                str(lib_path),
+                ",".join(packages),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+            env=env,
+        )
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or "").strip()
+            return {
+                "checked": True,
+                "ok": False,
+                "error": detail,
+                "r_libs_user": ("" if r_libs_user is None else str(r_libs_user)),
+                "packages": [],
+                "libpaths": [],
+            }
+
+        records: list[dict[str, object]] = []
+        with pkg_path.open("r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                name = str(row.get("package", "")).strip()
+                installed_str = str(row.get("installed", "")).strip().lower()
+                installed = installed_str in {"true", "t", "1"}
+                version = str(row.get("version", "")).strip()
+                records.append(
+                    {
+                        "package": name,
+                        "installed": bool(installed),
+                        "version": version,
+                    }
+                )
+
+        libpaths = [ln.strip() for ln in lib_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        all_ok = all(bool(r.get("installed", False)) for r in records) if records else False
+        return {
+            "checked": True,
+            "ok": bool(all_ok),
+            "error": "",
+            "r_libs_user": ("" if r_libs_user is None else str(r_libs_user)),
+            "packages": records,
+            "libpaths": libpaths,
+        }
+
+
+def _install_r_baselines(
+    *,
+    rscript_bin: str,
+    packages: tuple[str, ...],
+    cran_mirror: str,
+    r_libs_user: str | None,
+) -> dict[str, object]:
+    script = r"""
+args <- commandArgs(trailingOnly=TRUE)
+lib_target <- args[[1]]
+cran <- args[[2]]
+pkg_csv <- args[[3]]
+out_path <- args[[4]]
+pkgs <- strsplit(pkg_csv, ",", fixed=TRUE)[[1]]
+if (nzchar(lib_target)) {
+  dir.create(lib_target, recursive=TRUE, showWarnings=FALSE)
+  lib_target_norm <- normalizePath(lib_target, winslash="/", mustWork=FALSE)
+  .libPaths(unique(c(lib_target_norm, .libPaths())))
+}
+missing_before <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)]
+if (length(missing_before) > 0) {
+  utils::install.packages(missing_before, repos=cran)
+}
+missing_after <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)]
+installed_after <- pkgs[vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)]
+write.csv(data.frame(package=installed_after, stringsAsFactors=FALSE), out_path, row.names=FALSE)
+if (length(missing_after) > 0) {
+  stop(paste("Still missing after install:", paste(missing_after, collapse=", ")))
+}
+"""
+    if r_libs_user is None:
+        r_libs_user = str(Path.home() / ".deepmix_r_lib")
+
+    with tempfile.TemporaryDirectory(prefix="deepmix_r_install_") as td:
+        td_path = Path(td)
+        script_path = td_path / "install_packages.R"
+        out_path = td_path / "installed.csv"
+        script_path.write_text(script, encoding="utf-8")
+
+        env = os.environ.copy()
+        env["R_LIBS_USER"] = str(r_libs_user)
+
+        try:
+            proc = subprocess.run(
+                [
+                    str(rscript_bin),
+                    str(script_path),
+                    str(r_libs_user),
+                    str(cran_mirror),
+                    ",".join(packages),
+                    str(out_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                env=env,
+            )
+        except Exception as e:  # pragma: no cover
+            return {
+                "attempted": True,
+                "ok": False,
+                "r_libs_user": str(r_libs_user),
+                "cran_mirror": str(cran_mirror),
+                "requested_packages": list(packages),
+                "installed_packages": [],
+                "detail": str(e),
+            }
+
+        installed_pkgs: list[str] = []
+        if out_path.exists():
+            with out_path.open("r", encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    nm = str(row.get("package", "")).strip()
+                    if nm:
+                        installed_pkgs.append(nm)
+
+        detail = (proc.stderr or proc.stdout or "").strip()
+        return {
+            "attempted": True,
+            "ok": proc.returncode == 0,
+            "r_libs_user": str(r_libs_user),
+            "cran_mirror": str(cran_mirror),
+            "requested_packages": list(packages),
+            "installed_packages": installed_pkgs,
+            "detail": detail,
+        }
+
+
+def _doctor_report(
+    *,
+    rscript_bin: str = "Rscript",
+    r_libs_user: str | None = None,
+    check_r_baselines: bool = True,
+    packages: tuple[str, ...] = _OFFICIAL_R_BASELINE_PACKAGES,
+) -> dict[str, object]:
     core = {
         "python": {
             "version": str(sys.version).split()[0],
@@ -46,7 +251,7 @@ def _doctor_report() -> dict[str, object]:
     rscript_msg = ""
     try:
         proc = subprocess.run(
-            ["Rscript", "--version"],
+            [str(rscript_bin), "--version"],
             capture_output=True,
             text=True,
             check=False,
@@ -61,7 +266,23 @@ def _doctor_report() -> dict[str, object]:
     core["rscript"] = {
         "available": bool(rscript_ok),
         "detail": str(rscript_msg),
+        "bin": str(rscript_bin),
     }
+    if check_r_baselines and rscript_ok:
+        core["r_baselines"] = _r_package_status(
+            rscript_bin=str(rscript_bin),
+            packages=tuple(str(x) for x in packages),
+            r_libs_user=_resolve_r_libs_user(r_libs_user),
+        )
+    elif check_r_baselines:
+        core["r_baselines"] = {
+            "checked": False,
+            "ok": False,
+            "error": "Rscript not available",
+            "r_libs_user": ("" if r_libs_user is None else str(r_libs_user)),
+            "packages": [],
+            "libpaths": [],
+        }
     return core
 
 
@@ -171,6 +392,9 @@ def _apply_gaussian_preset(ns: argparse.Namespace) -> None:
             ns.emt_quantile_bins = max(int(ns.emt_quantile_bins), 8)
             ns.emt_use_vsn = True
             ns.emt_use_cnn_stem = True
+            ns.emt_drop_path_rate = max(float(getattr(ns, "emt_drop_path_rate", 0.0)), 0.06)
+            ns.emt_layer_scale_init = min(float(getattr(ns, "emt_layer_scale_init", 1.0)), 0.2)
+            ns.deepmix_ema_decay = max(float(getattr(ns, "deepmix_ema_decay", 0.0)), 0.997)
             ns.interactions = True
         elif p >= 40:
             ns.hidden_dim = max(int(ns.hidden_dim), 128)
@@ -179,6 +403,9 @@ def _apply_gaussian_preset(ns: argparse.Namespace) -> None:
             ns.batch_size = max(int(ns.batch_size), 512)
             ns.emt_quantile_bins = max(int(ns.emt_quantile_bins), 6)
             ns.emt_use_vsn = True
+            ns.emt_drop_path_rate = max(float(getattr(ns, "emt_drop_path_rate", 0.0)), 0.04)
+            ns.emt_layer_scale_init = min(float(getattr(ns, "emt_layer_scale_init", 1.0)), 0.2)
+            ns.deepmix_ema_decay = max(float(getattr(ns, "deepmix_ema_decay", 0.0)), 0.996)
             ns.interactions = True
 
     if preset == "none":
@@ -197,6 +424,9 @@ def _apply_gaussian_preset(ns: argparse.Namespace) -> None:
         ns.emt_quantile_bins = max(int(ns.emt_quantile_bins), 6)
         ns.emt_use_vsn = True
         ns.emt_use_cnn_stem = True
+        ns.emt_drop_path_rate = max(float(getattr(ns, "emt_drop_path_rate", 0.0)), 0.05)
+        ns.emt_layer_scale_init = min(float(getattr(ns, "emt_layer_scale_init", 1.0)), 0.15)
+        ns.deepmix_ema_decay = max(float(getattr(ns, "deepmix_ema_decay", 0.0)), 0.997)
         ns.interactions = True
         return
 
@@ -210,6 +440,9 @@ def _apply_gaussian_preset(ns: argparse.Namespace) -> None:
         ns.emt_use_vsn = True
         ns.emt_use_cnn_stem = True
         ns.emt_use_cross_attention = True
+        ns.emt_drop_path_rate = max(float(getattr(ns, "emt_drop_path_rate", 0.0)), 0.08)
+        ns.emt_layer_scale_init = min(float(getattr(ns, "emt_layer_scale_init", 1.0)), 0.1)
+        ns.deepmix_ema_decay = max(float(getattr(ns, "deepmix_ema_decay", 0.0)), 0.998)
         ns.interactions = True
         return
 
@@ -223,6 +456,9 @@ def _apply_gaussian_preset(ns: argparse.Namespace) -> None:
         ns.emt_use_vsn = True
         ns.emt_attention_l1 = max(float(ns.emt_attention_l1), 1e-3)
         ns.emt_gate_l1 = max(float(ns.emt_gate_l1), 5e-4)
+        ns.emt_drop_path_rate = max(float(getattr(ns, "emt_drop_path_rate", 0.0)), 0.03)
+        ns.emt_layer_scale_init = min(float(getattr(ns, "emt_layer_scale_init", 1.0)), 0.2)
+        ns.deepmix_ema_decay = max(float(getattr(ns, "deepmix_ema_decay", 0.0)), 0.996)
         ns.include_shap = True
         ns.interactions = True
 
@@ -233,6 +469,22 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_doc = sub.add_parser("doctor", help="Check environment and optional dependencies")
     p_doc.add_argument("--json", action="store_true", help="Print doctor report as JSON")
+    p_doc.add_argument("--rscript-bin", default="Rscript", help="Rscript executable path")
+    p_doc.add_argument(
+        "--r-libs-user",
+        default=None,
+        help="Optional R user library path for baseline package check/install (recommended: ~/.deepmix_r_lib)",
+    )
+    p_doc.add_argument(
+        "--install-r-baselines",
+        action="store_true",
+        help="Install official R baseline packages (qgcomp, gWQS, bkmr)",
+    )
+    p_doc.add_argument(
+        "--cran-mirror",
+        default="https://cloud.r-project.org",
+        help="CRAN mirror URL for R package installation",
+    )
 
     # deepmix data ...
     p_data = sub.add_parser("data", help="Data utilities")
@@ -423,10 +675,189 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_eval_core_batch.add_argument("--seed", type=int, default=0, help="Base random seed")
     p_eval_core_batch.add_argument("--epochs", type=int, default=260, help="Training epochs per case")
-    p_eval_core_batch.add_argument("--device", default="auto", help='Torch device: "auto", "cpu", "mps"')
+    p_eval_core_batch.add_argument("--device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
     p_eval_core_batch.add_argument("--max-cases", type=int, default=None, help="Optional max number of cases")
     p_eval_core_batch.add_argument("--include-shap", action="store_true", help="Enable SHAP in per-case reports")
     p_eval_core_batch.add_argument("--json", action="store_true", help="Print summary JSON to stdout")
+
+    p_eval_mix = sub_eval.add_parser(
+        "mixture-benchmark",
+        help="Unified simulation benchmark for LM/LMI/NM/NMI scenarios across mixture methods",
+    )
+    p_eval_mix.add_argument(
+        "--scenarios",
+        nargs="*",
+        default=["LM", "LMI", "NM", "NMI"],
+        help="Scenario set from {LM, LMI, NM, NMI}",
+    )
+    p_eval_mix.add_argument("--n-values", nargs="*", type=int, default=[100, 250, 500, 1000], help="Sample sizes")
+    p_eval_mix.add_argument("--p-values", nargs="*", type=int, default=[5, 10, 15, 20], help="Exposure dimensions")
+    p_eval_mix.add_argument(
+        "--rho-values",
+        nargs="*",
+        type=float,
+        default=[0.0, 0.3, 0.5, 0.75],
+        help="Exposure correlation levels (Toeplitz)",
+    )
+    p_eval_mix.add_argument("--replications", type=int, default=20, help="Replications per (scenario,n,p,rho)")
+    p_eval_mix.add_argument("--k", type=int, default=3, help="Number of confounders")
+    p_eval_mix.add_argument("--noise-sd", type=float, default=1.0, help="Outcome noise standard deviation")
+    p_eval_mix.add_argument("--test-frac", type=float, default=0.2, help="Test fraction")
+    p_eval_mix.add_argument(
+        "--counteracting-effects",
+        action="store_true",
+        help="Use bidirectional/counteracting linear effects in LM/LMI scenarios",
+    )
+    p_eval_mix.add_argument("--q-bins", type=int, default=4, help="Quantile bins for qgcomp/WQS")
+    p_eval_mix.add_argument(
+        "--qgcomp-backend",
+        choices=["simplified", "official_r"],
+        default="simplified",
+        help="qgcomp backend for benchmark",
+    )
+    p_eval_mix.add_argument("--qgcomp-rscript-bin", default="Rscript", help="Rscript executable for qgcomp official backend")
+    p_eval_mix.add_argument(
+        "--wqs-backend",
+        choices=["simplified", "official_r"],
+        default="simplified",
+        help="WQS backend for benchmark",
+    )
+    p_eval_mix.add_argument("--wqs-official-b", type=int, default=100, help="Bootstrap count for gWQS official backend")
+    p_eval_mix.add_argument(
+        "--wqs-official-validation",
+        type=float,
+        default=0.4,
+        help="Validation split ratio for gWQS official backend",
+    )
+    p_eval_mix.add_argument("--wqs-official-rh", type=int, default=1, help="Repeated holdouts for gWQS official backend")
+    p_eval_mix.add_argument("--wqs-rscript-bin", default="Rscript", help="Rscript executable for WQS official backend")
+    p_eval_mix.add_argument(
+        "--deepmix-arch",
+        choices=["imn", "emt", "auto_dual"],
+        default="auto_dual",
+        help="DeepMix architecture for benchmark",
+    )
+    p_eval_mix.add_argument("--deepmix-epochs", type=int, default=120, help="DeepMix epochs")
+    p_eval_mix.add_argument("--deepmix-hidden-dim", type=int, default=64, help="DeepMix hidden dimension")
+    p_eval_mix.add_argument("--deepmix-lr", type=float, default=8e-4, help="DeepMix learning rate")
+    p_eval_mix.add_argument("--deepmix-batch-size", type=int, default=256, help="DeepMix batch size")
+    p_eval_mix.add_argument("--deepmix-weight-decay", type=float, default=1e-6, help="DeepMix weight decay")
+    p_eval_mix.add_argument("--deepmix-patience", type=int, default=20, help="Early stopping patience for DeepMix")
+    p_eval_mix.add_argument("--deepmix-min-delta", type=float, default=0.0, help="Minimum validation improvement for DeepMix early stopping")
+    p_eval_mix.add_argument("--deepmix-device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
+    p_eval_mix.add_argument("--include-elastic-net", action="store_true", help="Include Elastic Net baseline (requires scikit-learn)")
+    p_eval_mix.add_argument("--include-super-learner", action="store_true", help="Include Super Learner proxy baseline (OOF stacking over classical learners)")
+    p_eval_mix.add_argument("--super-learner-folds", type=int, default=5, help="OOF folds for Super Learner proxy")
+    p_eval_mix.add_argument("--super-learner-alpha", type=float, default=1.0, help="Ridge alpha for Super Learner meta-learner")
+    p_eval_mix.add_argument("--include-bkmr", action="store_true", help="Include BKMR baseline (R bkmr package)")
+    p_eval_mix.add_argument("--bkmr-iter", type=int, default=300, help="BKMR iterations")
+    p_eval_mix.add_argument("--bkmr-train-max-n", type=int, default=800, help="BKMR max train n")
+    p_eval_mix.add_argument("--bkmr-sel-start", type=int, default=None, help="BKMR posterior start")
+    p_eval_mix.add_argument("--bkmr-sel-step", type=int, default=10, help="BKMR thinning step")
+    p_eval_mix.add_argument("--bkmr-rscript-bin", default="Rscript", help="Rscript executable for BKMR")
+    p_eval_mix.add_argument("--include-bart", action="store_true", help="Include BART baseline via R dbarts package")
+    p_eval_mix.add_argument("--bart-n-trees", type=int, default=200, help="BART number of trees")
+    p_eval_mix.add_argument("--bart-n-skip", type=int, default=200, help="BART burn-in draws")
+    p_eval_mix.add_argument("--bart-n-post", type=int, default=600, help="BART posterior draws")
+    p_eval_mix.add_argument("--bart-keep-every", type=int, default=1, help="BART thinning keep interval")
+    p_eval_mix.add_argument("--bart-rscript-bin", default="Rscript", help="Rscript executable for BART baseline")
+    p_eval_mix.add_argument(
+        "--optional-baseline-fail-fast",
+        action="store_true",
+        help="Fail immediately if optional baselines (BKMR/BART/Super Learner) error",
+    )
+    p_eval_mix.add_argument(
+        "--out",
+        type=Path,
+        default=Path("reports") / "mixture_benchmark" / "benchmark_report.json",
+        help="Output JSON report path",
+    )
+    p_eval_mix.add_argument("--json", action="store_true", help="Print summary JSON to stdout")
+
+    p_eval_full = sub_eval.add_parser(
+        "full-benchmark-profile",
+        help="Run paper-oriented full benchmark profile (simulation + type1 + scalability + optional NHANES/NIEHS)",
+    )
+    p_eval_full.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("reports") / "full_benchmark_profile",
+        help="Output directory for profile artifacts",
+    )
+    p_eval_full.add_argument("--seed", type=int, default=0, help="Base random seed")
+    p_eval_full.add_argument("--deepmix-device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
+    p_eval_full.add_argument("--no-unified-sim", action="store_true", help="Skip unified LM/LMI/NM/NMI simulation benchmark")
+    p_eval_full.add_argument("--no-type1", action="store_true", help="Skip Type I error simulation")
+    p_eval_full.add_argument("--no-scalability", action="store_true", help="Skip high-dimensional scalability simulation")
+    p_eval_full.add_argument("--run-nhanes-core", action="store_true", help="Run NHANES core compare batch section")
+    p_eval_full.add_argument("--nhanes-run-dir", type=Path, default=None, help="Optional explicit stage26 run directory")
+    p_eval_full.add_argument(
+        "--nhanes-base-dir",
+        type=Path,
+        default=Path("reports") / "paper_eval" / "stage26_runs",
+        help="Base dir for NHANES stage26 runs",
+    )
+    p_eval_full.add_argument(
+        "--niehs-cases-json",
+        type=Path,
+        default=None,
+        help="Optional NIEHS case-spec JSON path. Each case needs: data_path,outcome,exposures[,confounders,entity_id_col,name]",
+    )
+    p_eval_full.add_argument("--unified-replications", type=int, default=20, help="Replications per unified simulation cell")
+    p_eval_full.add_argument(
+        "--unified-scenarios",
+        nargs="*",
+        default=["LM", "LMI", "NM", "NMI"],
+        help="Scenario set from {LM, LMI, NM, NMI} for unified simulation",
+    )
+    p_eval_full.add_argument("--unified-n-values", nargs="*", type=int, default=[100, 250, 500, 1000], help="Sample sizes for unified simulation")
+    p_eval_full.add_argument("--unified-p-values", nargs="*", type=int, default=[5, 10, 15, 20], help="Exposure dimensions for unified simulation")
+    p_eval_full.add_argument("--unified-rho-values", nargs="*", type=float, default=[0.3, 0.75], help="Correlation levels for unified simulation")
+    p_eval_full.add_argument("--unified-k", type=int, default=3, help="Number of confounders in unified simulation")
+    p_eval_full.add_argument("--unified-noise-sd", type=float, default=1.0, help="Noise SD in unified simulation")
+    p_eval_full.add_argument("--unified-test-frac", type=float, default=0.2, help="Test fraction in unified simulation")
+    p_eval_full.add_argument(
+        "--unified-deepmix-arch",
+        choices=["imn", "emt", "auto_dual"],
+        default="auto_dual",
+        help="DeepMix architecture for unified simulation (auto_dual trains IMN+EMT and selects by validation)",
+    )
+    p_eval_full.add_argument("--unified-deepmix-epochs", type=int, default=120, help="DeepMix epochs in unified simulation")
+    p_eval_full.add_argument("--unified-deepmix-hidden-dim", type=int, default=64, help="DeepMix hidden dim in unified simulation")
+    p_eval_full.add_argument("--unified-deepmix-patience", type=int, default=20, help="DeepMix early stopping patience in unified simulation")
+    p_eval_full.add_argument("--unified-deepmix-min-delta", type=float, default=0.0, help="DeepMix early stopping min-delta in unified simulation")
+    p_eval_full.add_argument("--unified-verbose", action="store_true", help="Print per-cell progress logs for unified simulation")
+    p_eval_full.add_argument("--type1-replications", type=int, default=200, help="Replications for Type I simulation")
+    p_eval_full.add_argument("--scalability-seeds", type=int, default=5, help="Seed count for scalability simulation")
+    p_eval_full.add_argument(
+        "--qgcomp-backend",
+        choices=["simplified", "official_r"],
+        default="official_r",
+        help="qgcomp backend for unified simulation section",
+    )
+    p_eval_full.add_argument("--qgcomp-rscript-bin", default="Rscript", help="Rscript executable for qgcomp official backend")
+    p_eval_full.add_argument(
+        "--wqs-backend",
+        choices=["simplified", "official_r"],
+        default="official_r",
+        help="WQS backend for unified simulation section",
+    )
+    p_eval_full.add_argument("--wqs-official-b", type=int, default=100, help="Bootstrap count for gWQS official backend")
+    p_eval_full.add_argument(
+        "--wqs-official-validation",
+        type=float,
+        default=0.4,
+        help="Validation split ratio for gWQS official backend",
+    )
+    p_eval_full.add_argument("--wqs-official-rh", type=int, default=1, help="Repeated holdouts for gWQS official backend")
+    p_eval_full.add_argument("--wqs-rscript-bin", default="Rscript", help="Rscript executable for WQS official backend")
+    p_eval_full.add_argument("--include-bkmr", action="store_true", help="Enable BKMR in unified simulation and NIEHS section")
+    p_eval_full.add_argument("--bkmr-iter", type=int, default=300, help="BKMR iterations in unified simulation")
+    p_eval_full.add_argument("--bkmr-train-max-n", type=int, default=800, help="BKMR max train n in unified simulation")
+    p_eval_full.add_argument("--include-bart", action="store_true", help="Enable BART in unified simulation")
+    p_eval_full.add_argument("--include-elastic-net", action="store_true", help="Enable Elastic Net in unified simulation")
+    p_eval_full.add_argument("--include-super-learner", action="store_true", help="Enable Super Learner proxy in unified simulation")
+    p_eval_full.add_argument("--json", action="store_true", help="Print profile summary JSON to stdout")
 
     # deepmix poc ...
     p_poc = sub.add_parser("poc", help="Proof-of-concept runners")
@@ -447,7 +878,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_s1.add_argument(
         "--device",
         default="auto",
-        help='Torch device: "auto", "cpu", "mps" (if available)',
+        help='Torch device: "auto", "cuda[:index]", "mps", "cpu" (if available)',
     )
     p_s1.add_argument("--out", type=Path, default=None, help="Optional output JSON report path")
     p_s1.add_argument("--json", action="store_true", help="Print report JSON to stdout")
@@ -467,7 +898,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_s3.add_argument(
         "--device",
         default="auto",
-        help='Torch device: "auto", "cpu", "mps" (if available)',
+        help='Torch device: "auto", "cuda[:index]", "mps", "cpu" (if available)',
     )
     p_s3.add_argument("--out", type=Path, default=None, help="Optional output JSON report path")
     p_s3.add_argument("--json", action="store_true", help="Print report JSON to stdout")
@@ -488,7 +919,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_s4.add_argument(
         "--device",
         default="auto",
-        help='Torch device: "auto", "cpu", "mps" (if available)',
+        help='Torch device: "auto", "cuda[:index]", "mps", "cpu" (if available)',
     )
     p_s4.add_argument("--out", type=Path, default=None, help="Optional output JSON report path")
     p_s4.add_argument("--json", action="store_true", help="Print report JSON to stdout")
@@ -532,6 +963,26 @@ def _build_parser() -> argparse.ArgumentParser:
     p_fit_g.add_argument("--tf-layers", type=int, default=2, help="EMT transformer blocks")
     p_fit_g.add_argument("--tf-ff-mult", type=float, default=2.0, help="EMT FFN expansion multiplier")
     p_fit_g.add_argument("--tf-dropout", type=float, default=0.1, help="EMT dropout")
+    p_fit_g.add_argument("--emt-drop-path-rate", type=float, default=0.0, help="EMT stochastic-depth drop-path rate in [0,1)")
+    p_fit_g.add_argument("--emt-layer-scale-init", type=float, default=1.0, help="EMT LayerScale init (<=1; 1 keeps standard residual scale)")
+    p_fit_g.add_argument("--deepmix-ema-decay", type=float, default=0.0, help="EMA decay for model weights during training (0 disables)")
+    p_fit_g.add_argument("--deepmix-ensemble-members", type=int, default=1, help="Number of independently seeded DeepMix members (>=1)")
+    p_fit_g.add_argument("--deepmix-ensemble-seed-step", type=int, default=17, help="Seed increment between DeepMix ensemble members")
+    p_fit_g.add_argument("--deepmix-model-soup", action="store_true", help="Enable parameter-averaged model soup across DeepMix ensemble members")
+    p_fit_g.add_argument("--stacking-enable", action="store_true", help="Enable leakage-safe OOF stacking meta-model over baselines (and optional DeepMix)")
+    p_fit_g.add_argument("--stacking-folds", type=int, default=5, help="Number of OOF folds for stacking (>=2)")
+    p_fit_g.add_argument("--stacking-meta-alpha", type=float, default=1.0, help="Ridge alpha for stacking meta-model (>=0)")
+    p_fit_g.add_argument("--stacking-deepmix-epochs", type=int, default=None, help="Optional epochs for fold-local DeepMix in stacking")
+    p_fit_g.add_argument("--stacking-no-deepmix", action="store_true", help="Exclude DeepMix from stacking base learners (use OLS/qgcomp/WQS only)")
+    p_fit_g.add_argument("--entity-id-col", default=None, help="Optional entity/subject identifier for group-aware split and leakage guard")
+    p_fit_g.add_argument("--strict-no-leakage", action="store_true", help="Fail fast when leakage-safe split/stacking constraints cannot be satisfied")
+    p_fit_g.add_argument("--external-pretrain-paths", nargs="*", type=Path, default=None, help="Optional external datasets for additional pretraining pool")
+    p_fit_g.add_argument(
+        "--external-pretrain-val-frac",
+        type=float,
+        default=0.1,
+        help="Validation fraction for external pretraining pool split in (0,1)",
+    )
     p_fit_g.add_argument("--emt-quantile-bins", type=int, default=1, help="EMT quantile tokenizer bins (>=1, 1 disables binning)")
     p_fit_g.add_argument("--emt-use-vsn", action="store_true", help="Enable EMT variable selection gating network")
     p_fit_g.add_argument("--emt-vsn-hidden", type=int, default=32, help="EMT VSN hidden width")
@@ -552,7 +1003,42 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=["auto", "positive", "negative"],
         help="WQS mixture direction",
     )
-    p_fit_g.add_argument("--device", default="auto", help='Torch device: "auto", "cpu", "mps"')
+    p_fit_g.add_argument(
+        "--qgcomp-backend",
+        default="simplified",
+        choices=["simplified", "official_r"],
+        help="qgcomp backend: internal simplified baseline or official R qgcomp package",
+    )
+    p_fit_g.add_argument(
+        "--qgcomp-rscript-bin",
+        default="Rscript",
+        help="Rscript executable path for qgcomp official backend",
+    )
+    p_fit_g.add_argument(
+        "--wqs-backend",
+        default="simplified",
+        choices=["simplified", "official_r"],
+        help="WQS backend: internal simplified baseline or official R gWQS package",
+    )
+    p_fit_g.add_argument(
+        "--wqs-rscript-bin",
+        default="Rscript",
+        help="Rscript executable path for WQS official backend",
+    )
+    p_fit_g.add_argument("--wqs-official-b", type=int, default=100, help="gWQS bootstrap iterations (official backend)")
+    p_fit_g.add_argument(
+        "--wqs-official-validation",
+        type=float,
+        default=0.6,
+        help="gWQS validation split fraction in (0,1) (official backend)",
+    )
+    p_fit_g.add_argument("--wqs-official-rh", type=int, default=1, help="gWQS repeated holdout count (official backend)")
+    p_fit_g.add_argument(
+        "--official-baseline-fail-fast",
+        action="store_true",
+        help="Fail immediately if official qgcomp/WQS backend execution fails",
+    )
+    p_fit_g.add_argument("--device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
     p_fit_g.add_argument("--optuna", action="store_true", help="Enable Optuna hyperparameter tuning with k-fold CV")
     p_fit_g.add_argument("--optuna-trials", type=int, default=15, help="Number of Optuna trials")
     p_fit_g.add_argument("--optuna-cv-folds", type=int, default=5, help="CV folds for Optuna objective")
@@ -754,13 +1240,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p_fit_b.add_argument("--seed", type=int, default=0, help="Random seed")
     p_fit_b.add_argument("--epochs", type=int, default=260, help="Training epochs")
     p_fit_b.add_argument("--test-frac", type=float, default=0.2, help="Test fraction")
-    p_fit_b.add_argument("--device", default="auto", help='Torch device: "auto", "cpu", "mps"')
+    p_fit_b.add_argument("--device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
     p_fit_b.add_argument(
         "--missing-strategy",
         default="complete_case",
         choices=["complete_case", "median_impute", "median_indicator"],
         help="How to handle missing exposure/confounder values",
     )
+    p_fit_b.add_argument("--official-baselines", action="store_true", help="Use official R qgcomp/gWQS backends for baseline comparison")
+    p_fit_b.add_argument("--official-rscript-bin", default="Rscript", help="Rscript executable path for official qgcomp/gWQS backends")
+    p_fit_b.add_argument("--wqs-official-b", type=int, default=100, help="gWQS bootstrap iterations (official backend)")
+    p_fit_b.add_argument("--wqs-official-validation", type=float, default=0.6, help="gWQS validation split fraction in (0,1) (official backend)")
+    p_fit_b.add_argument("--wqs-official-rh", type=int, default=1, help="gWQS repeated holdout count (official backend)")
+    p_fit_b.add_argument("--official-baseline-fail-fast", action="store_true", help="Fail immediately if official qgcomp/gWQS backend fails")
     p_fit_b.add_argument("--skip-shap", action="store_true", help="Skip SHAP explainability to run faster")
     p_fit_b.add_argument("--json", action="store_true", help="Print JSON report to stdout")
 
@@ -782,13 +1274,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p_fit_c.add_argument("--seed", type=int, default=0, help="Random seed")
     p_fit_c.add_argument("--epochs", type=int, default=260, help="Training epochs")
     p_fit_c.add_argument("--test-frac", type=float, default=0.2, help="Test fraction")
-    p_fit_c.add_argument("--device", default="auto", help='Torch device: "auto", "cpu", "mps"')
+    p_fit_c.add_argument("--device", default="auto", help='Torch device: "auto", "cuda[:index]", "mps", "cpu"')
     p_fit_c.add_argument(
         "--missing-strategy",
         default="complete_case",
         choices=["complete_case", "median_impute", "median_indicator"],
         help="How to handle missing exposure/confounder values",
     )
+    p_fit_c.add_argument("--official-baselines", action="store_true", help="Use official R qgcomp/gWQS backends for baseline comparison")
+    p_fit_c.add_argument("--official-rscript-bin", default="Rscript", help="Rscript executable path for official qgcomp/gWQS backends")
+    p_fit_c.add_argument("--wqs-official-b", type=int, default=100, help="gWQS bootstrap iterations (official backend)")
+    p_fit_c.add_argument("--wqs-official-validation", type=float, default=0.6, help="gWQS validation split fraction in (0,1) (official backend)")
+    p_fit_c.add_argument("--wqs-official-rh", type=int, default=1, help="gWQS repeated holdout count (official backend)")
+    p_fit_c.add_argument("--official-baseline-fail-fast", action="store_true", help="Fail immediately if official qgcomp/gWQS backend fails")
     p_fit_c.add_argument("--include-shap", action="store_true", help="Enable SHAP explainability")
     p_fit_c.add_argument("--json", action="store_true", help="Print JSON report to stdout")
 
@@ -799,14 +1297,36 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     if args.cmd == "doctor":
-        rep = _doctor_report()
+        install_status: dict[str, object] | None = None
+        r_libs_user = _pick_r_libs_user(args.r_libs_user)
+        if bool(args.install_r_baselines):
+            install_status = _install_r_baselines(
+                rscript_bin=str(args.rscript_bin),
+                packages=_OFFICIAL_R_BASELINE_PACKAGES,
+                cran_mirror=str(args.cran_mirror),
+                r_libs_user=r_libs_user,
+            )
+            if r_libs_user is None:
+                r_libs_user = str(install_status.get("r_libs_user", ""))
+
+        rep = _doctor_report(
+            rscript_bin=str(args.rscript_bin),
+            r_libs_user=r_libs_user,
+            check_r_baselines=True,
+            packages=_OFFICIAL_R_BASELINE_PACKAGES,
+        )
+        if install_status is not None:
+            rep["r_baseline_install"] = install_status
         if args.json:
             print(json.dumps(rep, indent=2, sort_keys=True))
+            if install_status is not None and not bool(install_status.get("ok", False)):
+                return 2
         else:
             py = rep.get("python", {})
             mods = rep.get("modules", {})
             opt = rep.get("optional_modules", {})
             rs = rep.get("rscript", {})
+            rb = rep.get("r_baselines", {})
             print(f"Python: {py.get('version')} ({py.get('executable')})")
             print(f"Platform: {py.get('platform')}")
             print()
@@ -819,8 +1339,37 @@ def main(argv: list[str] | None = None) -> int:
                 ok = bool(opt.get(k))
                 print(f"  - {k}: {'OK' if ok else 'MISSING'}")
             print(f"Rscript: {'OK' if rs.get('available') else 'MISSING'}")
+            print(f"  bin: {rs.get('bin')}")
             if rs.get("detail"):
                 print(f"  detail: {rs.get('detail')}")
+            print("Official R baselines:")
+            if bool(rb.get("checked")):
+                for rec in rb.get("packages", []):
+                    name = str(rec.get("package", ""))
+                    ok = bool(rec.get("installed", False))
+                    ver = str(rec.get("version", "")).strip()
+                    ver_txt = f" (v{ver})" if ver else ""
+                    print(f"  - {name}: {'OK' if ok else 'MISSING'}{ver_txt}")
+                rb_user = str(rb.get("r_libs_user", "")).strip()
+                if rb_user:
+                    print(f"  R_LIBS_USER: {rb_user}")
+                libpaths = [str(x) for x in rb.get("libpaths", []) if str(x).strip()]
+                if libpaths:
+                    print(f"  libpaths[0]: {libpaths[0]}")
+                if not bool(rb.get("ok", False)) and install_status is None:
+                    print("  hint: python -m deepmix doctor --install-r-baselines --r-libs-user ~/.deepmix_r_lib")
+            else:
+                print(f"  - check skipped: {rb.get('error', 'n/a')}")
+            if install_status is not None:
+                print(f"R baseline install: {'OK' if install_status.get('ok') else 'FAILED'}")
+                print(f"  target: {install_status.get('r_libs_user')}")
+                installed = install_status.get("installed_packages", [])
+                if isinstance(installed, list) and len(installed) > 0:
+                    print(f"  installed: {', '.join(str(x) for x in installed)}")
+                if install_status.get("detail"):
+                    print(f"  detail: {install_status.get('detail')}")
+                if not bool(install_status.get("ok", False)):
+                    return 2
         return 0
 
     if args.cmd == "eval" and args.eval_cmd == "nhanes-summary":
@@ -916,6 +1465,137 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"DeepMix win-rate: {100.0 * float(wr):.2f}%")
             for k, v in (summary.get("paths", {}) or {}).items():
                 print(f"{k}: {v}")
+        return 0
+
+    if args.cmd == "eval" and args.eval_cmd == "mixture-benchmark":
+        from .eval.mixture_benchmark import run_mixture_benchmark
+
+        summary = run_mixture_benchmark(
+            scenarios=[str(x) for x in args.scenarios],
+            n_values=[int(x) for x in args.n_values],
+            p_values=[int(x) for x in args.p_values],
+            rho_values=[float(x) for x in args.rho_values],
+            n_replications=int(args.replications),
+            k=int(args.k),
+            noise_sd=float(args.noise_sd),
+            test_frac=float(args.test_frac),
+            counteracting_effects=bool(args.counteracting_effects),
+            q_bins=int(args.q_bins),
+            qgcomp_backend=str(args.qgcomp_backend),
+            qgcomp_rscript_bin=str(args.qgcomp_rscript_bin),
+            wqs_backend=str(args.wqs_backend),
+            wqs_official_b=int(args.wqs_official_b),
+            wqs_official_validation=float(args.wqs_official_validation),
+            wqs_official_rh=int(args.wqs_official_rh),
+            wqs_rscript_bin=str(args.wqs_rscript_bin),
+            deepmix_arch=str(args.deepmix_arch),
+            deepmix_epochs=int(args.deepmix_epochs),
+            deepmix_hidden_dim=int(args.deepmix_hidden_dim),
+            deepmix_lr=float(args.deepmix_lr),
+            deepmix_batch_size=int(args.deepmix_batch_size),
+            deepmix_weight_decay=float(args.deepmix_weight_decay),
+            deepmix_patience=int(args.deepmix_patience),
+            deepmix_min_delta=float(args.deepmix_min_delta),
+            deepmix_device=str(args.deepmix_device),
+            include_elastic_net=bool(args.include_elastic_net),
+            include_super_learner=bool(args.include_super_learner),
+            super_learner_folds=int(args.super_learner_folds),
+            super_learner_alpha=float(args.super_learner_alpha),
+            include_bkmr=bool(args.include_bkmr),
+            bkmr_iter=int(args.bkmr_iter),
+            bkmr_train_max_n=int(args.bkmr_train_max_n),
+            bkmr_sel_start=(None if args.bkmr_sel_start is None else int(args.bkmr_sel_start)),
+            bkmr_sel_step=int(args.bkmr_sel_step),
+            bkmr_rscript_bin=str(args.bkmr_rscript_bin),
+            include_bart=bool(args.include_bart),
+            bart_n_trees=int(args.bart_n_trees),
+            bart_n_skip=int(args.bart_n_skip),
+            bart_n_post=int(args.bart_n_post),
+            bart_keep_every=int(args.bart_keep_every),
+            bart_rscript_bin=str(args.bart_rscript_bin),
+            optional_baseline_fail_fast=bool(args.optional_baseline_fail_fast),
+            out=Path(args.out),
+            verbose=not bool(args.json),
+        )
+        if args.json:
+            print(json.dumps(summary, indent=2, sort_keys=True))
+        else:
+            print("Unified mixture benchmark complete.")
+            print(f"runs: {len(summary.get('per_run', []))} | total_runtime_sec={summary.get('total_runtime_sec', 0.0):.3f}")
+            print(f"report: {args.out}")
+            opt_err = summary.get("optional_method_errors", {})
+            if isinstance(opt_err, dict) and opt_err:
+                print(f"optional baseline errors: {opt_err}")
+            agg = summary.get("aggregated", [])
+            if isinstance(agg, list) and agg:
+                first = agg[0]
+                models = first.get("models", {})
+                if "deepmix" in models:
+                    dm = models["deepmix"]
+                    print(
+                        "first-cell deepmix: "
+                        f"mse={float(dm.get('prediction_mse_mean', float('nan'))):.6f} "
+                        f"sel_sens={float(dm.get('selection_sensitivity_mean', float('nan'))):.3f} "
+                        f"joint_cov={float(dm.get('joint_ci95_coverage_mean', float('nan'))):.3f}"
+                    )
+        return 0
+
+    if args.cmd == "eval" and args.eval_cmd == "full-benchmark-profile":
+        from .eval.full_benchmark_profile import run_full_benchmark_profile
+
+        summary = run_full_benchmark_profile(
+            out_dir=Path(args.out_dir),
+            seed=int(args.seed),
+            deepmix_device=str(args.deepmix_device),
+            run_unified_sim=not bool(args.no_unified_sim),
+            run_type1=not bool(args.no_type1),
+            run_scalability=not bool(args.no_scalability),
+            run_nhanes_core=bool(args.run_nhanes_core),
+            niehs_cases_json=(None if args.niehs_cases_json is None else Path(args.niehs_cases_json)),
+            unified_replications=int(args.unified_replications),
+            unified_scenarios=[str(x) for x in args.unified_scenarios],
+            unified_n_values=[int(x) for x in args.unified_n_values],
+            unified_p_values=[int(x) for x in args.unified_p_values],
+            unified_rho_values=[float(x) for x in args.unified_rho_values],
+            unified_k=int(args.unified_k),
+            unified_noise_sd=float(args.unified_noise_sd),
+            unified_test_frac=float(args.unified_test_frac),
+            unified_deepmix_arch=str(args.unified_deepmix_arch),
+            unified_deepmix_epochs=int(args.unified_deepmix_epochs),
+            unified_deepmix_hidden_dim=int(args.unified_deepmix_hidden_dim),
+            unified_deepmix_patience=int(args.unified_deepmix_patience),
+            unified_deepmix_min_delta=float(args.unified_deepmix_min_delta),
+            unified_verbose=bool(args.unified_verbose),
+            include_bkmr=bool(args.include_bkmr),
+            bkmr_iter=int(args.bkmr_iter),
+            bkmr_train_max_n=int(args.bkmr_train_max_n),
+            include_bart=bool(args.include_bart),
+            include_elastic_net=bool(args.include_elastic_net),
+            include_super_learner=bool(args.include_super_learner),
+            type1_replications=int(args.type1_replications),
+            scalability_seeds=int(args.scalability_seeds),
+            qgcomp_backend=str(args.qgcomp_backend),
+            qgcomp_rscript_bin=str(args.qgcomp_rscript_bin),
+            wqs_backend=str(args.wqs_backend),
+            wqs_official_b=int(args.wqs_official_b),
+            wqs_official_validation=float(args.wqs_official_validation),
+            wqs_official_rh=int(args.wqs_official_rh),
+            wqs_rscript_bin=str(args.wqs_rscript_bin),
+            nhanes_run_dir=(None if args.nhanes_run_dir is None else Path(args.nhanes_run_dir)),
+            nhanes_base_dir=Path(args.nhanes_base_dir),
+        )
+        if args.json:
+            print(json.dumps(summary, indent=2, sort_keys=True))
+        else:
+            print("Full benchmark profile complete.")
+            print(f"out_dir: {summary.get('out_dir')}")
+            for sec, rec in (summary.get("sections", {}) or {}).items():
+                enabled = bool(rec.get("enabled", False))
+                print(f"{sec}: {'ON' if enabled else 'OFF'}")
+            paths = summary.get("paths", {})
+            if isinstance(paths, dict):
+                for k, v in paths.items():
+                    print(f"{k}: {v}")
         return 0
 
     if args.cmd == "data" and args.data_cmd == "nhanes" and args.nhanes_cmd == "url":
@@ -1132,6 +1812,9 @@ def main(argv: list[str] | None = None) -> int:
             tf_n_layers=2,
             tf_ff_mult=2.0,
             tf_dropout=0.1,
+            emt_drop_path_rate=0.05,
+            emt_layer_scale_init=0.15,
+            deepmix_ema_decay=0.997,
             emt_quantile_bins=8,
             emt_use_vsn=True,
             emt_vsn_hidden=32,
@@ -1152,6 +1835,14 @@ def main(argv: list[str] | None = None) -> int:
             emt_component_balance_target=0.6,
             q=4,
             wqs_direction="auto",
+            qgcomp_backend=("official_r" if bool(args.official_baselines) else "simplified"),
+            qgcomp_rscript_bin=str(args.official_rscript_bin),
+            wqs_backend=("official_r" if bool(args.official_baselines) else "simplified"),
+            wqs_rscript_bin=str(args.official_rscript_bin),
+            wqs_official_b=int(args.wqs_official_b),
+            wqs_official_validation=float(args.wqs_official_validation),
+            wqs_official_rh=int(args.wqs_official_rh),
+            official_baseline_fail_fast=bool(args.official_baseline_fail_fast),
             device=str(args.device),
             deepmix_linear_head=True,
             val_frac=0.15,
@@ -1207,9 +1898,17 @@ def main(argv: list[str] | None = None) -> int:
             if dm:
                 print(f"DeepMix test MSE: {dm.get('mse_test', float('nan')):.6f}")
             if qg:
-                print(f"qg-comp test MSE: {qg.get('mse_test', float('nan')):.6f}")
+                print(
+                    "qg-comp test MSE: "
+                    f"{qg.get('mse_test', float('nan')):.6f} "
+                    f"(backend={qg.get('backend', 'simplified')})"
+                )
             if wqs:
-                print(f"WQS test MSE:     {wqs.get('mse_test', float('nan')):.6f}")
+                print(
+                    "WQS test MSE:     "
+                    f"{wqs.get('mse_test', float('nan')):.6f} "
+                    f"(backend={wqs.get('backend', 'simplified')})"
+                )
             if ols:
                 print(f"OLS test MSE:     {ols.get('mse_test', float('nan')):.6f}")
             rows = report.get("weights", {}).get("rows", [])
@@ -1275,6 +1974,9 @@ def main(argv: list[str] | None = None) -> int:
             tf_n_layers=2,
             tf_ff_mult=2.0,
             tf_dropout=0.1,
+            emt_drop_path_rate=0.05,
+            emt_layer_scale_init=0.15,
+            deepmix_ema_decay=0.997,
             emt_quantile_bins=8,
             emt_use_vsn=True,
             emt_vsn_hidden=32,
@@ -1295,6 +1997,14 @@ def main(argv: list[str] | None = None) -> int:
             emt_component_balance_target=0.6,
             q=4,
             wqs_direction="auto",
+            qgcomp_backend=("official_r" if bool(args.official_baselines) else "simplified"),
+            qgcomp_rscript_bin=str(args.official_rscript_bin),
+            wqs_backend=("official_r" if bool(args.official_baselines) else "simplified"),
+            wqs_rscript_bin=str(args.official_rscript_bin),
+            wqs_official_b=int(args.wqs_official_b),
+            wqs_official_validation=float(args.wqs_official_validation),
+            wqs_official_rh=int(args.wqs_official_rh),
+            official_baseline_fail_fast=bool(args.official_baseline_fail_fast),
             device=str(args.device),
             deepmix_linear_head=True,
             val_frac=0.15,
@@ -1337,6 +2047,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2, sort_keys=True))
         else:
             print("4-way comparison complete (OLS / qgcomp / WQS / DeepMix).")
+            print(
+                f"qgcomp backend={report['metrics']['qgcomp'].get('backend', 'simplified')} | "
+                f"WQS backend={report['metrics']['wqs'].get('backend', 'simplified')}"
+            )
             for r in cmp_rows:
                 print(
                     f"{r['rank']}. {str(r['model']).upper():<7} "
@@ -1376,6 +2090,25 @@ def main(argv: list[str] | None = None) -> int:
             tf_n_layers=int(args.tf_layers),
             tf_ff_mult=float(args.tf_ff_mult),
             tf_dropout=float(args.tf_dropout),
+            emt_drop_path_rate=float(args.emt_drop_path_rate),
+            emt_layer_scale_init=float(args.emt_layer_scale_init),
+            deepmix_ema_decay=float(args.deepmix_ema_decay),
+            deepmix_ensemble_members=int(args.deepmix_ensemble_members),
+            deepmix_ensemble_seed_step=int(args.deepmix_ensemble_seed_step),
+            deepmix_model_soup=bool(args.deepmix_model_soup),
+            stacking_enable=bool(args.stacking_enable),
+            stacking_folds=int(args.stacking_folds),
+            stacking_meta_alpha=float(args.stacking_meta_alpha),
+            stacking_deepmix_epochs=(
+                None if args.stacking_deepmix_epochs is None else int(args.stacking_deepmix_epochs)
+            ),
+            stacking_include_deepmix=not bool(args.stacking_no_deepmix),
+            entity_id_col=(None if args.entity_id_col is None else str(args.entity_id_col)),
+            strict_no_leakage=bool(args.strict_no_leakage),
+            external_pretrain_paths=(
+                None if args.external_pretrain_paths is None else [Path(p) for p in args.external_pretrain_paths]
+            ),
+            external_pretrain_val_frac=float(args.external_pretrain_val_frac),
             emt_quantile_bins=int(args.emt_quantile_bins),
             emt_use_vsn=bool(args.emt_use_vsn),
             emt_vsn_hidden=int(args.emt_vsn_hidden),
@@ -1391,6 +2124,14 @@ def main(argv: list[str] | None = None) -> int:
             descriptor_cols=(None if args.descriptor_cols is None else [str(c) for c in args.descriptor_cols]),
             q=int(args.q),
             wqs_direction=str(args.wqs_direction),
+            qgcomp_backend=str(args.qgcomp_backend),
+            qgcomp_rscript_bin=str(args.qgcomp_rscript_bin),
+            wqs_backend=str(args.wqs_backend),
+            wqs_rscript_bin=str(args.wqs_rscript_bin),
+            wqs_official_b=int(args.wqs_official_b),
+            wqs_official_validation=float(args.wqs_official_validation),
+            wqs_official_rh=int(args.wqs_official_rh),
+            official_baseline_fail_fast=bool(args.official_baseline_fail_fast),
             device=str(args.device),
             tune_optuna=bool(args.optuna),
             optuna_trials=int(args.optuna_trials),
@@ -1501,8 +2242,15 @@ def main(argv: list[str] | None = None) -> int:
             spec = report.get("spec", {})
             print(f"DeepMix test MSE: {m['deepmix']['mse_test']:.6f}  (train {m['deepmix']['train_time_sec']}s)")
             print(f"OLS test MSE:     {m['ols']['mse_test']:.6f}  (train {m['ols']['train_time_sec']}s)")
-            print(f"qg-comp test MSE: {m['qgcomp']['mse_test']:.6f}  (train {m['qgcomp']['train_time_sec']}s)")
-            print(f"WQS test MSE:     {m['wqs']['mse_test']:.6f}  (train {m['wqs']['train_time_sec']}s; dir={m['wqs']['direction']})")
+            print(
+                f"qg-comp test MSE: {m['qgcomp']['mse_test']:.6f}  "
+                f"(train {m['qgcomp']['train_time_sec']}s; backend={m['qgcomp'].get('backend', 'simplified')})"
+            )
+            print(
+                f"WQS test MSE:     {m['wqs']['mse_test']:.6f}  "
+                f"(train {m['wqs']['train_time_sec']}s; dir={m['wqs']['direction']}; "
+                f"backend={m['wqs'].get('backend', 'simplified')})"
+            )
             if "bkmr" in m:
                 print(f"BKMR test MSE:    {m['bkmr']['mse_test']:.6f}  (train {m['bkmr']['train_time_sec']}s)")
             if "bqmr_proxy" in m:

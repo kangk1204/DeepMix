@@ -11,13 +11,47 @@ except ModuleNotFoundError as e:  # pragma: no cover
     ) from e
 
 
+class _DropPath(nn.Module):
+    """
+    Per-sample stochastic depth for residual branches.
+    """
+
+    def __init__(self, drop_prob: float = 0.0):
+        super().__init__()
+        p = float(drop_prob)
+        if p < 0.0 or p >= 1.0:
+            raise ValueError("drop_prob must be in [0, 1)")
+        self.drop_prob = p
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.drop_prob <= 0.0 or (not self.training):
+            return x
+        keep_prob = 1.0 - self.drop_prob
+        shape = (x.shape[0],) + (1,) * (x.ndim - 1)
+        rnd = keep_prob + torch.rand(shape, dtype=x.dtype, device=x.device)
+        mask = torch.floor(rnd)
+        return x * mask / keep_prob
+
+
 class _ChemicalAttentionBlock(nn.Module):
     """
     Transformer block that preserves per-chemical token structure.
     """
 
-    def __init__(self, d_model: int, n_heads: int, ff_mult: float = 2.0, dropout: float = 0.1):
+    def __init__(
+        self,
+        d_model: int,
+        n_heads: int,
+        ff_mult: float = 2.0,
+        dropout: float = 0.1,
+        drop_path_rate: float = 0.0,
+        layer_scale_init: float = 1.0,
+    ):
         super().__init__()
+        if float(drop_path_rate) < 0.0 or float(drop_path_rate) >= 1.0:
+            raise ValueError("drop_path_rate must be in [0, 1)")
+        if float(layer_scale_init) < 0.0:
+            raise ValueError("layer_scale_init must be >= 0")
         ff_hidden = max(int(round(float(ff_mult) * int(d_model))), int(d_model))
         self.attn = nn.MultiheadAttention(
             embed_dim=int(d_model),
@@ -25,6 +59,8 @@ class _ChemicalAttentionBlock(nn.Module):
             dropout=float(dropout),
             batch_first=True,
         )
+        self.drop_path1 = _DropPath(float(drop_path_rate))
+        self.drop_path2 = _DropPath(float(drop_path_rate))
         self.norm1 = nn.LayerNorm(int(d_model))
         self.ffn = nn.Sequential(
             nn.Linear(int(d_model), ff_hidden),
@@ -34,6 +70,16 @@ class _ChemicalAttentionBlock(nn.Module):
             nn.Dropout(float(dropout)),
         )
         self.norm2 = nn.LayerNorm(int(d_model))
+        self.gamma_attn = (
+            nn.Parameter(torch.full((int(d_model),), float(layer_scale_init), dtype=torch.float32))
+            if float(layer_scale_init) > 0.0
+            else None
+        )
+        self.gamma_ffn = (
+            nn.Parameter(torch.full((int(d_model),), float(layer_scale_init), dtype=torch.float32))
+            if float(layer_scale_init) > 0.0
+            else None
+        )
 
     def forward(self, x: torch.Tensor, *, need_weights: bool = False) -> tuple[torch.Tensor, torch.Tensor | None]:
         attn_out, attn_w = self.attn(
@@ -43,8 +89,13 @@ class _ChemicalAttentionBlock(nn.Module):
             need_weights=bool(need_weights),
             average_attn_weights=False,
         )
-        x = self.norm1(x + attn_out)
-        x = self.norm2(x + self.ffn(x))
+        if self.gamma_attn is not None:
+            attn_out = attn_out * self.gamma_attn.view(1, 1, -1)
+        x = self.norm1(x + self.drop_path1(attn_out))
+        ffn_out = self.ffn(x)
+        if self.gamma_ffn is not None:
+            ffn_out = ffn_out * self.gamma_ffn.view(1, 1, -1)
+        x = self.norm2(x + self.drop_path2(ffn_out))
         return x, attn_w
 
 
@@ -89,6 +140,8 @@ class EMTRegressor(nn.Module):
         use_anchor_gate: bool = False,
         anchor_gate_hidden: int = 32,
         token_dropout_rate: float = 0.0,
+        drop_path_rate: float = 0.0,
+        layer_scale_init: float = 1.0,
         gate_entropy_weight: float = 0.0,
         anchor_gate_entropy_weight: float = 0.0,
         component_balance_weight: float = 0.0,
@@ -133,6 +186,10 @@ class EMTRegressor(nn.Module):
             raise ValueError("pairwise_topk must be >= 0")
         if float(token_dropout_rate) < 0.0 or float(token_dropout_rate) >= 1.0:
             raise ValueError("token_dropout_rate must be in [0, 1)")
+        if float(drop_path_rate) < 0.0 or float(drop_path_rate) >= 1.0:
+            raise ValueError("drop_path_rate must be in [0, 1)")
+        if float(layer_scale_init) < 0.0:
+            raise ValueError("layer_scale_init must be >= 0")
         if float(pairwise_symmetry_weight) < 0.0:
             raise ValueError("pairwise_symmetry_weight must be >= 0")
         if int(mixture_gate_hidden) <= 0:
@@ -179,6 +236,8 @@ class EMTRegressor(nn.Module):
         self.use_anchor_gate = bool(use_anchor_gate) and self.use_cls_token
         self.anchor_gate_hidden = int(anchor_gate_hidden)
         self.token_dropout_rate = float(token_dropout_rate)
+        self.drop_path_rate = float(drop_path_rate)
+        self.layer_scale_init = float(layer_scale_init)
         self.gate_entropy_weight = float(gate_entropy_weight)
         self.anchor_gate_entropy_weight = float(anchor_gate_entropy_weight)
         self.component_balance_weight = float(component_balance_weight)
@@ -238,6 +297,13 @@ class EMTRegressor(nn.Module):
         self.cross_out = nn.Linear(self.d_model, 1, bias=False) if self.use_cross_attention else None
         self.embed_dropout = nn.Dropout(self.dropout)
         self.cls_token = nn.Parameter(torch.zeros(1, 1, self.d_model)) if self.use_cls_token else None
+        if self.n_layers == 1:
+            block_drop_rates = [float(self.drop_path_rate)]
+        else:
+            block_drop_rates = [
+                float(self.drop_path_rate) * (float(i) / float(max(1, self.n_layers - 1)))
+                for i in range(self.n_layers)
+            ]
         self.blocks = nn.ModuleList(
             [
                 _ChemicalAttentionBlock(
@@ -245,8 +311,10 @@ class EMTRegressor(nn.Module):
                     n_heads=self.n_heads,
                     ff_mult=self.ff_mult,
                     dropout=self.dropout,
+                    drop_path_rate=float(block_drop_rates[i]),
+                    layer_scale_init=float(self.layer_scale_init),
                 )
-                for _ in range(self.n_layers)
+                for i in range(self.n_layers)
             ]
         )
         # Additive readout over per-chemical token states for decomposition.

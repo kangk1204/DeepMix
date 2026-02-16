@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 
 import numpy as np
@@ -105,17 +106,26 @@ class TrainConfig:
     weight_decay: float = 0.0
     seed: int = 0
     device: str = "cpu"
+    ema_decay: float = 0.0
 
 
 def _resolve_device(device: str) -> str:
     device = (device or "auto").strip().lower()
+    cuda_ok = bool(torch.cuda.is_available())
+    mps_ok = bool(torch.backends.mps.is_available() and torch.backends.mps.is_built())
     if device == "auto":
-        if torch.backends.mps.is_available() and torch.backends.mps.is_built():
+        if cuda_ok:
+            return "cuda"
+        if mps_ok:
             return "mps"
         return "cpu"
     if device == "mps":
-        if torch.backends.mps.is_available() and torch.backends.mps.is_built():
+        if mps_ok:
             return "mps"
+        return "cpu"
+    if device.startswith("cuda"):
+        if cuda_ok:
+            return device
         return "cpu"
     if device == "cpu":
         return "cpu"
@@ -132,6 +142,20 @@ def _weighted_mse_torch(
         return err2.mean()
     ww = torch.clamp(w, min=1e-12)
     return (err2 * ww).sum() / ww.sum()
+
+
+@torch.no_grad()
+def _ema_update(ema_model: nn.Module, model: nn.Module, decay: float) -> None:
+    if float(decay) <= 0.0 or float(decay) >= 1.0:
+        return
+    msd = model.state_dict()
+    esd = ema_model.state_dict()
+    for k, mv in msd.items():
+        ev = esd[k]
+        if torch.is_floating_point(ev):
+            ev.mul_(float(decay)).add_(mv.detach(), alpha=(1.0 - float(decay)))
+        else:
+            ev.copy_(mv)
 
 
 def train_deepmix(
@@ -267,9 +291,18 @@ def train_deepmix_early_stopping(
     """
     device = _resolve_device(cfg.device)
     torch.manual_seed(int(cfg.seed))
+    if float(cfg.ema_decay) < 0.0 or float(cfg.ema_decay) >= 1.0:
+        raise ValueError("cfg.ema_decay must be in [0, 1)")
 
     model.to(device)
     model.train()
+    use_ema = float(cfg.ema_decay) > 0.0
+    ema_model: nn.Module | None = None
+    if use_ema:
+        ema_model = copy.deepcopy(model).to(device)
+        ema_model.eval()
+        for p in ema_model.parameters():
+            p.requires_grad_(False)
 
     X_t = torch.as_tensor(np.asarray(X_train, dtype=np.float32))
     y_t = torch.as_tensor(np.asarray(y_train, dtype=np.float32).reshape(-1))
@@ -298,6 +331,7 @@ def train_deepmix_early_stopping(
     best_metric = float("inf")
     best_epoch = 0
     wait = 0
+    best_source = "model"
     best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
     history: list[dict[str, float]] = []
@@ -344,6 +378,8 @@ def train_deepmix_early_stopping(
                     loss = loss + aux
             loss.backward()
             opt.step()
+            if use_ema and ema_model is not None:
+                _ema_update(ema_model, model, float(cfg.ema_decay))
 
             total += float(base_loss.detach().cpu().item()) * int(yb.shape[0])
             n_seen += int(yb.shape[0])
@@ -351,8 +387,9 @@ def train_deepmix_early_stopping(
         mse_train = total / max(1, n_seen)
 
         if use_val:
+            eval_model = ema_model if (use_ema and ema_model is not None) else model
             mse_val = _eval_mse(
-                model,
+                eval_model,
                 X=X_val,
                 C=C_val,
                 anchor_prior=anchor_prior_val,
@@ -378,7 +415,12 @@ def train_deepmix_early_stopping(
             best_metric = float(metric)
             best_epoch = int(epoch + 1)
             wait = 0
-            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            if use_ema and ema_model is not None:
+                best_source = "ema"
+                best_state = {k: v.detach().cpu().clone() for k, v in ema_model.state_dict().items()}
+            else:
+                best_source = "model"
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             wait += 1
 
@@ -402,6 +444,9 @@ def train_deepmix_early_stopping(
         "best_metric": float(best_metric),
         "stopped_epoch": int(len(history)),
         "device": device,
+        "ema_enabled": bool(use_ema),
+        "ema_decay": float(cfg.ema_decay),
+        "best_source": str(best_source),
     }
 
 
