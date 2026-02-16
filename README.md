@@ -1,33 +1,83 @@
 # DeepMix
 
-DeepMix is a Python framework for environmental mixture analysis with four goals:
+DeepMix is a Python framework for environmental mixture analysis.
+It is designed for researchers who want:
 
-- better prediction for complex exposure mixtures
-- easier interpretation (top exposures, interactions, dose-response)
-- fair baseline comparison (`OLS`, `qgcomp`, `WQS`, `DeepMix`)
-- beginner-friendly outputs (JSON + interactive HTML + comparison tables)
+- strong predictive performance on complex mixtures
+- interpretable outputs (top exposures, interactions, dose-response)
+- automatic baseline comparison (`OLS`, `qgcomp`, `WQS`, `DeepMix`)
+- interactive reports that are easy to share
 
-## 1) Install (2 steps)
+## Quick Start (Works on macOS, Linux, Windows)
+
+### 0) Prerequisites
+
+- Python `3.10` or newer (`3.12` recommended)
+- `git`
+
+Check Python:
 
 ```bash
-python3.12 -m venv .venv
+python --version
+```
+
+### 1) Clone
+
+```bash
+git clone https://github.com/kangk1204/DeepMix.git
+cd DeepMix
+```
+
+### 2) Create virtual environment and install
+
+macOS/Linux:
+
+```bash
+python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[all]"
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e ".[all]"
 ```
 
-Check environment:
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e ".[all]"
+```
+
+Windows CMD:
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e ".[all]"
+```
+
+### 3) Verify environment
 
 ```bash
-deepmix doctor
+python -m deepmix doctor
 ```
 
-## 2) Fastest Start: Always 4-way compare (1 command)
+If `deepmix` command is not found, always use `python -m deepmix ...`.
+
+## Fast sanity check (no dataset required)
+
+```bash
+python -m deepmix poc s1 --out reports/poc_s1.json
+```
+
+## Fastest real analysis (always 4-way compare)
 
 This command always runs and compares:
 `OLS`, `qgcomp`, `WQS`, `DeepMix`.
 
 ```bash
-deepmix fit compare \
+python -m deepmix fit compare \
   --data data/processed/nhanes/2017-2018/demo_bmx_pbcd_tchol.csv \
   --outcome TCHOL_J__LBXTC \
   --exposures PBCD_J__LBXBPB PBCD_J__LBXBCD PBCD_J__LBXTHG \
@@ -43,12 +93,10 @@ Outputs:
 - `reports/compare_nhanes/core4_comparison.csv`
 - `reports/compare_nhanes/core4_comparison.md`
 
-## 3) Beginner one-command report
-
-Use this when you want plain-language summary + interactive figures immediately.
+## Beginner one-command report
 
 ```bash
-deepmix fit beginner \
+python -m deepmix fit beginner \
   --data data/processed/nhanes/2017-2018/demo_bmx_pbcd_tchol.csv \
   --outcome TCHOL_J__LBXTC \
   --exposures PBCD_J__LBXBPB PBCD_J__LBXBCD PBCD_J__LBXTHG \
@@ -61,82 +109,80 @@ Open:
 
 - `reports/beginner_nhanes/deepmix_report.html`
 
-## 4) NHANES data helpers
+## NHANES download and merge
 
-Get/download NHANES public files directly:
+Print URL:
 
 ```bash
-PYTHONPATH=src python -m deepmix data nhanes url --cycle 2017-2018 --file DEMO_J
-PYTHONPATH=src python -m deepmix data nhanes download --cycle 2017-2018 --file DEMO_J
-PYTHONPATH=src python -m deepmix data nhanes list-files --component Laboratory --cycle 2017-2018 --query PBC
+python -m deepmix data nhanes url --cycle 2017-2018 --file DEMO_J
 ```
 
-Merge files by `SEQN`:
+Download one file:
 
 ```bash
-deepmix data nhanes merge \
+python -m deepmix data nhanes download --cycle 2017-2018 --file DEMO_J
+```
+
+List NHANES files:
+
+```bash
+python -m deepmix data nhanes list-files --component Laboratory --cycle 2017-2018 --query PBC
+```
+
+Merge by `SEQN`:
+
+```bash
+python -m deepmix data nhanes merge \
   --cycle 2017-2018 \
   --files DEMO_J BMX_J PBCD_J TCHOL_J \
   --prefix \
   --out data/processed/nhanes/2017-2018/demo_bmx_pbcd_tchol.csv
 ```
 
-## 5) NHANES core batch benchmark (28-case style)
-
-Run fixed 4-way comparison across core scenario/panel/outcome cases:
+## NHANES core batch benchmark
 
 ```bash
-deepmix eval nhanes-core-compare-batch \
+python -m deepmix eval nhanes-core-compare-batch \
   --base-dir reports/paper_eval/stage26_runs \
   --dataset-side train \
   --missing-strategy median_impute \
   --out-dir reports/nhanes_core_compare_batch
 ```
 
-Main outputs:
-
-- `batch_summary.json`
-- `batch_case_summary.csv`
-- `batch_model_metrics.csv`
-- `batch_case_summary.md`
-- `cases/<scenario>__<panel>__<outcome>/compare_report.html`
-- `cases/<scenario>__<panel>__<outcome>/core4_comparison.csv`
-
-## 6) Missing-data strategy dashboard
-
-Compare generalization by missing-value strategy from multiple stage26 run folders:
+## Missing-data strategy dashboard
 
 ```bash
-deepmix eval nhanes-missing-sweep \
+python -m deepmix eval nhanes-missing-sweep \
   --base-dir reports/paper_eval/stage26_runs \
   --out-dir reports/nhanes_missing_sweep_summary
 ```
 
-Outputs:
+Main output:
 
-- `nhanes_missing_sweep_summary.json`
-- `nhanes_missing_sweep_dashboard.html` (interactive figure/table dashboard)
+- `reports/nhanes_missing_sweep_summary/nhanes_missing_sweep_dashboard.html`
 
-## 7) Advanced `fit gaussian` options
+## Troubleshooting
 
-`deepmix fit gaussian` supports extra options for research runs:
-
-- missing handling: `--missing-strategy complete_case|median_impute|median_indicator`
-- SHAP: `--include-shap --deepmix-shap-method auto|gradient|kernel`
-- permutation importance: `--importance-permutation`
-- robustness: `--missing-robustness` and `--noise-robustness`
-- optional R baselines: `--bkmr-baseline`, `--bqmr-proxy`, `--bqmr-bayes`
-
-Generate interactive HTML from JSON:
+`ModuleNotFoundError` or command not found:
 
 ```bash
-deepmix report interactive \
-  --input reports/nhanes_pbcd_to_tchol.json \
-  --out reports/nhanes_pbcd_to_tchol_interactive.html \
-  --title "DeepMix Interactive Report"
+python -m pip install -e ".[all]"
+python -m deepmix doctor
 ```
 
-## 8) Development test
+macOS/Homebrew `externally-managed-environment`:
+
+- Use virtual environment only (`python -m venv .venv`)
+- Do not install into system Python
+
+Windows PowerShell execution policy error:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+## Development test
 
 ```bash
 PYTHONPATH=src .venv/bin/pytest -q
