@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepmix"
+version = "0.1.0"
+description = "Deep learning framework for environmental exposure mixture analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DeepMix contributors" }]
+dependencies = [
+  "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+# "core" will grow as we add the training engine (torch), attribution, etc.
+core = [
+  "torch>=2.0",
+]
+poc = [
+  "torch>=2.0",
+]
+data = [
+  "pandas>=2.2",
+]
+parquet = [
+  "pyarrow>=14.0.0",
+]
+all = [
+  "torch>=2.0",
+  "pandas>=2.2",
+  "pyarrow>=14.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kangk1204/DeepMix"
+Repository = "https://github.com/kangk1204/DeepMix"
+Issues = "https://github.com/kangk1204/DeepMix/issues"
+
+[project.scripts]
+deepmix = "deepmix._cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
