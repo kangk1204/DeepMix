@@ -16,9 +16,9 @@ htmlcov/
 venv/
 
 # Local datasets / caches
-data/raw/
-data/processed/
-data/cache/
+data/**
+!data/manifests/
+!data/manifests/*.json
 
 # Generated reports / figures
 reports/
