@@ -140,3 +140,8 @@ Methods-paper standard with honest preprint readiness first. Candidate venues al
 
 ## Addenda from the loop
 (The loop may append here. Original bootstrap content above this line is never edited.)
+
+- Iteration 1 audit update — 2026-04-24:
+  - Canonical benchmark artifact map is now frozen to `results/full_bench_v9/{results.json,paired_stats.json,biostat_stats.json}` plus the derived publication tables in the same directory.
+  - `results/SOTA_REPORT_V9_FINAL.md` has been regenerated from the current v9 paired/biostat outputs; the old copied `full_bench_v6` reproduction commands and `N=17` Nemenyi sentence were confirmed stale and removed.
+  - Remaining paper-blocking gaps are now outside the benchmark-version sync path: missing ablation completeness, incomplete NHANES case-study packaging, and the absence of a refreshed manuscript package under `outputs/manuscript/`.
