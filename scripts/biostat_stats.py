@@ -199,7 +199,7 @@ def coverage_ci(n_covered: int, n_total: int, alpha: float = 0.05) -> tuple[floa
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inp", default="results/full_bench_v7")
+    ap.add_argument("--in", dest="inp", default="results/full_bench_v9")
     ap.add_argument("--reference", default="deepmix_icl")
     args = ap.parse_args()
 

@@ -1,5 +1,5 @@
 """
-Publication-ready LaTeX and markdown tables from v6 benchmark results.
+Publication-ready LaTeX and markdown tables from canonical benchmark results.
 
 Outputs:
 - results/<dir>/PUBLICATION_TABLE_1_ranking.tex/md - Main ranking (top 15)
@@ -256,7 +256,7 @@ def write_table3_per_dataset(rows: list[dict], out_dir: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inp", default="results/full_bench_v6")
+    ap.add_argument("--in", dest="inp", default="results/full_bench_v9")
     args = ap.parse_args()
 
     inp = Path(args.inp)

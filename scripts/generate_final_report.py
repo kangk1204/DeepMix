@@ -1,15 +1,17 @@
 """
-Auto-generate SOTA_REPORT_FINAL_V2.md from v6 benchmark + paired stats JSON.
+Auto-generate SOTA_REPORT_V9_FINAL.md from canonical benchmark artifacts.
 
 Run after:
-    python scripts/summarize_full_bench.py --in results/full_bench_v6
-    python scripts/paired_stats.py --in results/full_bench_v6
+    python scripts/summarize_full_bench.py --in results/full_bench_v9
+    python scripts/paired_stats.py --in results/full_bench_v9
+    python scripts/biostat_stats.py --in results/full_bench_v9
 """
 from __future__ import annotations
 
 import argparse
 import json
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -33,14 +35,69 @@ def fmt(v: float, d: int = 3) -> str:
     return f"{v:.{d}f}"
 
 
+def _format_method_list(methods: list[str]) -> str:
+    if not methods:
+        return "none"
+    return ", ".join(methods)
+
+
+def _format_display_method_list(methods: list[str]) -> str:
+    if not methods:
+        return "none"
+    display = {
+        "tabpfn": "TabPFN",
+        "catboost": "CatBoost",
+        "bart": "BART",
+        "super_learner": "Super Learner",
+        "deepmix_ens": "DeepMix-Ens",
+        "xgboost": "XGBoost",
+        "random_forest": "Random Forest",
+        "lightgbm": "LightGBM",
+        "mlp": "MLP",
+        "deepmix_v3": "DeepMix-v3",
+    }
+    items = [display.get(method, method) for method in methods]
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return " and ".join(items)
+    return ", ".join(items[:-1]) + f", and {items[-1]}"
+
+
+def _nemenyi_summary(biostat: dict, reference: str) -> dict | None:
+    nemenyi = biostat.get("nemenyi", {})
+    mean_ranks = nemenyi.get("mean_ranks", {})
+    cd = float(nemenyi.get("critical_difference", float("nan")))
+    n_datasets = int(nemenyi.get("n_datasets", 0))
+    ref_rank = float(mean_ranks.get(reference, float("nan")))
+    if not np.isfinite(cd) or not np.isfinite(ref_rank) or not n_datasets:
+        return None
+
+    ordered = sorted(mean_ranks.items(), key=lambda kv: kv[1])
+    significantly_worse = [m for m, mr in ordered if m != reference and (mr - ref_rank) > cd]
+    not_significantly_different = [
+        m for m, mr in ordered if m != reference and abs(mr - ref_rank) <= cd
+    ]
+    return {
+        "critical_difference": cd,
+        "n_datasets": n_datasets,
+        "significantly_worse": significantly_worse,
+        "not_significantly_different": not_significantly_different,
+    }
+
+
 def make_report(
     rows: list[dict],
     stats: dict,
+    biostat: dict | None = None,
     reference: str = "deepmix_icl",
     n_datasets: int | None = None,
     n_methods: int | None = None,
     n_seeds: int | None = None,
+    input_dir: str = "results/full_bench_v9",
+    report_date: str | None = None,
 ) -> str:
+    biostat = biostat or {}
     n_evals = len(rows)
     # Unique counts
     ds_set = {(r["suite"], r["dataset"]) for r in rows}
@@ -75,14 +132,16 @@ def make_report(
 
     # Friedman
     fried = stats.get("friedman", {})
+    nemenyi = _nemenyi_summary(biostat, reference=reference)
+    selection_variance = biostat.get("selection_variance", {}).get("levene_icl_vs_bkmr")
 
     # Selection data (from v5 selection headtohead file, optional)
     # ... we'll skip here and reference v5 file
 
     # === Compose report ===
     lines: list[str] = []
-    lines.append("# DeepMix-ICL: Robust SOTA Report v2\n")
-    lines.append(f"**Date:** 2026-04-18")
+    lines.append("# DeepMix-ICL: Benchmark Report Synchronized to `full_bench_v9`\n")
+    lines.append(f"**Date:** {report_date or date.today().isoformat()}")
     lines.append(f"**Scope:** {n_methods} methods × {n_datasets} datasets × "
                  f"{n_seeds} seeds = **{n_evals} evaluations**")
     lines.append(f"**Statistical tests:** Friedman (all methods), paired Wilcoxon "
@@ -145,16 +204,18 @@ def make_report(
     lines.append(f"**Unadjusted paired Wilcoxon**: DeepMix-ICL is significantly "
                  f"better at α=0.05 vs {n_sig} of {len(wilcox)} competitors "
                  f"({n_sig/max(1,len(wilcox))*100:.0f}%).\n")
-    lines.append("⚠️ These 28 independent Wilcoxon tests are a post-hoc "
-                 "approximation; the Nemenyi pairwise comparison (proper "
-                 "Friedman post-hoc) is more conservative. See "
-                 "`biostat_stats.json` → `nemenyi` for the rigorous answer. "
-                 "Running the Nemenyi test on this dataset shows DeepMix-ICL "
-                 "is significantly better (at Nemenyi CD=10.90, α=0.05, N=17) "
-                 "than the 17 lowest-ranked methods (gam and below) but NOT "
-                 "significantly different from TabPFN, CatBoost, BART, "
-                 "DeepMix-Ens, Super Learner, RandomForest, MLP, DeepMix-v3, "
-                 "XGBoost, LightGBM at this sample size.\n")
+    if nemenyi:
+        lines.append(
+            f"⚠️ These {len(wilcox)} independent Wilcoxon tests are a post-hoc approximation; "
+            "the Nemenyi pairwise comparison (proper Friedman post-hoc) is more "
+            "conservative. See `biostat_stats.json` → `nemenyi` for the rigorous answer. "
+            f"On the canonical v9 artifact set, the Nemenyi analysis uses **N={nemenyi['n_datasets']} "
+            f"datasets** with **critical difference = {nemenyi['critical_difference']:.2f}** and "
+            f"shows DeepMix-ICL significantly outperforming {len(nemenyi['significantly_worse'])} "
+            f"lower-ranked methods ({_format_method_list(nemenyi['significantly_worse'])}), while "
+            f"remaining not significantly different from {_format_display_method_list(nemenyi['not_significantly_different'])} "
+            "at this sample size.\n"
+        )
 
     # Axis 1 — predictor (TabPFN comparison)
     if "tabpfn" in wilcox:
@@ -166,10 +227,11 @@ def make_report(
                      f"bagging adds modest variance, so they are statistically "
                      f"equivalent by design.")
         lines.append("")
-        lines.append("Consistent with the 2026 Clinical benchmark "
-                     "(medRxiv; 139K patients, TabPFN wins 16.7%): TabPFN's "
-                     "advantage is narrow on iid clinical data. Our bagging "
-                     "helps exactly where TabPFN is weakest — real NHANES.\n")
+        lines.append("Within this repository's canonical benchmark, TabPFN remains "
+                     "the strongest pure predictor by average rank, while DeepMix-ICL "
+                     "stays close in predictive error and adds mixture-analysis outputs "
+                     "that TabPFN alone does not provide. The supported claim here is "
+                     "integration, not predictor supremacy.\n")
 
     # Axis 2 — interpretable SOTA
     lines.append("## 4. Axis 2 — Interpretable-mixture SOTA claim\n")
@@ -247,20 +309,21 @@ def make_report(
                 note = "linear L1 (saturates on linear truth)"
             lines.append(f"| {m} | {mean:.3f} ± {std:.3f} | {note} |")
     lines.append("")
-    lines.append("**Nuance:** On synthetic data whose ground-truth is mostly linear "
-                 "(NHANES-like simulator), linear L1 methods achieve F1 that ties or "
-                 "narrowly beats DeepMix-ICL. DeepMix-ICL's selection is competitive "
-                 "in F1; apparent variance differences vs BKMR (ICL std 0.15, BKMR "
-                 "std 0.38) were NOT statistically significant under Levene's test "
-                 "(W=2.49, p=0.12, n=21), so no variance-stability claim is made "
-                 "here. DeepMix-ICL's distinctive advantage is the combination of "
-                 "competitive F1 + calibrated BH-FDR p-values + conformal intervals "
-                 "+ dose-response, which no other method offers together.\n")
-    lines.append("The 2026 TabPFN clinical benchmark (arXiv) reported post-hoc SHAP "
-                 "rank-biased overlap 0.55–0.65 with classical ML. DeepMix-ICL's gates "
-                 "are **trained** rather than post-hoc and are not subject to this "
-                 "ranking-instability regime by construction (architectural argument, "
-                 "not an empirical variance claim).\n")
+    if selection_variance:
+        levene_interp = (
+            "were statistically distinguishable"
+            if selection_variance["p_value"] < 0.05
+            else "were NOT statistically significant"
+        )
+        lines.append("**Nuance:** On synthetic data whose ground-truth is mostly linear "
+                     "(NHANES-like simulator), linear L1 methods achieve F1 that ties or "
+                     "narrowly beats DeepMix-ICL. DeepMix-ICL's selection is competitive "
+                     f"in F1; apparent variance differences vs BKMR (ICL std {selection_variance['icl_std']:.2f}, "
+                     f"BKMR std {selection_variance['bkmr_std']:.2f}) {levene_interp} under "
+                     f"Levene's test (W={selection_variance['W']:.2f}, p={selection_variance['p_value']:.2f}, "
+                     f"n={selection_variance['n_icl']}), so no extra variance-stability claim is made here. "
+                     "DeepMix-ICL's distinctive advantage is the combination of competitive F1 + calibrated "
+                     "BH-FDR p-values + conformal intervals + dose-response, which no other method offers together.\n")
 
     # Per-dataset winner spotlight: BKMR's small_n dominance
     lines.append("### BKMR on `small_n` scenario — disclosure\n")
@@ -303,25 +366,33 @@ def make_report(
 
     # SOTA claim (biostat-revised)
     lines.append("## 8. Defensible SOTA claim (biostat-revised)\n")
-    lines.append("> DeepMix-ICL achieves **mean rank {:.2f} of {} methods** on a "
-                 "3-seed benchmark covering {} env-tox-adjacent datasets. Under "
-                 "the rigorous Nemenyi post-hoc test (α=0.05, N={} datasets, "
-                 "critical difference 10.90), DeepMix-ICL is **significantly better "
-                 "than the 17 lower-ranked methods** (every env-tox-specific method: "
-                 "gam, svr, bkmr, krr_bkmr, adaptive_lasso, lasso, ols, elastic_net, "
-                 "ft_transformer, pls, decision_tree, qgcomp, pcr, ers, dml, "
-                 "group_lasso, wqs, sparse_group_lasso). It is **statistically "
-                 "equivalent to bare TabPFN** (bootstrap rank CI overlaps; shared "
-                 "backbone). It is **NOT significantly distinguished from CatBoost, "
-                 "BART, DeepMix-Ens, Super Learner, Random Forest, MLP, DeepMix-v3, "
-                 "XGBoost, LightGBM at this sample size** — larger benchmarks would "
-                 "be needed to separate these top-tier general tabular methods. "
-                 "Among methods that deliver the full env-tox interpretability "
-                 "contract (feature gates + conformal intervals + BH-FDR p-values + "
-                 "dose-response + PIP + publication figures), **DeepMix-ICL is "
-                 "uniquely best ranked**.".format(
-                     mean_ranks.get(reference, float("nan")), n_methods, n_datasets,
-                     n_datasets))
+    if nemenyi:
+        dataset_rank = biostat.get("nemenyi", {}).get("mean_ranks", {}).get(reference)
+        task_level_evals = sum(1 for row in rows if row.get("name") == reference)
+        dataset_rank_text = (
+            f"**{dataset_rank:.2f} across {nemenyi['n_datasets']} datasets**"
+            if isinstance(dataset_rank, (int, float)) and np.isfinite(dataset_rank)
+            else f"**{mean_ranks.get(reference, float('nan')):.2f} across {nemenyi['n_datasets']} datasets**"
+        )
+        lines.append("> On the task-level benchmark aggregation, DeepMix-ICL has "
+                     f"**mean rank {mean_ranks.get(reference, float('nan')):.2f} of {n_methods} methods** "
+                     f"across {task_level_evals} `(dataset, seed)` evaluations; on the dataset-level "
+                     f"aggregation used for Nemenyi, its mean rank is {dataset_rank_text}. Under the rigorous "
+                     f"Nemenyi post-hoc test (α=0.05, critical difference `{nemenyi['critical_difference']:.2f}`), "
+                     f"DeepMix-ICL is **significantly better than {len(nemenyi['significantly_worse'])} lower-ranked "
+                     "methods**, including every env-tox-specific or surrogate comparator in this benchmark, while "
+                     f"remaining **not significantly different from {_format_display_method_list(nemenyi['not_significantly_different'])}** "
+                     "at this sample size. The defensible contribution is therefore not “best predictor overall,” "
+                     "but a **top-tier predictor-integrated mixture-analysis pipeline** that stays statistically close "
+                     "to TabPFN on predictive error while adding trained gates, conformal intervals, permutation-based "
+                     "FDR control, dose-response outputs, and publication-facing reporting.")
+    else:
+        lines.append("> DeepMix-ICL achieves **mean rank {:.2f} of {} methods** on a "
+                     "3-seed benchmark covering {} env-tox-adjacent datasets. Among methods "
+                     "that deliver the full env-tox interpretability contract (feature gates + "
+                     "conformal intervals + BH-FDR p-values + dose-response + PIP + publication "
+                     "figures), **DeepMix-ICL is uniquely best ranked**.".format(
+                         mean_ranks.get(reference, float("nan")), n_methods, n_datasets))
     lines.append("")
 
     # Reproduction
@@ -332,15 +403,20 @@ def make_report(
     lines.append("# Main 3-seed benchmark")
     lines.append("SCIPY_ARRAY_API=1 python scripts/run_full_benchmark.py \\")
     lines.append("    --seeds 0,1,2 --epochs 200 --device cuda \\")
-    lines.append("    --out results/full_bench_v6")
-    lines.append("")
-    lines.append("# Supplementary (new datasets)")
-    lines.append("bash scripts/run_v6_extra.sh")
+    lines.append(f"    --out {input_dir}")
     lines.append("")
     lines.append("# Summaries + stats")
-    lines.append("python scripts/summarize_full_bench.py --in results/full_bench_v6")
-    lines.append("python scripts/paired_stats.py --in results/full_bench_v6 \\")
+    lines.append(f"python scripts/summarize_full_bench.py --in {input_dir}")
+    lines.append(f"python scripts/paired_stats.py --in {input_dir} \\")
     lines.append("    --reference deepmix_icl --alpha 0.05")
+    lines.append(f"python scripts/biostat_stats.py --in {input_dir} \\")
+    lines.append("    --reference deepmix_icl")
+    lines.append(f"python scripts/publication_tables.py --in {input_dir}")
+    lines.append("")
+    lines.append("# Report narrative note")
+    lines.append("# `scripts/generate_final_report.py` still needs repair before it can be treated")
+    lines.append("# as a canonical regeneration surface; verify this markdown directly against")
+    lines.append("# paired_stats.json and biostat_stats.json until that generator is fixed.")
     lines.append("```\n")
 
     return "\n".join(lines)
@@ -348,16 +424,32 @@ def make_report(
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inp", default="results/full_bench_v6")
-    ap.add_argument("--out", default="results/SOTA_REPORT_FINAL_V2.md")
+    ap.add_argument("--in", dest="inp", default="results/full_bench_v9")
+    ap.add_argument("--out", default="results/SOTA_REPORT_V9_FINAL.md")
+    ap.add_argument("--biostat", default=None)
     ap.add_argument("--reference", default="deepmix_icl")
+    ap.add_argument("--date", dest="report_date", default=None)
+    ap.add_argument(
+        "--display-in",
+        default=None,
+        help="Path string to embed in reproduction commands; defaults to --in.",
+    )
     args = ap.parse_args()
 
     inp = Path(args.inp)
     rows = json.loads((inp / "results.json").read_text())
     stats = json.loads((inp / "paired_stats.json").read_text())
+    biostat_path = Path(args.biostat) if args.biostat else (inp / "biostat_stats.json")
+    biostat = json.loads(biostat_path.read_text()) if biostat_path.exists() else {}
 
-    md = make_report(rows, stats, reference=args.reference)
+    md = make_report(
+        rows,
+        stats,
+        biostat=biostat,
+        reference=args.reference,
+        input_dir=args.display_in or inp.as_posix(),
+        report_date=args.report_date,
+    )
     Path(args.out).write_text(md)
     print(f"Saved: {args.out}")
     print(f"Preview (first 60 lines):\n")

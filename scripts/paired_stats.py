@@ -209,7 +209,7 @@ def per_dataset_seed_win_counts(
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--in", dest="inp", default="results/full_bench_v5")
+    p.add_argument("--in", dest="inp", default="results/full_bench_v9")
     p.add_argument("--reference", default="deepmix_icl")
     p.add_argument("--alpha", type=float, default=0.05)
     args = p.parse_args()

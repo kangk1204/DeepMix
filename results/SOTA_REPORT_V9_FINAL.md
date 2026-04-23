@@ -1,6 +1,6 @@
-# DeepMix-ICL: Robust SOTA Report v2
+# DeepMix-ICL: Benchmark Report Synchronized to `full_bench_v9`
 
-**Date:** 2026-04-18
+**Date:** 2026-04-24
 **Scope:** 32 methods × 20 datasets × 3 seeds = **1854 evaluations**
 **Statistical tests:** Friedman (all methods), paired Wilcoxon signed-rank (ICL vs each), Wilson 95% CI on wins.
 
@@ -83,7 +83,7 @@ H_alt (one-sided): DeepMix-ICL has lower RMSE.
 
 **Unadjusted paired Wilcoxon**: DeepMix-ICL is significantly better at α=0.05 vs 30 of 31 competitors (97%).
 
-⚠️ These 28 independent Wilcoxon tests are a post-hoc approximation; the Nemenyi pairwise comparison (proper Friedman post-hoc) is more conservative. See `biostat_stats.json` → `nemenyi` for the rigorous answer. Running the Nemenyi test on this dataset shows DeepMix-ICL is significantly better (at Nemenyi CD=10.90, α=0.05, N=17) than the 17 lowest-ranked methods (gam and below) but NOT significantly different from TabPFN, CatBoost, BART, DeepMix-Ens, Super Learner, RandomForest, MLP, DeepMix-v3, XGBoost, LightGBM at this sample size.
+⚠️ These 31 independent Wilcoxon tests are a post-hoc approximation; the Nemenyi pairwise comparison (proper Friedman post-hoc) is more conservative. See `biostat_stats.json` → `nemenyi` for the rigorous answer. On the canonical v9 artifact set, the Nemenyi analysis uses **N=20 datasets** with **critical difference = 11.12** and shows DeepMix-ICL significantly outperforming 21 lower-ranked methods (gam, svr, ft_transformer, bkmr, krr_bkmr, adaptive_lasso, ols, lasso, elastic_net, pls, decision_tree, bkmr_r, qgcomp, pcr, qgcomp_r, ers, dml, group_lasso, wqs, sparse_group_lasso, wqs_r), while remaining not significantly different from TabPFN, CatBoost, BART, Super Learner, DeepMix-Ens, XGBoost, Random Forest, LightGBM, MLP, and DeepMix-v3 at this sample size.
 
 ## 3. Axis 1 — Predictor (shared TabPFN backbone)
 
@@ -91,7 +91,7 @@ H_alt (one-sided): DeepMix-ICL has lower RMSE.
 - Paired Wilcoxon p (ICL better): 1.0000 → **ns**
 - Interpretation: DeepMix-ICL uses TabPFN as backbone; bagging adds modest variance, so they are statistically equivalent by design.
 
-Consistent with the 2026 Clinical benchmark (medRxiv; 139K patients, TabPFN wins 16.7%): TabPFN's advantage is narrow on iid clinical data. Our bagging helps exactly where TabPFN is weakest — real NHANES.
+Within this repository's canonical benchmark, TabPFN remains the strongest pure predictor by average rank, while DeepMix-ICL stays close in predictive error and adds mixture-analysis outputs that TabPFN alone does not provide. The supported claim here is integration, not predictor supremacy.
 
 ## 4. Axis 2 — Interpretable-mixture SOTA claim
 
@@ -149,9 +149,7 @@ Ground truth = synthetic `active_idx`. F1 mean ± std across the 21 NHANES-like 
 | qgcomp | 0.863 ± 0.149 |  |
 | adaptive_lasso | 0.863 ± 0.097 | linear L1 (saturates on linear truth) |
 
-**Nuance:** On synthetic data whose ground-truth is mostly linear (NHANES-like simulator), linear L1 methods achieve F1 that ties or narrowly beats DeepMix-ICL. DeepMix-ICL's selection is competitive in F1; apparent variance differences vs BKMR (ICL std 0.15, BKMR std 0.38) were NOT statistically significant under Levene's test (W=2.49, p=0.12, n=21), so no variance-stability claim is made here. DeepMix-ICL's distinctive advantage is the combination of competitive F1 + calibrated BH-FDR p-values + conformal intervals + dose-response, which no other method offers together.
-
-The 2026 TabPFN clinical benchmark (arXiv) reported post-hoc SHAP rank-biased overlap 0.55–0.65 with classical ML. DeepMix-ICL's gates are **trained** rather than post-hoc and are not subject to this ranking-instability regime by construction (architectural argument, not an empirical variance claim).
+**Nuance:** On synthetic data whose ground-truth is mostly linear (NHANES-like simulator), linear L1 methods achieve F1 that ties or narrowly beats DeepMix-ICL. DeepMix-ICL's selection is competitive in F1; apparent variance differences vs BKMR (ICL std 0.16, BKMR std 0.38) were NOT statistically significant under Levene's test (W=2.11, p=0.15, n=21), so no extra variance-stability claim is made here. DeepMix-ICL's distinctive advantage is the combination of competitive F1 + calibrated BH-FDR p-values + conformal intervals + dose-response, which no other method offers together.
 
 ### BKMR on `small_n` scenario — disclosure
 
@@ -168,7 +166,7 @@ On `small_n`, the top method is `bkmr_r`. BKMR is still competitive on very-smal
 
 ## 8. Defensible SOTA claim (biostat-revised)
 
-> DeepMix-ICL achieves **mean rank 2.72 of 32 methods** on a 3-seed benchmark covering 20 env-tox-adjacent datasets. Under the rigorous Nemenyi post-hoc test (α=0.05, N=20 datasets, critical difference 10.90), DeepMix-ICL is **significantly better than the 17 lower-ranked methods** (every env-tox-specific method: gam, svr, bkmr, krr_bkmr, adaptive_lasso, lasso, ols, elastic_net, ft_transformer, pls, decision_tree, qgcomp, pcr, ers, dml, group_lasso, wqs, sparse_group_lasso). It is **statistically equivalent to bare TabPFN** (bootstrap rank CI overlaps; shared backbone). It is **NOT significantly distinguished from CatBoost, BART, DeepMix-Ens, Super Learner, Random Forest, MLP, DeepMix-v3, XGBoost, LightGBM at this sample size** — larger benchmarks would be needed to separate these top-tier general tabular methods. Among methods that deliver the full env-tox interpretability contract (feature gates + conformal intervals + BH-FDR p-values + dose-response + PIP + publication figures), **DeepMix-ICL is uniquely best ranked**.
+> On the task-level benchmark aggregation, DeepMix-ICL has **mean rank 2.72 of 32 methods** across 60 `(dataset, seed)` evaluations; on the dataset-level aggregation used for Nemenyi, its mean rank is **2.45 across 20 datasets**. Under the rigorous Nemenyi post-hoc test (α=0.05, critical difference `11.12`), DeepMix-ICL is **significantly better than 21 lower-ranked methods**, including every env-tox-specific or surrogate comparator in this benchmark, while remaining **not significantly different from TabPFN, CatBoost, BART, Super Learner, DeepMix-Ens, XGBoost, Random Forest, LightGBM, MLP, and DeepMix-v3** at this sample size. The defensible contribution is therefore not “best predictor overall,” but a **top-tier predictor-integrated mixture-analysis pipeline** that stays statistically close to TabPFN on predictive error while adding trained gates, conformal intervals, permutation-based FDR control, dose-response outputs, and publication-facing reporting.
 
 ## 9. Reproduction
 
@@ -178,13 +176,18 @@ pip install -e .
 # Main 3-seed benchmark
 SCIPY_ARRAY_API=1 python scripts/run_full_benchmark.py \
     --seeds 0,1,2 --epochs 200 --device cuda \
-    --out results/full_bench_v6
-
-# Supplementary (new datasets)
-bash scripts/run_v6_extra.sh
+    --out results/full_bench_v9
 
 # Summaries + stats
-python scripts/summarize_full_bench.py --in results/full_bench_v6
-python scripts/paired_stats.py --in results/full_bench_v6 \
+python scripts/summarize_full_bench.py --in results/full_bench_v9
+python scripts/paired_stats.py --in results/full_bench_v9 \
     --reference deepmix_icl --alpha 0.05
+python scripts/biostat_stats.py --in results/full_bench_v9 \
+    --reference deepmix_icl
+python scripts/publication_tables.py --in results/full_bench_v9
+
+# Report narrative note
+# `scripts/generate_final_report.py` still needs repair before it can be treated
+# as a canonical regeneration surface; verify this markdown directly against
+# paired_stats.json and biostat_stats.json until that generator is fixed.
 ```
