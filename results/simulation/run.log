@@ -1,0 +1,41 @@
+Running S1 | seed=0 ... done | rmse=1.0166 | f1=0.462 | elapsed=461.16s
+Running S1 | seed=1 ... done | rmse=1.0766 | f1=0.462 | elapsed=794.03s
+Running S1 | seed=2 ... done | rmse=1.0722 | f1=0.462 | elapsed=834.89s
+Running S1 | seed=3 ... done | rmse=0.9703 | f1=0.462 | elapsed=910.91s
+Running S1 | seed=4 ... done | rmse=0.9720 | f1=0.462 | elapsed=953.03s
+Running S2 | seed=0 ... done | rmse=1.1591 | f1=0.462 | elapsed=8.41s
+Running S2 | seed=1 ... done | rmse=1.1174 | f1=0.462 | elapsed=7.82s
+Running S2 | seed=2 ... done | rmse=1.1597 | f1=0.500 | elapsed=5.46s
+Running S2 | seed=3 ... done | rmse=1.1248 | f1=0.462 | elapsed=8.04s
+Running S2 | seed=4 ... done | rmse=1.2324 | f1=0.462 | elapsed=8.21s
+Running S3 | seed=0 ... done | rmse=1.2693 | f1=0.571 | elapsed=515.68s
+Running S3 | seed=1 ... done | rmse=1.2464 | f1=0.615 | elapsed=555.2s
+Running S3 | seed=2 ... done | rmse=1.3420 | f1=0.571 | elapsed=579.46s
+Running S3 | seed=3 ... done | rmse=1.2820 | f1=0.571 | elapsed=154.31s
+Running S3 | seed=4 ... done | rmse=1.3803 | f1=0.571 | elapsed=5.4s
+Running S4 | seed=0 ... done | rmse=1.1430 | f1=0.213 | elapsed=4.05s
+Running S4 | seed=1 ... done | rmse=1.1133 | f1=0.217 | elapsed=2.15s
+Running S4 | seed=2 ... done | rmse=1.0926 | f1=0.217 | elapsed=1.29s
+Running S4 | seed=3 ... done | rmse=1.1542 | f1=0.227 | elapsed=1.83s
+Running S4 | seed=4 ... done | rmse=1.0633 | f1=0.222 | elapsed=1.44s
+Running S5 | seed=0 ... done | rmse=1.0203 | f1=0.333 | elapsed=2.26s
+Running S5 | seed=1 ... done | rmse=1.0014 | f1=0.333 | elapsed=2.81s
+Running S5 | seed=2 ... done | rmse=1.0577 | f1=0.333 | elapsed=2.65s
+Running S5 | seed=3 ... done | rmse=1.0241 | f1=0.333 | elapsed=7.84s
+Running S5 | seed=4 ... done | rmse=1.0018 | f1=0.333 | elapsed=358.5s
+Running S6 | seed=0 ... done | rmse=0.7646 | f1=0.462 | elapsed=406.58s
+Running S6 | seed=1 ... done | rmse=0.6925 | f1=0.462 | elapsed=491.32s
+Running S6 | seed=2 ... done | rmse=0.7700 | f1=0.462 | elapsed=403.58s
+Running S6 | seed=3 ... done | rmse=0.7380 | f1=0.462 | elapsed=143.48s
+Running S6 | seed=4 ... done | rmse=0.6913 | f1=0.462 | elapsed=1.6s
+
+Results saved to results/simulation/results.json
+
+=== SUMMARY ===
+Scenario Metric   F1       TPR      FPR      n_sel 
+S1     1.0216   0.462    1.000    1.000    10.0
+S2     1.1587   0.469    1.000    0.971    9.8
+S3     1.3040   0.580    1.000    0.967    9.8
+S4     1.1133   0.219    1.000    0.791    40.6
+S5     1.0211   0.333    1.000    1.000    10.0
+S6     0.7313   0.462    1.000    1.000    10.0

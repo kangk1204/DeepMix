@@ -1,0 +1,142 @@
+# Project Context
+
+## Research question
+Retrofit this existing DeepMix repository with an autonomous research loop that first audits the current analysis pipeline end-to-end, then improves the weakest validated components, and lands a defensible manuscript package for a methods paper on DeepMix-ICL for environmental exposure mixture analysis.
+
+Original user seed:
+
+> 현재 분석 파이프라인 구축한것을 상세히 파악 후 개선, 논문작성 진행
+
+Working paper question:
+
+Can the current DeepMix-ICL codebase support a publication-ready methods narrative in which the contribution is an integrated environmental-mixture analysis pipeline layered on top of TabPFN-class prediction, with all claims synchronized to verified benchmark, recovery-study, and case-study artifacts?
+
+## Project mode
+Brownfield repo retrofit
+
+## Input mode
+Existing repo retrofit
+
+## Domain
+Environmental mixture analysis, environmental epidemiology, interpretable tabular ML, and methods-paper writing
+
+## Data
+- Path(s): `/home/keunsoo/projects/09_DeepMixAutoencoder/deepmix/benchmark/nhanes_like.py`
+  Size / shape: code-defined synthetic generator; scenario-dependent `n`, `p`, `q`
+  Format: Python simulator, deterministic under seed
+  Provenance: in-repo synthetic benchmark generator
+  Known issues: claims depend on simulator realism; linear-ish ground truth can advantage linear selectors
+
+- Path(s): `/home/keunsoo/projects/09_DeepMixAutoencoder/deepmix/benchmark/tabular_datasets.py`
+  Size / shape: code-defined loaders/splits for public tabular benchmarks
+  Format: Python loader logic
+  Provenance: public tabular benchmark datasets assembled through code
+  Known issues: source-specific preprocessing and split policy must be audited before final manuscript wording
+
+- Path(s): `/home/keunsoo/projects/07_DeepMix/data/nhanes_raw`
+  Size / shape: multi-cycle NHANES XPT tree under `raw/nhanes/<cycle>/*.XPT`
+  Format: CDC XPT files
+  Provenance: public NHANES raw data
+  Known issues: real-NHANES claims must remain observational; cycle-specific LOD handling must be documented; survey-weight usage must be explicit
+
+- Path(s): `/home/keunsoo/projects/09_DeepMixAutoencoder/data/nhanes_extra/2015-2016/PHTHTE_I.XPT`
+  Size / shape: single extra NHANES XPT file currently present in repo-local data area
+  Format: CDC XPT
+  Provenance: public NHANES raw data
+  Known issues: appears ancillary; not clearly wired into the main pipeline yet
+
+## Prior work the user flagged as relevant
+The user did not explicitly name outside papers in the request. Bootstrap from the repo's active comparison set and manuscript narrative:
+
+- TabPFN: predictor backbone and main performance comparator
+- BKMR / BKMR-R: classical nonlinear mixture baseline and interaction/psi comparator
+- qgcomp / qgcomp-R: classical mixture-effect comparator
+- WQS / gWQS: classical weighted mixture baseline
+- Super Learner, CatBoost, BART, FT-Transformer, MLP, Random Forest, XGBoost, LightGBM: modern tabular comparators
+
+## Existing project shape (if brownfield)
+- Repo root: `/home/keunsoo/projects/09_DeepMixAutoencoder`
+- Core package: `/home/keunsoo/projects/09_DeepMixAutoencoder/deepmix`
+- Main benchmark runner: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/run_full_benchmark.py`
+- NHANES-like benchmark: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/run_nhanes_like_v3.py`
+- Classical simulation suite: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/run_simulation.py`
+- Real NHANES runner: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/run_nhanes.py`
+- Truth-recovery study: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/truth_recovery.py`
+- Interaction-recovery study: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/interaction_recovery.py`
+- Semi-synthetic NHANES study: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/semi_synthetic_nhanes.py`
+- Benchmark summarization/statistics: `/home/keunsoo/projects/09_DeepMixAutoencoder/scripts/{summarize_full_bench.py,paired_stats.py,biostat_stats.py,publication_tables.py,generate_final_report.py}`
+- Current manuscript outline: `/home/keunsoo/projects/09_DeepMixAutoencoder/results/METHODS_PAPER_OUTLINE.md`
+- Current benchmark narrative: `/home/keunsoo/projects/09_DeepMixAutoencoder/results/SOTA_REPORT_V9_FINAL.md`
+- No dedicated root `manuscript/` directory exists yet; manuscript package should initially live under `outputs/manuscript/`
+
+## Existing paper (if improvement/rebuttal/extension mode)
+Path: `/home/keunsoo/projects/09_DeepMixAutoencoder/results/METHODS_PAPER_OUTLINE.md`
+
+Summary:
+The current outline frames DeepMix-ICL as a methods pipeline that layers interpretability and uncertainty tooling on top of a TabPFN-based predictor. It already sketches the benchmark axis, psi recovery, interaction recovery, ablation, and NHANES case study, and it correctly narrows novelty to integration rather than pure prediction. However, the outline still marks some sections as incomplete, especially ablation completeness, figure generation, and NHANES case-study narrative.
+
+## Current canonical evidence (if any)
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/results.json`
+  Current authoritative benchmark data: 32 methods x 20 datasets x 3 seeds
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/paired_stats.json`
+  Current paired Wilcoxon and summary statistics backing benchmark-comparison claims
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/biostat_stats.json`
+  Current Nemenyi, bootstrap rank CI, and per-dataset paired inference backing rigorous benchmark claims
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/PUBLICATION_TABLE_1_ranking.{md,tex}`
+  Derived manuscript tables for overall ranking; should be regenerated from v9 JSON if numbers change
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/PUBLICATION_TABLE_2_envtox.{md,tex}`
+  Derived manuscript tables for env-tox head-to-head comparisons
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/full_bench_v9/PUBLICATION_TABLE_3_per_dataset.{md,tex}`
+  Derived manuscript tables for per-dataset benchmark reporting
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/truth_recovery/truth_recovery_psi.json`
+  Current authoritative psi recovery evidence
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/interaction_recovery/interaction_recovery.json`
+  Current authoritative interaction-recovery evidence
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/semi_synthetic_v2/results.json`
+  Current authoritative semi-synthetic NHANES evidence
+
+- `/home/keunsoo/projects/09_DeepMixAutoencoder/results/SOTA_REPORT_V9_FINAL.md`
+  Narrative summary only; not authoritative if it disagrees with the JSON artifacts above
+
+Known bootstrap inconsistency:
+
+- `results/SOTA_REPORT_V9_FINAL.md` still contains old `full_bench_v6` reproduction commands and a copied Nemenyi sentence that references `N=17`, while the report header and canonical v9 artifacts describe a 20-dataset benchmark. Future loops must treat this as a stale-claim risk and repair it before using the report in a manuscript package.
+
+## Hard constraints
+- Preserve the central claim boundary: DeepMix-ICL is an integrated methods pipeline, not a new predictor that supersedes TabPFN.
+- Preserve baseline honesty: Python `bkmr`, `wqs`, `qgcomp`, and `bart` implementations are surrogates/approximations unless canonical R bridges are explicitly used and verified.
+- Do not claim causal effects from NHANES analyses.
+- Do not promote exploratory outputs to canonical evidence without clean regeneration and sanity checks.
+- No fabricated citations, no unsupported numbers, no stale copy-forward prose.
+- Prefer existing project patterns and code paths; do not add new dependencies unless clearly necessary.
+- Keep loop-local exploratory artifacts under `outputs/`; edit real project files in place only when the change belongs in the project.
+
+## Budget ceiling
+- Wall-clock: 24 hours total agent work before landing mode
+- Token / compute: prefer targeted reruns; at most one full canonical benchmark refresh plus targeted supporting analyses unless current artifacts are invalid
+- Max iterations before pivot trigger: 3 consecutive non-improving iterations
+
+## Target venue / tier (optional)
+Methods-paper standard with honest preprint readiness first. Candidate venues already suggested in repo narrative: Nature Methods, Bioinformatics, or Environmental Health Perspectives; final venue wording must wait until the manuscript package and evidence quality are aligned.
+
+## Domain-specific pitfalls to watch
+- Baselines must be strong and recent
+- Every non-trivial methods claim needs an ablation
+- Multiple seeds and variance reporting are core, not optional
+- Hyperparameter tuning on the test set is disqualifying
+- Pre-specified vs post-hoc analyses must be distinguished honestly
+- Sensitivity analyses are expected for key modeling choices
+- Observational NHANES associations are not causal effects
+- Real-data preprocessing choices such as LOD handling and survey-weight usage must be explicit
+- Manuscript-facing numbers must trace to named canonical artifacts, not copied markdown prose
+
+## Addenda from the loop
+(The loop may append here. Original bootstrap content above this line is never edited.)

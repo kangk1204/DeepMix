@@ -1,0 +1,63 @@
+
+>>> scenario=easy
+    deepmix_icl        ψ̂=-0.079 [-0.129, -0.033] ψ_true=+0.012 bias=-0.091 covered=False
+    plain_tabpfn       ψ̂=-0.089 [-0.146, -0.039] ψ_true=+0.012 bias=-0.101 covered=False
+    qgcomp             ψ̂=+0.021 [-0.015, +0.056] ψ_true=+0.012 bias=+0.008 covered=True
+    bkmr_surrogate     ψ̂=+0.010 [-0.029, +0.045] ψ_true=+0.012 bias=-0.003 covered=True
+    deepmix_icl        ψ̂=-0.023 [-0.060, +0.027] ψ_true=+0.038 bias=-0.061 covered=False
+    plain_tabpfn       ψ̂=-0.033 [-0.071, +0.016] ψ_true=+0.038 bias=-0.071 covered=False
+    qgcomp             ψ̂=+0.040 [+0.016, +0.063] ψ_true=+0.038 bias=+0.001 covered=True
+    bkmr_surrogate     ψ̂=+0.039 [+0.011, +0.080] ψ_true=+0.038 bias=+0.001 covered=True
+    deepmix_icl        ψ̂=-0.032 [-0.070, +0.010] ψ_true=+0.005 bias=-0.038 covered=True
+    plain_tabpfn       ψ̂=-0.048 [-0.087, -0.006] ψ_true=+0.005 bias=-0.053 covered=False
+    qgcomp             ψ̂=+0.048 [+0.022, +0.077] ψ_true=+0.005 bias=+0.043 covered=False
+    bkmr_surrogate     ψ̂=+0.015 [-0.019, +0.052] ψ_true=+0.005 bias=+0.010 covered=True
+
+>>> scenario=hard
+    deepmix_icl        ψ̂=-0.102 [-0.153, -0.050] ψ_true=-0.009 bias=-0.093 covered=False
+    plain_tabpfn       ψ̂=-0.094 [-0.147, -0.039] ψ_true=-0.009 bias=-0.085 covered=False
+    qgcomp             ψ̂=+0.020 [-0.010, +0.062] ψ_true=-0.009 bias=+0.029 covered=True
+    bkmr_surrogate     ψ̂=-0.004 [-0.049, +0.034] ψ_true=-0.009 bias=+0.004 covered=True
+    deepmix_icl        ψ̂=-0.060 [-0.100, -0.028] ψ_true=-0.005 bias=-0.055 covered=False
+    plain_tabpfn       ψ̂=-0.076 [-0.115, -0.044] ψ_true=-0.005 bias=-0.071 covered=False
+    qgcomp             ψ̂=+0.018 [-0.024, +0.056] ψ_true=-0.005 bias=+0.023 covered=True
+    bkmr_surrogate     ψ̂=-0.001 [-0.034, +0.029] ψ_true=-0.005 bias=+0.004 covered=True
+    deepmix_icl        ψ̂=-0.078 [-0.138, -0.024] ψ_true=+0.015 bias=-0.094 covered=False
+    plain_tabpfn       ψ̂=-0.090 [-0.143, -0.036] ψ_true=+0.015 bias=-0.105 covered=False
+    qgcomp             ψ̂=-0.019 [-0.047, +0.015] ψ_true=+0.015 bias=-0.035 covered=False
+    bkmr_surrogate     ψ̂=+0.019 [-0.025, +0.062] ψ_true=+0.015 bias=+0.003 covered=True
+
+>>> scenario=sparse
+    deepmix_icl        ψ̂=-0.082 [-0.116, -0.045] ψ_true=-0.029 bias=-0.053 covered=False
+    plain_tabpfn       ψ̂=-0.083 [-0.117, -0.047] ψ_true=-0.029 bias=-0.054 covered=False
+    qgcomp             ψ̂=-0.018 [-0.038, +0.003] ψ_true=-0.029 bias=+0.011 covered=True
+    bkmr_surrogate     ψ̂=-0.035 [-0.059, -0.007] ψ_true=-0.029 bias=-0.006 covered=True
+    deepmix_icl        ψ̂=-0.017 [-0.050, +0.016] ψ_true=+0.029 bias=-0.046 covered=False
+    plain_tabpfn       ψ̂=-0.008 [-0.039, +0.027] ψ_true=+0.029 bias=-0.037 covered=False
+    qgcomp             ψ̂=+0.025 [-0.003, +0.053] ψ_true=+0.029 bias=-0.004 covered=True
+    bkmr_surrogate     ψ̂=+0.024 [+0.001, +0.050] ψ_true=+0.029 bias=-0.005 covered=True
+    deepmix_icl        ψ̂=-0.077 [-0.110, -0.044] ψ_true=-0.046 bias=-0.031 covered=True
+    plain_tabpfn       ψ̂=-0.077 [-0.111, -0.044] ψ_true=-0.046 bias=-0.031 covered=True
+    qgcomp             ψ̂=-0.024 [-0.059, +0.017] ψ_true=-0.046 bias=+0.022 covered=True
+    bkmr_surrogate     ψ̂=-0.033 [-0.058, -0.009] ψ_true=-0.046 bias=+0.013 covered=True
+
+>>> scenario=small_n
+    deepmix_icl        ψ̂=-0.010 [-0.068, +0.048] ψ_true=-0.018 bias=+0.008 covered=True
+    plain_tabpfn       ψ̂=-0.042 [-0.106, +0.020] ψ_true=-0.018 bias=-0.024 covered=True
+    qgcomp             ψ̂=-0.008 [-0.097, +0.081] ψ_true=-0.018 bias=+0.011 covered=True
+    bkmr_surrogate     ψ̂=-0.004 [-0.061, +0.058] ψ_true=-0.018 bias=+0.014 covered=True
+    deepmix_icl        ψ̂=-0.098 [-0.179, +0.001] ψ_true=+0.012 bias=-0.110 covered=False
+    plain_tabpfn       ψ̂=-0.082 [-0.165, +0.020] ψ_true=+0.012 bias=-0.094 covered=True
+    qgcomp             ψ̂=+0.046 [-0.045, +0.125] ψ_true=+0.012 bias=+0.034 covered=True
+    bkmr_surrogate     ψ̂=-0.020 [-0.086, +0.066] ψ_true=+0.012 bias=-0.032 covered=True
+    deepmix_icl        ψ̂=+0.041 [-0.013, +0.089] ψ_true=+0.042 bias=-0.001 covered=True
+    plain_tabpfn       ψ̂=+0.039 [-0.018, +0.089] ψ_true=+0.042 bias=-0.002 covered=True
+    qgcomp             ψ̂=+0.009 [-0.041, +0.054] ψ_true=+0.042 bias=-0.033 covered=True
+    bkmr_surrogate     ψ̂=+0.044 [-0.013, +0.094] ψ_true=+0.042 bias=+0.003 covered=True
+
+=== ψ-recovery summary (nominal coverage = 0.95) ===
+Method                |bias| mean   |bias| std   coverage
+bkmr_surrogate             0.0081       0.0081    100.00%
+deepmix_icl                0.0567       0.0333     33.33%
+plain_tabpfn               0.0607       0.0313     33.33%
+qgcomp                     0.0211       0.0132     83.33%

@@ -1,0 +1,39 @@
+# NHANES real data configuration
+
+data:
+  data_dir: "../07_DeepMix/data/nhanes_raw"
+  cycles: ["2015-2016", "2017-2018"]
+  files:
+    exposures: ["PBCD"]      # Blood metals (Pb, Cd, Hg, etc.)
+    covariates: ["DEMO"]     # Demographics
+    outcomes: ["BMX", "TCHOL", "GHB"]
+  lod_multiplier: 0.7071   # LOD / sqrt(2)
+  log_transform: true
+  standardize: true
+
+exposures:
+  heavy_metals:             # PBCD columns to use
+    - LBXBPB   # Lead
+    - LBXBCD   # Cadmium
+    - LBXTHG   # Total Mercury
+
+outcomes:
+  bmi: "BMXBMI"
+  cholesterol: "LBXTC"
+  hba1c: "LBXGH"
+
+covariates:
+  age: "RIDAGEYR"
+  sex: "RIAGENDR"
+  race: "RIDRETH3"
+  income_ratio: "INDFMPIR"
+  smoking: "SMQ020"
+
+training:
+  epochs: 500
+  batch_size: 128
+  alpha: 1.0
+  beta: 0.5
+  lambda_max: 1.5e-2
+  n_cv_folds: 5
+  use_survey_weights: true   # weighted loss for NHANES complex survey

@@ -1,0 +1,36 @@
+
+>>> scenario=easy seed=0
+  deepmix_icl        AUROC=0.931  top-3-prec=0.333  F1=0.333  (n_pairs=66, n_true=3)
+  plain_tabpfn       AUROC=0.788  top-3-prec=0.000  F1=0.000  (n_pairs=66, n_true=3)
+  bkmr_surrogate     AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=66, n_true=3)
+  qgcomp             AUROC=0.101  top-3-prec=0.000  F1=0.000  (n_pairs=66, n_true=3)
+  random_forest      AUROC=0.989  top-3-prec=0.667  F1=0.667  (n_pairs=66, n_true=3)
+
+>>> scenario=easy seed=1
+  deepmix_icl        AUROC=0.989  top-3-prec=0.667  F1=0.667  (n_pairs=66, n_true=3)
+  plain_tabpfn       AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=66, n_true=3)
+  bkmr_surrogate     AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=66, n_true=3)
+  qgcomp             AUROC=0.190  top-3-prec=0.000  F1=0.000  (n_pairs=66, n_true=3)
+  random_forest      AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=66, n_true=3)
+
+>>> scenario=hard_p15 seed=0
+  deepmix_icl        AUROC=0.990  top-3-prec=0.667  F1=0.667  (n_pairs=105, n_true=3)
+  plain_tabpfn       AUROC=0.971  top-3-prec=0.333  F1=0.333  (n_pairs=105, n_true=3)
+  bkmr_surrogate     AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=105, n_true=3)
+  qgcomp             AUROC=0.268  top-3-prec=0.000  F1=0.000  (n_pairs=105, n_true=3)
+  random_forest      AUROC=0.990  top-3-prec=0.667  F1=0.667  (n_pairs=105, n_true=3)
+
+>>> scenario=hard_p15 seed=1
+  deepmix_icl        AUROC=0.971  top-3-prec=0.000  F1=0.000  (n_pairs=105, n_true=3)
+  plain_tabpfn       AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=105, n_true=3)
+  bkmr_surrogate     AUROC=1.000  top-3-prec=1.000  F1=1.000  (n_pairs=105, n_true=3)
+  qgcomp             AUROC=0.278  top-3-prec=0.000  F1=0.000  (n_pairs=105, n_true=3)
+  random_forest      AUROC=0.990  top-3-prec=0.667  F1=0.667  (n_pairs=105, n_true=3)
+
+=== Interaction recovery summary (mean ± std across 2 seeds × 2 scenarios) ===
+Method                        AUROC     Top-k prec             F1
+bkmr_surrogate          1.000±0.000    1.000±0.000    1.000±0.000
+deepmix_icl             0.970±0.024    0.417±0.276    0.417±0.276
+plain_tabpfn            0.940±0.088    0.583±0.433    0.583±0.433
+qgcomp                  0.209±0.071    0.000±0.000    0.000±0.000
+random_forest           0.992±0.004    0.750±0.144    0.750±0.144

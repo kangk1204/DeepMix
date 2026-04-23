@@ -1,0 +1,28 @@
+NHANES bmi: exposure names = ['Lead_Pb', 'Cadmium_Cd', 'Mercury_Hg', 'Selenium_Se', 'Manganese_Mn']
+Correlation matrix (5×5):
+[[1.   0.48 0.35 0.62 0.53]
+ [0.48 1.   0.18 0.33 0.34]
+ [0.35 0.18 1.   0.42 0.36]
+ [0.62 0.33 0.42 1.   0.82]
+ [0.53 0.34 0.36 0.82 1.  ]]
+
+>>> seed=0
+  active_idx=[0, 2, 4], psi_true=-0.0139
+  deepmix_icl    RMSE=0.990  ψ̂=-0.0268  bias=-0.0130  covered=True
+  qgcomp         RMSE=1.488  ψ̂=-0.0268  bias=-0.0130  covered=True
+  bkmr           RMSE=0.977  ψ̂=-0.0165  bias=-0.0026  covered=True
+  lasso          RMSE=1.422  ψ̂=-0.0333  bias=-0.0195  covered=True
+
+>>> seed=1
+  active_idx=[0, 3, 4], psi_true=-0.0997
+  deepmix_icl    RMSE=1.072  ψ̂=-0.0659  bias=+0.0338  covered=False
+  qgcomp         RMSE=1.886  ψ̂=-0.0659  bias=+0.0338  covered=True
+  bkmr           RMSE=1.017  ψ̂=-0.0926  bias=+0.0071  covered=True
+  lasso          RMSE=1.826  ψ̂=-0.0631  bias=+0.0366  covered=True
+
+=== Semi-synthetic NHANES (bmi) summary ===
+Method                   RMSE     |ψ bias|   Coverage
+bkmr                    0.997       0.0049     100.0%
+deepmix_icl             1.031       0.0234      50.0%
+lasso                   1.624       0.0281     100.0%
+qgcomp                  1.687       0.0234     100.0%

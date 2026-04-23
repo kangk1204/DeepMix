@@ -1,0 +1,38 @@
+# Simulation study configuration
+
+defaults:
+  - default  # inherits default.yaml
+
+simulation:
+  scenarios: ["s1", "s2", "s3", "s4", "s5", "s6"]
+  n_seeds: 10
+  n_samples: 2000
+  n_exposures: 10  # p
+  n_covariates: 3  # k
+  correlation_rho: 0.3
+  noise_sd: 1.0
+
+  # Scenario-specific overrides
+  s4_high_dim:
+    n_exposures: 50
+    n_samples: 1000
+    k_active: 5     # truly active exposures
+
+  s5_correlated:
+    correlation_rho: 0.7
+
+training:
+  epochs: 300
+  batch_size: 64
+  lambda_max: 1.5e-2
+  n_cv_folds: 5
+
+metrics:
+  - tpr
+  - fpr
+  - f1
+  - jaccard
+  - mse
+  - rmse
+  - weight_correlation
+  - weight_spearman

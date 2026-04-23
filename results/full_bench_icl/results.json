@@ -1,0 +1,1830 @@
+[
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 1.674306530594034,
+      "rmse": 1.2939499722145498,
+      "mae": 0.9898860032096852,
+      "r2": 0.40754029974892025,
+      "pearson": 0.6398341845753449
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "sensitivity": 0.75,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.8571428571428571,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.056719064712524414
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 1.1675118628778098,
+      "rmse": 1.0805146287199492,
+      "mae": 0.8477067787971388,
+      "r2": 0.5868715102755082,
+      "pearson": 0.7703046321569559
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.3181185722351074
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 1.1073813399072072,
+      "rmse": 1.0523218803708336,
+      "mae": 0.8360653328010506,
+      "r2": 0.6081489233203372,
+      "pearson": 0.7838624124408767
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.36328125
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 1.2372363090108547,
+      "rmse": 1.1123112464642506,
+      "mae": 0.8712124522076249,
+      "r2": 0.5621992512229796,
+      "pearson": 0.7600304079410446
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.433410882949829
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 0.9853101552557187,
+      "rmse": 0.9926279037261238,
+      "mae": 0.7816507894496926,
+      "r2": 0.651344273840923,
+      "pearson": 0.8088582844982185
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "sensitivity": 0.25,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.4,
+      "n_selected": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 4.193938732147217
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 1.1378493161907832,
+      "rmse": 1.066700199770668,
+      "mae": 0.83953010842662,
+      "r2": 0.5973677146429631,
+      "pearson": 0.774469343750948
+    },
+    "selection": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.875,
+      "fdr": 0.2,
+      "f1": 0.888888888888889,
+      "n_selected": 5.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 33.530614614486694,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 0.989275374669473,
+      "rmse": 0.994623232520472,
+      "mae": 0.7881510441689513,
+      "r2": 0.6499411659497596,
+      "pearson": 0.8083149985543888
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "sensitivity": 0.75,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.8571428571428571,
+      "n_selected": 3.0,
+      "auroc_selection": 0.875
+    },
+    "compute": {
+      "train_time_sec": 13.945507764816284,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "easy",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 2.3490320484451064,
+      "rmse": 1.5326552281726984,
+      "mae": 1.226352497036624,
+      "r2": 0.4854864157566279,
+      "pearson": 0.700307989641916
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.8,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.016658544540405273
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 1.376329738480312,
+      "rmse": 1.1731708053307122,
+      "mae": 0.9551641643797543,
+      "r2": 0.6985395123429724,
+      "pearson": 0.8406873135317393
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "sensitivity": 0.3333333333333333,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.5,
+      "n_selected": 2.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.13719487190246582
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 1.258713608357904,
+      "rmse": 1.121924065326127,
+      "mae": 0.9039763041064623,
+      "r2": 0.7243012284141395,
+      "pearson": 0.8587101847168833
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.9090909090909091,
+      "n_selected": 5.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4076404571533203
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 1.3789975891318378,
+      "rmse": 1.1743072805411017,
+      "mae": 0.9368350446265407,
+      "r2": 0.6979551672286299,
+      "pearson": 0.8355468311365698
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.9090909090909091,
+      "n_selected": 5.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.0248332023620605
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 1.1154571231213468,
+      "rmse": 1.0561520359878813,
+      "mae": 0.8492423366291524,
+      "r2": 0.7556790070757622,
+      "pearson": 0.8713065219790413
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "sensitivity": 0.3333333333333333,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.5,
+      "n_selected": 2.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 7.591676712036133
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 1.35665938914952,
+      "rmse": 1.1647572232656556,
+      "mae": 0.9395708953066422,
+      "r2": 0.7028479516187176,
+      "pearson": 0.8451563803626002
+    },
+    "selection": {
+      "precision": 0.625,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.7857142857142857,
+      "fdr": 0.375,
+      "f1": 0.7142857142857143,
+      "n_selected": 8.0,
+      "auroc_selection": 0.7976190476190477
+    },
+    "compute": {
+      "train_time_sec": 34.59888744354248,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 1.090483116319461,
+      "rmse": 1.0442619960141521,
+      "mae": 0.8371204231969596,
+      "r2": 0.7611491179501805,
+      "pearson": 0.8742407067469246
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.9090909090909091,
+      "n_selected": 5.0,
+      "auroc_selection": 0.9107142857142858
+    },
+    "compute": {
+      "train_time_sec": 14.486043214797974,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "hard",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 2.290422561804903,
+      "rmse": 1.5134142069522485,
+      "mae": 1.1702659380342009,
+      "r2": 0.3782429620191132,
+      "pearson": 0.6187107762767755
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "sensitivity": 0.8,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.888888888888889,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.01814579963684082
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 2.012523338291784,
+      "rmse": 1.4186343215542843,
+      "mae": 1.1468554147222378,
+      "r2": 0.45368135533137,
+      "pearson": 0.6781902714797723
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "sensitivity": 0.2,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.33333333333333337,
+      "n_selected": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.20056366920471191
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 1.7094942811895308,
+      "rmse": 1.307476302343385,
+      "mae": 1.046434477398064,
+      "r2": 0.5359414815229172,
+      "pearson": 0.7415132886454491
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "sensitivity": 0.4,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.5714285714285715,
+      "n_selected": 2.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.44679760932922363
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 2.0560150040144647,
+      "rmse": 1.4338810982834194,
+      "mae": 1.1587881057018257,
+      "r2": 0.44187512808425466,
+      "pearson": 0.6795896544358498
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 5.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.3551468849182129
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 1.3098363000031403,
+      "rmse": 1.1444807993160655,
+      "mae": 0.9199381526553405,
+      "r2": 0.6444324502776326,
+      "pearson": 0.8033778377656496
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "sensitivity": 0.6,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.7499999999999999,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 12.464947938919067
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 1.8130866965885104,
+      "rmse": 1.346509077796548,
+      "mae": 1.0528296651301414,
+      "r2": 0.5078203328624713,
+      "pearson": 0.7282437362819866
+    },
+    "selection": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.9142857142857143,
+      "fdr": 0.375,
+      "f1": 0.7692307692307693,
+      "n_selected": 8.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 27.69693422317505,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 1.369912789214973,
+      "rmse": 1.1704327358780482,
+      "mae": 0.932151615650455,
+      "r2": 0.6281241145986456,
+      "pearson": 0.7932683018456832
+    },
+    "selection": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "sensitivity": 0.8,
+      "specificity": 0.9714285714285714,
+      "fdr": 0.2,
+      "f1": 0.8000000000000002,
+      "n_selected": 5.0,
+      "auroc_selection": 0.9885714285714285
+    },
+    "compute": {
+      "train_time_sec": 13.472900152206421,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "highdim",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 2.0040650393567003,
+      "rmse": 1.4156500412731603,
+      "mae": 1.0507910786784165,
+      "r2": 0.3278797996639409,
+      "pearson": 0.5781995162141608
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.016919374465942383
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 1.4589988217858023,
+      "rmse": 1.2078902358185541,
+      "mae": 0.9253695238782126,
+      "r2": 0.5106832557173269,
+      "pearson": 0.7165202790497746
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1649315357208252
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 1.3553503110758098,
+      "rmse": 1.1641951344494659,
+      "mae": 0.8865262663594474,
+      "r2": 0.5454447312257746,
+      "pearson": 0.7391647144329305
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.3747098445892334
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 1.4642782884544818,
+      "rmse": 1.2100736706723612,
+      "mae": 0.9514648079922552,
+      "r2": 0.5089126364383442,
+      "pearson": 0.7179029903822373
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 1.0,
+      "n_selected": 3.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.8934428691864014
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 1.1511035172364426,
+      "rmse": 1.0728949236698078,
+      "mae": 0.8360147446416744,
+      "r2": 0.6139447016845077,
+      "pearson": 0.7849008881027449
+    },
+    "selection": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 1.0,
+      "fdr": 0.0,
+      "f1": 0.8,
+      "n_selected": 2.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 10.76014256477356
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 1.3098505342832907,
+      "rmse": 1.1444870179618862,
+      "mae": 0.8730382647689642,
+      "r2": 0.560704375245537,
+      "pearson": 0.7521523662149996
+    },
+    "selection": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.8636363636363636,
+      "fdr": 0.5,
+      "f1": 0.6666666666666666,
+      "n_selected": 6.0,
+      "auroc_selection": 0.9090909090909091
+    },
+    "compute": {
+      "train_time_sec": 29.13779306411743,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 1.1530077988506253,
+      "rmse": 1.073782007136749,
+      "mae": 0.8360280910048005,
+      "r2": 0.6133060466933344,
+      "pearson": 0.7845635608918731
+    },
+    "selection": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.9545454545454546,
+      "fdr": 0.25,
+      "f1": 0.8571428571428571,
+      "n_selected": 4.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 14.485394716262817,
+      "n_members": 5
+    },
+    "suite": "nhanes_like",
+    "dataset": "sparse",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 0.4993458783530211,
+      "rmse": 0.7066440959585109,
+      "mae": 0.5272139617162503,
+      "r2": 0.6354467124872238,
+      "pearson": 0.797808157574214
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.9911761283874512
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 0.1965115242342865,
+      "rmse": 0.4432962037219431,
+      "mae": 0.29801921987574,
+      "r2": 0.8565344677920634,
+      "pearson": 0.9255668513674924
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.20445561408996582
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 0.21023116998016647,
+      "rmse": 0.45850972724705247,
+      "mae": 0.3147548068268882,
+      "r2": 0.8465182802615532,
+      "pearson": 0.9201537013050476
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.47350573539733887
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 0.24873195261354256,
+      "rmse": 0.49873034057849597,
+      "mae": 0.3461149246323594,
+      "r2": 0.8184103344683381,
+      "pearson": 0.9050405386091243
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 11.540648221969604
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 0.17154762775067325,
+      "rmse": 0.4141830848195919,
+      "mae": 0.25350883099893035,
+      "r2": 0.8747596518313236,
+      "pearson": 0.9354467898311104
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 12.819748401641846
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 0.24859654427042732,
+      "rmse": 0.4985945690342278,
+      "mae": 0.3442786487627977,
+      "r2": 0.8185091909098935,
+      "pearson": 0.9053559632885998
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 273.5467767715454,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 0.16473388816217985,
+      "rmse": 0.40587422702381565,
+      "mae": 0.2511785257636577,
+      "r2": 0.8797341019568239,
+      "pearson": 0.9379535840734108
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 86.30958485603333,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "california_housing",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 2826.214520874845,
+      "rmse": 53.16215308727484,
+      "mae": 43.42650318145752,
+      "r2": 0.5243883576756634,
+      "pearson": 0.724296705541167
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.01746654510498047
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 3483.027991293337,
+      "rmse": 59.017183864475754,
+      "mae": 46.9697322845459,
+      "r2": 0.4138560074031912,
+      "pearson": 0.6541493097713974
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.055860280990600586
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 3323.754270961954,
+      "rmse": 57.6520101207404,
+      "mae": 45.778023278282646,
+      "r2": 0.44065950556173406,
+      "pearson": 0.6719295506114543
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.24695396423339844
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 3084.5866239352385,
+      "rmse": 55.539054942762924,
+      "mae": 44.66246830333363,
+      "r2": 0.48090801343438205,
+      "pearson": 0.7059263894892448
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.27020716667175293
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 2825.863486337056,
+      "rmse": 53.158851439219944,
+      "mae": 42.49762032248757,
+      "r2": 0.5244474317876239,
+      "pearson": 0.7253297389237859
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 1.3776116371154785
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 3208.9623795131647,
+      "rmse": 56.64770409745804,
+      "mae": 47.595212329517715,
+      "r2": 0.45997734559624615,
+      "pearson": 0.6836146097426692
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 34.29771065711975,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 2889.924556891079,
+      "rmse": 53.75801853575966,
+      "mae": 42.81847225536,
+      "r2": 0.5136668662112278,
+      "pearson": 0.719108849395519
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 13.02463984489441,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 0.4466239630686701,
+      "rmse": 0.6682993065002163,
+      "mae": 0.5328098148107528,
+      "r2": 0.35238892922356535,
+      "pearson": 0.5970396139800332
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.015466451644897461
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 0.3315938688078681,
+      "rmse": 0.5758418783032961,
+      "mae": 0.4154266074299812,
+      "r2": 0.5191841947617433,
+      "pearson": 0.7214225455165145
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.07148861885070801
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 0.3521593897001035,
+      "rmse": 0.5934301894074008,
+      "mae": 0.45514936133661055,
+      "r2": 0.4893638982541688,
+      "pearson": 0.700360160757347
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.31115126609802246
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 0.4348087137788369,
+      "rmse": 0.6594002682580868,
+      "mae": 0.5104102194309235,
+      "r2": 0.36952120800123345,
+      "pearson": 0.6176375235238887
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.8395068645477295
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 0.38459243122225856,
+      "rmse": 0.6201551670527776,
+      "mae": 0.46970660239458084,
+      "r2": 0.4423355287856233,
+      "pearson": 0.6842084161770745
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 3.0888445377349854
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 0.41455024068361085,
+      "rmse": 0.6438557607753548,
+      "mae": 0.5102317348122597,
+      "r2": 0.39889628085525697,
+      "pearson": 0.6421057926429253
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 39.43684792518616,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 0.3974007180567106,
+      "rmse": 0.6303972700263784,
+      "mae": 0.47770279198884963,
+      "r2": 0.42376333150655376,
+      "pearson": 0.6706477525485447
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 14.184062480926514,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "wine_quality_red",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 4.69680672780179,
+      "rmse": 2.167211740417117,
+      "mae": 1.6497699474860095,
+      "r2": 0.5130651887824198,
+      "pearson": 0.719402063851289
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.022578716278076172
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 4.90949931437414,
+      "rmse": 2.2157389996058066,
+      "mae": 1.6255502692239727,
+      "r2": 0.4910145849376969,
+      "pearson": 0.712724604497662
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.07184386253356934
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 4.564501083752854,
+      "rmse": 2.1364693032554563,
+      "mae": 1.5779188350494449,
+      "r2": 0.5267817897714796,
+      "pearson": 0.7309193577575033
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.302213191986084
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 4.305648508650752,
+      "rmse": 2.0750056647273887,
+      "mae": 1.5449574045078482,
+      "r2": 0.5536179653041948,
+      "pearson": 0.744989071770318
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 2.2161078453063965
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 4.054102288005919,
+      "rmse": 2.0134801434347245,
+      "mae": 1.4690706484332057,
+      "r2": 0.5796966648464078,
+      "pearson": 0.7643540035803901
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 4.7469799518585205
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 4.347478574420108,
+      "rmse": 2.0850608083267277,
+      "mae": 1.5311308583813512,
+      "r2": 0.5492812922497017,
+      "pearson": 0.7431703925156096
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 61.78113865852356,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 4.129026046821399,
+      "rmse": 2.0320005036469353,
+      "mae": 1.4801537159674183,
+      "r2": 0.5719290498541678,
+      "pearson": 0.7603890005176294
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 19.947096824645996,
+      "n_members": 5
+    },
+    "suite": "tabular",
+    "dataset": "abalone",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 52.47639178225084,
+      "rmse": 7.244059068108904,
+      "mae": 5.476238399374074,
+      "r2": 0.07071026032830063,
+      "pearson": 0.26923361901156123
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.016922473907470703
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 49.05130186973916,
+      "rmse": 7.003663460628242,
+      "mae": 5.276985410492996,
+      "r2": 0.131364219281071,
+      "pearson": 0.3672119377225297
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.09896135330200195
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 48.227542431091216,
+      "rmse": 6.944605275398395,
+      "mae": 5.227162153500132,
+      "r2": 0.1459519446999551,
+      "pearson": 0.3823029943986038
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.36321496963500977
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 49.5691910500466,
+      "rmse": 7.040539116434664,
+      "mae": 5.362123820863921,
+      "r2": 0.12219306468752167,
+      "pearson": 0.3577057754477773
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 4.029422283172607
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 47.429047210909864,
+      "rmse": 6.886874996027579,
+      "mae": 5.1573582195413525,
+      "r2": 0.16009227314270447,
+      "pearson": 0.40164057909126843
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 6.1457929611206055
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 48.712734495358106,
+      "rmse": 6.979450873482677,
+      "mae": 5.219955365411167,
+      "r2": 0.1373598141860226,
+      "pearson": 0.3741052174460101
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 75.07174038887024,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 47.5381322628238,
+      "rmse": 6.894790226165246,
+      "mae": 5.1653473018777785,
+      "r2": 0.15816051647933083,
+      "pearson": 0.3994094635925903
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 33.226298809051514,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "bmi",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 1546.626187960912,
+      "rmse": 39.32716857289515,
+      "mae": 30.74921264538186,
+      "r2": 0.05847624407091878,
+      "pearson": 0.24182982940977796
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.01611614227294922
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 1484.713289476165,
+      "rmse": 38.531977492417454,
+      "mae": 29.911484326930406,
+      "r2": 0.0961663240498879,
+      "pearson": 0.3278342987036301
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.0935513973236084
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 1434.4146645644385,
+      "rmse": 37.87366716551803,
+      "mae": 29.426205918636974,
+      "r2": 0.12678610186924155,
+      "pearson": 0.3575973812282764
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.36141371726989746
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 1440.7880534332237,
+      "rmse": 37.957714017485614,
+      "mae": 29.310442373242683,
+      "r2": 0.1229062393191016,
+      "pearson": 0.3546472116902933
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 4.052130937576294
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 1425.776126700822,
+      "rmse": 37.759450826260995,
+      "mae": 29.387699557177594,
+      "r2": 0.13204489593234392,
+      "pearson": 0.3635248819646914
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 5.8460693359375
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 1425.5930556884055,
+      "rmse": 37.75702657371745,
+      "mae": 29.24237502654853,
+      "r2": 0.13215634219424865,
+      "pearson": 0.3670663244433899
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 66.35489153862,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 1419.98867074718,
+      "rmse": 37.68273703895698,
+      "mae": 29.35349227376067,
+      "r2": 0.13556806611345362,
+      "pearson": 0.3681999389681201
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 31.398848295211792,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "cholesterol",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 0.8741805070097242,
+      "rmse": 0.934976206654332,
+      "mae": 0.5817499424165602,
+      "r2": 0.1343744795190931,
+      "pearson": 0.37045307337127414
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.01673102378845215
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 0.9537784035790283,
+      "rmse": 0.9766157911784082,
+      "mae": 0.6062625073061105,
+      "r2": 0.05555555128345946,
+      "pearson": 0.32457180362360405
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.11149287223815918
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 0.900738766367085,
+      "rmse": 0.9490725822438898,
+      "mae": 0.5879198912984323,
+      "r2": 0.10807612706792513,
+      "pearson": 0.3581283543283703
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.36774420738220215
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 0.8906518568111988,
+      "rmse": 0.943743533387752,
+      "mae": 0.6164155412552956,
+      "r2": 0.1180643231719829,
+      "pearson": 0.3831587378750281
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 3.83770751953125
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 0.8438823998260263,
+      "rmse": 0.9186307200535079,
+      "mae": 0.5476842601216018,
+      "r2": 0.16437608055019803,
+      "pearson": 0.4067165483971994
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 5.969740629196167
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 0.8611697367516064,
+      "rmse": 0.9279923150283123,
+      "mae": 0.5558230017052322,
+      "r2": 0.14725792256801873,
+      "pearson": 0.38640178044519385
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 60.635921001434326,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_icl",
+    "prediction": {
+      "mse": 0.8408763626986722,
+      "rmse": 0.9169931094063205,
+      "mae": 0.5472445666407655,
+      "r2": 0.1673526997176189,
+      "pearson": 0.41027582576552296
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 32.93843150138855,
+      "n_members": 5
+    },
+    "suite": "nhanes_real",
+    "dataset": "hba1c",
+    "seed": 0
+  }
+]

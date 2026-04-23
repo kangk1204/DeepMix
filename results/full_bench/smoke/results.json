@@ -1,0 +1,377 @@
+[
+  {
+    "name": "ols",
+    "prediction": {
+      "mse": 2836.6327533806502,
+      "rmse": 53.26004837944339,
+      "mae": 43.38349281657826,
+      "r2": 0.5226351175604478,
+      "pearson": 0.7231735993323942
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.01952838897705078
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "lasso",
+    "prediction": {
+      "mse": 2826.214520874845,
+      "rmse": 53.16215308727484,
+      "mae": 43.42650318145752,
+      "r2": 0.5243883576756634,
+      "pearson": 0.724296705541167
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.017536640167236328
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "xgboost",
+    "prediction": {
+      "mse": 3483.027991293337,
+      "rmse": 59.017183864475754,
+      "mae": 46.9697322845459,
+      "r2": 0.4138560074031912,
+      "pearson": 0.6541493097713974
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.29887819290161133
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "mlp",
+    "prediction": {
+      "mse": 3084.5866239352385,
+      "rmse": 55.539054942762924,
+      "mae": 44.66246830333363,
+      "r2": 0.48090801343438205,
+      "pearson": 0.7059263894892448
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.8624591827392578
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "bkmr",
+    "prediction": {
+      "mse": 5181.6944216095935,
+      "rmse": 71.98398725834512,
+      "mae": 61.969342196548276,
+      "r2": 0.12799464595429144,
+      "pearson": 0.3757100776138146
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 1.488450288772583
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "bart",
+    "prediction": {
+      "mse": 3047.860553678055,
+      "rmse": 55.207432051111155,
+      "mae": 45.01235459067605,
+      "r2": 0.4870884878683366,
+      "pearson": 0.6998919649945716
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.24941182136535645
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "gam",
+    "prediction": {
+      "mse": 3356.2508653656714,
+      "rmse": 57.93315859993887,
+      "mae": 48.278724007935665,
+      "r2": 0.435190791661872,
+      "pearson": 0.6826143550359419
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.6973123550415039
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "dml",
+    "prediction": {
+      "mse": 2838.7733183053983,
+      "rmse": 53.28013999892829,
+      "mae": 43.47905230059457,
+      "r2": 0.5222748909775605,
+      "pearson": 0.7230035656471033
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.8727734088897705
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "super_learner",
+    "prediction": {
+      "mse": 2823.6489164153636,
+      "rmse": 53.13801761841858,
+      "mae": 43.83891845192229,
+      "r2": 0.5248201123572405,
+      "pearson": 0.7244944294308772
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 1.6110234260559082
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "group_lasso",
+    "prediction": {
+      "mse": 2816.3536457375026,
+      "rmse": 53.06932867238385,
+      "mae": 43.25015345062861,
+      "r2": 0.5260478024857393,
+      "pearson": 0.7253825329815963
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.030240297317504883
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "wqs",
+    "prediction": {
+      "mse": 24652.39660986102,
+      "rmse": 157.01081685623134,
+      "mae": 136.82437321410205,
+      "r2": -3.14864715761827,
+      "pearson": 0.05218866206077804
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 2.8833272457122803
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "qgcomp",
+    "prediction": {
+      "mse": 3080.989986901793,
+      "rmse": 55.506666148326666,
+      "mae": 45.64850716157393,
+      "r2": 0.48151327621032725,
+      "pearson": 0.6952078386447006
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.0009725093841552734
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "tabpfn",
+    "prediction": {
+      "mse": 2825.863486337056,
+      "rmse": 53.158851439219944,
+      "mae": 42.49762032248757,
+      "r2": 0.5244474317876239,
+      "pearson": 0.7253297389237859
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 2.13291072845459
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "catboost",
+    "prediction": {
+      "mse": 3323.754270961954,
+      "rmse": 57.6520101207404,
+      "mae": 45.778023278282646,
+      "r2": 0.44065950556173406,
+      "pearson": 0.6719295506114543
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.3082008361816406
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "lightgbm",
+    "prediction": {
+      "mse": 3859.3261912865855,
+      "rmse": 62.12347536387984,
+      "mae": 48.719454694210775,
+      "r2": 0.35053038099352973,
+      "pearson": 0.6205245202554313
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 0.26905012130737305
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_v3",
+    "prediction": {
+      "mse": 3311.6057679884548,
+      "rmse": 57.54655305045173,
+      "mae": 47.57834685932506,
+      "r2": 0.442703925547666,
+      "pearson": 0.6663041880354283
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 5.562386512756348
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  },
+  {
+    "name": "deepmix_ens",
+    "prediction": {
+      "mse": 3289.9104827681895,
+      "rmse": 57.357741262781516,
+      "mae": 48.26195118644021,
+      "r2": 0.4463549329846781,
+      "pearson": 0.6765976677591672
+    },
+    "selection": {
+      "f1": NaN,
+      "auroc_selection": NaN,
+      "sensitivity": NaN,
+      "specificity": NaN
+    },
+    "compute": {
+      "train_time_sec": 16.539146900177002,
+      "n_members": 3
+    },
+    "suite": "tabular",
+    "dataset": "diabetes",
+    "seed": 0
+  }
+]

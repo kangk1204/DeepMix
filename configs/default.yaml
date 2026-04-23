@@ -1,0 +1,54 @@
+# DeepMix v2 default hyperparameters
+
+model:
+  d_embed: 16                  # Per-exposure embedding dimension
+  subnet_hidden: 32            # Hidden width of per-exposure MLPs
+  subnet_layers: 2             # Number of hidden layers per subnet
+  n_heads: 2                   # Attention heads for interaction
+  d_out: 32                    # Interaction output dimension
+  interaction_dropout: 0.3     # Dropout in attention interaction
+  subnet_dropout: 0.1          # Dropout in per-exposure MLPs
+  recon_mode: "shared"         # "shared" (v2) or "legacy" (v1)
+  gate_temperature: 0.1        # Hard-Concrete temperature
+  gate_stretch: [-0.1, 1.1]   # (gamma, zeta) for Hard-Concrete stretch
+  gate_init_mean: 0.0          # Initial log-alpha (neutral -> gates start near 0.5)
+  task: "regression"           # "regression" or "classification"
+
+training:
+  epochs: 200
+  batch_size: 128
+  lr: 1.0e-3
+  lr_min: 1.0e-5
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  early_stopping_patience: 20
+  val_frac: 0.2
+
+  # Loss weights
+  alpha: 1.0     # prediction loss weight
+  beta: 0.5      # reconstruction loss weight
+  lambda_max: 0.10  # max sparsity penalty
+
+  # 3-phase annealing schedule (fractions of total epochs)
+  warmup_frac: 0.20   # Phase 1: no sparsity, light reconstruction
+  select_frac: 0.60   # Phase 2: linearly anneal sparsity
+
+  # Temperature annealing
+  temp_init: 1.0       # Phase 1: soft gates (exploration)
+  temp_final: 0.05     # Phase 3: hard gates (selection)
+
+  # Training enhancements
+  ema_decay: 0.995     # EMA model for validation (0 = disabled)
+  mixup_alpha: 0.2     # Beta(0.2, 0.2) mixup (0 = disabled, Phase 1-2 only)
+  lr_warmup_epochs: 5  # Linear LR warmup before cosine decay
+
+seed: 42
+
+analysis:
+  n_bootstrap: 100
+  n_grid_points: 50
+  gate_threshold: 0.5
+  permutation_repeats: 100
+
+data:
+  data_dir: "./data"

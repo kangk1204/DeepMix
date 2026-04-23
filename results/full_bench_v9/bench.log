@@ -1,0 +1,3366 @@
+Running 1920 evaluations (60 task-seeds × 32 methods) on cuda
+================================================================================
+
+>>> nhanes_like/easy seed=0
+[   1/1920] ols                RMSE=1.294 R2=+0.407 t=0.0s
+[   2/1920] lasso              RMSE=1.294 R2=+0.408 t=0.0s
+[   3/1920] elastic_net        RMSE=1.294 R2=+0.408 t=0.0s
+[   4/1920] adaptive_lasso     RMSE=1.294 R2=+0.407 t=0.0s
+[   5/1920] group_lasso        RMSE=1.684 R2=-0.004 t=0.1s
+[   6/1920] sparse_group_lasso RMSE=1.617 R2=+0.075 t=0.0s
+[   7/1920] pls                RMSE=1.294 R2=+0.407 t=0.0s
+[   8/1920] pcr                RMSE=1.418 R2=+0.289 t=0.0s
+[   9/1920] ers                RMSE=1.442 R2=+0.264 t=0.0s
+[  10/1920] decision_tree      RMSE=1.354 R2=+0.351 t=0.0s
+[  11/1920] random_forest      RMSE=1.118 R2=+0.558 t=0.4s
+[  12/1920] xgboost            RMSE=1.081 R2=+0.587 t=0.3s
+[  13/1920] catboost           RMSE=1.052 R2=+0.608 t=0.4s
+[  14/1920] lightgbm           RMSE=1.102 R2=+0.571 t=0.5s
+[  15/1920] bart               RMSE=1.086 R2=+0.582 t=0.2s
+[  16/1920] svr                RMSE=1.100 R2=+0.572 t=0.2s
+[  17/1920] krr_bkmr           RMSE=1.272 R2=+0.427 t=0.3s
+[  18/1920] bkmr               RMSE=0.987 R2=+0.655 t=44.1s
+[  19/1920] wqs                RMSE=1.408 R2=+0.299 t=3.7s
+[  20/1920] qgcomp             RMSE=1.312 R2=+0.391 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.11441 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 20.95443 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 29.87653 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 38.40619 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 47.14234 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 58.38918 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.11353 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.29038 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.46346 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.62786 mins elapsed)
+  
+[  21/1920] bkmr_r             RMSE=0.978 R2=+0.662 t=99.0s
+[  22/1920] qgcomp_r           RMSE=1.312 R2=+0.391 t=0.5s
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: package ‘future’ was built under R version 4.5.3 
+  
+[  23/1920] wqs_r              RMSE=1.645 R2=+0.042 t=29.3s
+[  24/1920] dml                RMSE=1.356 R2=+0.350 t=1.5s
+[  25/1920] super_learner      RMSE=1.074 R2=+0.592 t=2.0s
+[  26/1920] gam                RMSE=1.226 R2=+0.468 t=0.3s
+[  27/1920] mlp                RMSE=1.112 R2=+0.562 t=0.9s
+[  28/1920] ft_transformer     RMSE=1.259 R2=+0.439 t=5.0s
+[  29/1920] tabpfn             RMSE=0.994 R2=+0.651 t=4.4s
+[  30/1920] deepmix_v3         RMSE=1.096 R2=+0.575 t=6.8s
+[  31/1920] deepmix_ens        RMSE=1.067 R2=+0.597 t=33.4s
+[  32/1920] deepmix_icl        RMSE=0.995 R2=+0.650 t=14.6s
+
+>>> nhanes_like/easy seed=1
+[  33/1920] ols                RMSE=1.259 R2=+0.288 t=0.0s
+[  34/1920] lasso              RMSE=1.257 R2=+0.290 t=0.0s
+[  35/1920] elastic_net        RMSE=1.256 R2=+0.291 t=0.0s
+[  36/1920] adaptive_lasso     RMSE=1.263 R2=+0.284 t=0.0s
+[  37/1920] group_lasso        RMSE=1.492 R2=-0.001 t=0.1s
+[  38/1920] sparse_group_lasso RMSE=1.464 R2=+0.036 t=0.0s
+[  39/1920] pls                RMSE=1.262 R2=+0.284 t=0.0s
+[  40/1920] pcr                RMSE=1.351 R2=+0.180 t=0.0s
+[  41/1920] ers                RMSE=1.262 R2=+0.284 t=0.0s
+[  42/1920] decision_tree      RMSE=1.194 R2=+0.360 t=0.0s
+[  43/1920] random_forest      RMSE=1.019 R2=+0.534 t=0.4s
+[  44/1920] xgboost            RMSE=1.010 R2=+0.542 t=0.1s
+[  45/1920] catboost           RMSE=0.977 R2=+0.571 t=0.4s
+[  46/1920] lightgbm           RMSE=1.007 R2=+0.544 t=0.2s
+[  47/1920] bart               RMSE=0.976 R2=+0.572 t=0.2s
+[  48/1920] svr                RMSE=0.990 R2=+0.559 t=0.2s
+[  49/1920] krr_bkmr           RMSE=1.216 R2=+0.336 t=0.3s
+[  50/1920] bkmr               RMSE=0.950 R2=+0.594 t=14.7s
+[  51/1920] wqs                RMSE=1.413 R2=+0.103 t=2.6s
+[  52/1920] qgcomp             RMSE=1.301 R2=+0.239 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.82285 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 16.0375 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 23.95099 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 31.89486 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 40.14992 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 48.29155 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 56.33706 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.08154 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.24798 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.39168 mins elapsed)
+  
+[  53/1920] bkmr_r             RMSE=0.954 R2=+0.591 t=83.9s
+[  54/1920] qgcomp_r           RMSE=1.301 R2=+0.239 t=0.1s
+[  55/1920] wqs_r              RMSE=1.549 R2=-0.079 t=18.4s
+[  56/1920] dml                RMSE=1.338 R2=+0.195 t=1.2s
+[  57/1920] super_learner      RMSE=1.007 R2=+0.544 t=2.0s
+[  58/1920] gam                RMSE=1.171 R2=+0.384 t=0.4s
+[  59/1920] mlp                RMSE=0.995 R2=+0.555 t=1.0s
+[  60/1920] ft_transformer     RMSE=1.231 R2=+0.319 t=4.9s
+[  61/1920] tabpfn             RMSE=0.961 R2=+0.585 t=3.9s
+[  62/1920] deepmix_v3         RMSE=1.001 R2=+0.550 t=6.0s
+[  63/1920] deepmix_ens        RMSE=0.984 R2=+0.565 t=32.9s
+[  64/1920] deepmix_icl        RMSE=0.966 R2=+0.581 t=14.7s
+
+>>> nhanes_like/easy seed=2
+[  65/1920] ols                RMSE=1.663 R2=+0.498 t=0.0s
+[  66/1920] lasso              RMSE=1.672 R2=+0.493 t=0.0s
+[  67/1920] elastic_net        RMSE=1.673 R2=+0.493 t=0.0s
+[  68/1920] adaptive_lasso     RMSE=1.662 R2=+0.499 t=0.0s
+[  69/1920] group_lasso        RMSE=2.374 R2=-0.021 t=0.1s
+[  70/1920] sparse_group_lasso RMSE=2.271 R2=+0.065 t=0.0s
+[  71/1920] pls                RMSE=1.666 R2=+0.497 t=0.0s
+[  72/1920] pcr                RMSE=1.848 R2=+0.381 t=0.0s
+[  73/1920] ers                RMSE=1.848 R2=+0.381 t=0.0s
+[  74/1920] decision_tree      RMSE=1.491 R2=+0.597 t=0.0s
+[  75/1920] random_forest      RMSE=1.333 R2=+0.678 t=0.4s
+[  76/1920] xgboost            RMSE=1.295 R2=+0.696 t=0.1s
+[  77/1920] catboost           RMSE=1.246 R2=+0.718 t=0.3s
+[  78/1920] lightgbm           RMSE=1.305 R2=+0.691 t=0.2s
+[  79/1920] bart               RMSE=1.266 R2=+0.710 t=0.2s
+[  80/1920] svr                RMSE=1.388 R2=+0.651 t=0.2s
+[  81/1920] krr_bkmr           RMSE=1.691 R2=+0.482 t=0.3s
+[  82/1920] bkmr               RMSE=1.077 R2=+0.790 t=15.0s
+[  83/1920] wqs                RMSE=1.999 R2=+0.276 t=2.7s
+[  84/1920] qgcomp             RMSE=1.813 R2=+0.404 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.83598 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.8303 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 25.97471 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 35.32946 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 47.10855 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 57.07637 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.12802 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.27698 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.42753 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.56668 mins elapsed)
+  
+[  85/1920] bkmr_r             RMSE=1.080 R2=+0.789 t=94.4s
+[  86/1920] qgcomp_r           RMSE=1.813 R2=+0.404 t=0.1s
+[  87/1920] wqs_r              RMSE=2.376 R2=-0.024 t=21.1s
+[  88/1920] dml                RMSE=1.865 R2=+0.369 t=1.2s
+[  89/1920] super_learner      RMSE=1.305 R2=+0.691 t=2.1s
+[  90/1920] gam                RMSE=1.430 R2=+0.629 t=0.4s
+[  91/1920] mlp                RMSE=1.167 R2=+0.753 t=0.9s
+[  92/1920] ft_transformer     RMSE=1.352 R2=+0.669 t=5.0s
+[  93/1920] tabpfn             RMSE=1.066 R2=+0.794 t=3.9s
+[  94/1920] deepmix_v3         RMSE=1.287 R2=+0.700 t=6.0s
+[  95/1920] deepmix_ens        RMSE=1.237 R2=+0.723 t=30.5s
+[  96/1920] deepmix_icl        RMSE=1.070 R2=+0.793 t=14.7s
+
+>>> nhanes_like/hard seed=0
+[  97/1920] ols                RMSE=1.545 R2=+0.477 t=0.0s
+[  98/1920] lasso              RMSE=1.533 R2=+0.485 t=0.0s
+[  99/1920] elastic_net        RMSE=1.532 R2=+0.486 t=0.0s
+[ 100/1920] adaptive_lasso     RMSE=1.536 R2=+0.483 t=0.0s
+[ 101/1920] group_lasso        RMSE=2.140 R2=-0.003 t=0.1s
+[ 102/1920] sparse_group_lasso RMSE=2.033 R2=+0.094 t=0.0s
+[ 103/1920] pls                RMSE=1.554 R2=+0.471 t=0.0s
+[ 104/1920] pcr                RMSE=1.705 R2=+0.364 t=0.0s
+[ 105/1920] ers                RMSE=1.680 R2=+0.382 t=0.0s
+[ 106/1920] decision_tree      RMSE=1.481 R2=+0.520 t=0.0s
+[ 107/1920] random_forest      RMSE=1.222 R2=+0.673 t=0.6s
+[ 108/1920] xgboost            RMSE=1.173 R2=+0.699 t=0.2s
+[ 109/1920] catboost           RMSE=1.122 R2=+0.724 t=0.3s
+[ 110/1920] lightgbm           RMSE=1.171 R2=+0.700 t=0.2s
+[ 111/1920] bart               RMSE=1.170 R2=+0.700 t=0.2s
+[ 112/1920] svr                RMSE=1.276 R2=+0.644 t=0.3s
+[ 113/1920] krr_bkmr           RMSE=1.552 R2=+0.473 t=0.2s
+[ 114/1920] bkmr               RMSE=1.089 R2=+0.740 t=44.9s
+[ 115/1920] wqs                RMSE=1.641 R2=+0.410 t=2.6s
+[ 116/1920] qgcomp             RMSE=1.610 R2=+0.432 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 10.13119 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 19.00376 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 28.50848 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 37.4446 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 46.47546 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 56.46614 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.09027 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.26463 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.41465 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.55462 mins elapsed)
+  
+[ 117/1920] bkmr_r             RMSE=1.103 R2=+0.734 t=93.6s
+[ 118/1920] qgcomp_r           RMSE=1.610 R2=+0.432 t=0.2s
+[ 119/1920] wqs_r              RMSE=1.893 R2=+0.215 t=30.8s
+[ 120/1920] dml                RMSE=1.632 R2=+0.417 t=1.2s
+[ 121/1920] super_learner      RMSE=1.195 R2=+0.687 t=2.6s
+[ 122/1920] gam                RMSE=1.343 R2=+0.605 t=0.4s
+[ 123/1920] mlp                RMSE=1.174 R2=+0.698 t=1.0s
+[ 124/1920] ft_transformer     RMSE=1.377 R2=+0.585 t=5.0s
+[ 125/1920] tabpfn             RMSE=1.057 R2=+0.755 t=7.9s
+[ 126/1920] deepmix_v3         RMSE=1.164 R2=+0.703 t=5.7s
+[ 127/1920] deepmix_ens        RMSE=1.165 R2=+0.703 t=35.2s
+[ 128/1920] deepmix_icl        RMSE=1.044 R2=+0.761 t=15.3s
+
+>>> nhanes_like/hard seed=1
+[ 129/1920] ols                RMSE=1.427 R2=+0.418 t=0.0s
+[ 130/1920] lasso              RMSE=1.426 R2=+0.418 t=0.0s
+[ 131/1920] elastic_net        RMSE=1.426 R2=+0.418 t=0.1s
+[ 132/1920] adaptive_lasso     RMSE=1.415 R2=+0.428 t=0.0s
+[ 133/1920] group_lasso        RMSE=1.870 R2=-0.000 t=0.1s
+[ 134/1920] sparse_group_lasso RMSE=1.833 R2=+0.039 t=0.0s
+[ 135/1920] pls                RMSE=1.442 R2=+0.406 t=0.0s
+[ 136/1920] pcr                RMSE=1.573 R2=+0.293 t=0.0s
+[ 137/1920] ers                RMSE=1.529 R2=+0.331 t=0.0s
+[ 138/1920] decision_tree      RMSE=1.568 R2=+0.297 t=0.0s
+[ 139/1920] random_forest      RMSE=1.274 R2=+0.536 t=0.6s
+[ 140/1920] xgboost            RMSE=1.128 R2=+0.636 t=0.1s
+[ 141/1920] catboost           RMSE=1.076 R2=+0.669 t=0.4s
+[ 142/1920] lightgbm           RMSE=1.146 R2=+0.624 t=0.2s
+[ 143/1920] bart               RMSE=1.178 R2=+0.603 t=0.3s
+[ 144/1920] svr                RMSE=1.156 R2=+0.618 t=0.3s
+[ 145/1920] krr_bkmr           RMSE=1.502 R2=+0.355 t=0.2s
+[ 146/1920] bkmr               RMSE=1.024 R2=+0.700 t=33.4s
+[ 147/1920] wqs                RMSE=1.688 R2=+0.186 t=2.7s
+[ 148/1920] qgcomp             RMSE=1.459 R2=+0.391 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.83868 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.22913 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 25.26608 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 33.46923 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 42.91444 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 51.29889 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 59.9214 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.15268 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.29635 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.42977 mins elapsed)
+  
+[ 149/1920] bkmr_r             RMSE=1.009 R2=+0.709 t=86.2s
+[ 150/1920] qgcomp_r           RMSE=1.459 R2=+0.391 t=0.2s
+[ 151/1920] wqs_r              RMSE=1.845 R2=+0.027 t=30.3s
+[ 152/1920] dml                RMSE=1.556 R2=+0.308 t=1.2s
+[ 153/1920] super_learner      RMSE=1.151 R2=+0.621 t=2.5s
+[ 154/1920] gam                RMSE=1.346 R2=+0.482 t=0.3s
+[ 155/1920] mlp                RMSE=1.135 R2=+0.631 t=0.9s
+[ 156/1920] ft_transformer     RMSE=1.368 R2=+0.465 t=5.1s
+[ 157/1920] tabpfn             RMSE=1.020 R2=+0.703 t=8.0s
+[ 158/1920] deepmix_v3         RMSE=1.192 R2=+0.594 t=7.7s
+[ 159/1920] deepmix_ens        RMSE=1.147 R2=+0.624 t=37.8s
+[ 160/1920] deepmix_icl        RMSE=1.015 R2=+0.705 t=15.3s
+
+>>> nhanes_like/hard seed=2
+[ 161/1920] ols                RMSE=1.389 R2=+0.421 t=0.0s
+[ 162/1920] lasso              RMSE=1.391 R2=+0.419 t=0.0s
+[ 163/1920] elastic_net        RMSE=1.391 R2=+0.419 t=0.1s
+[ 164/1920] adaptive_lasso     RMSE=1.394 R2=+0.417 t=0.0s
+[ 165/1920] group_lasso        RMSE=1.826 R2=-0.001 t=0.1s
+[ 166/1920] sparse_group_lasso RMSE=1.756 R2=+0.074 t=0.0s
+[ 167/1920] pls                RMSE=1.399 R2=+0.412 t=0.0s
+[ 168/1920] pcr                RMSE=1.506 R2=+0.319 t=0.0s
+[ 169/1920] ers                RMSE=1.473 R2=+0.349 t=0.0s
+[ 170/1920] decision_tree      RMSE=1.482 R2=+0.341 t=0.0s
+[ 171/1920] random_forest      RMSE=1.228 R2=+0.547 t=0.5s
+[ 172/1920] xgboost            RMSE=1.114 R2=+0.627 t=0.1s
+[ 173/1920] catboost           RMSE=1.068 R2=+0.657 t=0.4s
+[ 174/1920] lightgbm           RMSE=1.113 R2=+0.628 t=1.2s
+[ 175/1920] bart               RMSE=1.110 R2=+0.630 t=0.3s
+[ 176/1920] svr                RMSE=1.141 R2=+0.609 t=0.4s
+[ 177/1920] krr_bkmr           RMSE=1.415 R2=+0.399 t=0.4s
+[ 178/1920] bkmr               RMSE=0.978 R2=+0.713 t=34.7s
+[ 179/1920] wqs                RMSE=1.507 R2=+0.318 t=2.9s
+[ 180/1920] qgcomp             RMSE=1.417 R2=+0.397 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.48738 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 18.48996 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 27.68841 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 36.4995 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 45.40844 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 54.26772 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.07382 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.23069 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.4056 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.55574 mins elapsed)
+  
+[ 181/1920] bkmr_r             RMSE=0.982 R2=+0.710 t=93.7s
+[ 182/1920] qgcomp_r           RMSE=1.417 R2=+0.397 t=0.1s
+[ 183/1920] wqs_r              RMSE=1.775 R2=+0.054 t=30.9s
+[ 184/1920] dml                RMSE=1.512 R2=+0.314 t=1.2s
+[ 185/1920] super_learner      RMSE=1.136 R2=+0.613 t=2.4s
+[ 186/1920] gam                RMSE=1.235 R2=+0.542 t=0.3s
+[ 187/1920] mlp                RMSE=1.107 R2=+0.632 t=0.9s
+[ 188/1920] ft_transformer     RMSE=1.400 R2=+0.411 t=5.0s
+[ 189/1920] tabpfn             RMSE=0.987 R2=+0.708 t=8.0s
+[ 190/1920] deepmix_v3         RMSE=1.109 R2=+0.631 t=7.9s
+[ 191/1920] deepmix_ens        RMSE=1.103 R2=+0.635 t=34.9s
+[ 192/1920] deepmix_icl        RMSE=0.985 R2=+0.709 t=15.4s
+
+>>> nhanes_like/highdim seed=0
+[ 193/1920] ols                RMSE=1.549 R2=+0.348 t=0.0s
+[ 194/1920] lasso              RMSE=1.513 R2=+0.378 t=0.0s
+[ 195/1920] elastic_net        RMSE=1.513 R2=+0.378 t=0.1s
+[ 196/1920] adaptive_lasso     RMSE=1.520 R2=+0.373 t=0.0s
+[ 197/1920] group_lasso        RMSE=1.920 R2=-0.000 t=0.1s
+[ 198/1920] sparse_group_lasso RMSE=1.818 R2=+0.103 t=0.1s
+[ 199/1920] pls                RMSE=1.545 R2=+0.352 t=0.0s
+[ 200/1920] pcr                RMSE=1.638 R2=+0.272 t=0.0s
+[ 201/1920] ers                RMSE=1.608 R2=+0.298 t=0.0s
+[ 202/1920] decision_tree      RMSE=1.761 R2=+0.159 t=0.0s
+[ 203/1920] random_forest      RMSE=1.474 R2=+0.410 t=0.4s
+[ 204/1920] xgboost            RMSE=1.419 R2=+0.454 t=0.2s
+[ 205/1920] catboost           RMSE=1.307 R2=+0.536 t=0.5s
+[ 206/1920] lightgbm           RMSE=1.435 R2=+0.441 t=0.2s
+[ 207/1920] bart               RMSE=1.345 R2=+0.509 t=0.2s
+[ 208/1920] svr                RMSE=1.390 R2=+0.476 t=0.3s
+[ 209/1920] krr_bkmr           RMSE=1.699 R2=+0.217 t=0.2s
+[ 210/1920] bkmr               RMSE=1.923 R2=-0.004 t=4.4s
+[ 211/1920] wqs                RMSE=1.638 R2=+0.271 t=2.8s
+[ 212/1920] qgcomp             RMSE=1.581 R2=+0.322 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 3.52037 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 7.42448 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 11.43143 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 17.24832 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 22.36543 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 26.23315 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 30.28941 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 34.16349 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 37.67585 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 41.20414 secs elapsed)
+  
+[ 213/1920] bkmr_r             RMSE=1.318 R2=+0.529 t=41.5s
+[ 214/1920] qgcomp_r           RMSE=1.581 R2=+0.322 t=0.2s
+[ 215/1920] wqs_r              RMSE=1.854 R2=+0.067 t=32.4s
+[ 216/1920] dml                RMSE=1.872 R2=+0.049 t=0.7s
+[ 217/1920] super_learner      RMSE=1.403 R2=+0.466 t=2.6s
+[ 218/1920] gam                RMSE=1.728 R2=+0.189 t=0.6s
+[ 219/1920] mlp                RMSE=1.434 R2=+0.442 t=0.4s
+[ 220/1920] ft_transformer     RMSE=1.772 R2=+0.148 t=2.1s
+[ 221/1920] tabpfn             RMSE=1.144 R2=+0.645 t=12.7s
+[ 222/1920] deepmix_v3         RMSE=1.415 R2=+0.457 t=5.9s
+[ 223/1920] deepmix_ens        RMSE=1.347 R2=+0.508 t=27.8s
+[ 224/1920] deepmix_icl        RMSE=1.170 R2=+0.628 t=14.2s
+
+>>> nhanes_like/highdim seed=1
+[ 225/1920] ols                RMSE=1.371 R2=+0.328 t=0.0s
+[ 226/1920] lasso              RMSE=1.332 R2=+0.365 t=0.0s
+[ 227/1920] elastic_net        RMSE=1.332 R2=+0.365 t=0.1s
+[ 228/1920] adaptive_lasso     RMSE=1.334 R2=+0.364 t=0.0s
+[ 229/1920] group_lasso        RMSE=1.679 R2=-0.008 t=0.1s
+[ 230/1920] sparse_group_lasso RMSE=1.609 R2=+0.073 t=0.0s
+[ 231/1920] pls                RMSE=1.360 R2=+0.339 t=0.0s
+[ 232/1920] pcr                RMSE=1.591 R2=+0.094 t=0.0s
+[ 233/1920] ers                RMSE=1.463 R2=+0.234 t=0.0s
+[ 234/1920] decision_tree      RMSE=1.589 R2=+0.097 t=0.0s
+[ 235/1920] random_forest      RMSE=1.208 R2=+0.478 t=0.4s
+[ 236/1920] xgboost            RMSE=1.216 R2=+0.471 t=0.2s
+[ 237/1920] catboost           RMSE=1.153 R2=+0.524 t=0.4s
+[ 238/1920] lightgbm           RMSE=1.174 R2=+0.507 t=0.2s
+[ 239/1920] bart               RMSE=1.130 R2=+0.543 t=0.3s
+[ 240/1920] svr                RMSE=1.267 R2=+0.426 t=0.3s
+[ 241/1920] krr_bkmr           RMSE=1.528 R2=+0.165 t=0.1s
+[ 242/1920] bkmr               RMSE=1.673 R2=-0.001 t=4.3s
+[ 243/1920] wqs                RMSE=1.480 R2=+0.217 t=2.8s
+[ 244/1920] qgcomp             RMSE=1.521 R2=+0.172 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 4.42721 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 7.84161 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 11.2994 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 14.78123 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 18.33459 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 22.30705 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 25.85482 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 29.31691 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 33.11292 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 37.02861 secs elapsed)
+  
+[ 245/1920] bkmr_r             RMSE=1.020 R2=+0.628 t=37.4s
+[ 246/1920] qgcomp_r           RMSE=1.521 R2=+0.172 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[ 247/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[ 248/1920] dml                RMSE=1.480 R2=+0.216 t=0.7s
+[ 249/1920] super_learner      RMSE=1.173 R2=+0.507 t=2.4s
+[ 250/1920] gam                RMSE=1.635 R2=+0.044 t=0.6s
+[ 251/1920] mlp                RMSE=1.309 R2=+0.387 t=0.4s
+[ 252/1920] ft_transformer     RMSE=1.528 R2=+0.165 t=2.1s
+[ 253/1920] tabpfn             RMSE=1.009 R2=+0.636 t=12.7s
+[ 254/1920] deepmix_v3         RMSE=1.193 R2=+0.491 t=4.0s
+[ 255/1920] deepmix_ens        RMSE=1.124 R2=+0.548 t=25.1s
+[ 256/1920] deepmix_icl        RMSE=1.013 R2=+0.633 t=14.4s
+
+>>> nhanes_like/highdim seed=2
+[ 257/1920] ols                RMSE=1.977 R2=+0.310 t=0.0s
+[ 258/1920] lasso              RMSE=1.899 R2=+0.363 t=0.0s
+[ 259/1920] elastic_net        RMSE=1.905 R2=+0.359 t=0.1s
+[ 260/1920] adaptive_lasso     RMSE=1.912 R2=+0.355 t=0.0s
+[ 261/1920] group_lasso        RMSE=2.383 R2=-0.003 t=0.1s
+[ 262/1920] sparse_group_lasso RMSE=2.217 R2=+0.133 t=0.0s
+[ 263/1920] pls                RMSE=1.970 R2=+0.315 t=0.0s
+[ 264/1920] pcr                RMSE=1.962 R2=+0.321 t=0.0s
+[ 265/1920] ers                RMSE=1.996 R2=+0.297 t=0.0s
+[ 266/1920] decision_tree      RMSE=1.846 R2=+0.398 t=0.0s
+[ 267/1920] random_forest      RMSE=1.618 R2=+0.538 t=0.4s
+[ 268/1920] xgboost            RMSE=1.461 R2=+0.623 t=0.2s
+[ 269/1920] catboost           RMSE=1.453 R2=+0.627 t=0.4s
+[ 270/1920] lightgbm           RMSE=1.426 R2=+0.641 t=0.3s
+[ 271/1920] bart               RMSE=1.404 R2=+0.652 t=0.3s
+[ 272/1920] svr                RMSE=1.643 R2=+0.524 t=0.3s
+[ 273/1920] krr_bkmr           RMSE=2.082 R2=+0.235 t=0.1s
+[ 274/1920] bkmr               RMSE=2.419 R2=-0.033 t=5.3s
+[ 275/1920] wqs                RMSE=1.974 R2=+0.312 t=2.8s
+[ 276/1920] qgcomp             RMSE=1.972 R2=+0.314 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 3.53562 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 7.18016 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 12.17515 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 15.49596 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 19.01485 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 22.59736 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 26.22617 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 30.48781 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 34.91553 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 38.62479 secs elapsed)
+  
+[ 277/1920] bkmr_r             RMSE=1.291 R2=+0.706 t=38.9s
+[ 278/1920] qgcomp_r           RMSE=1.972 R2=+0.314 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[ 279/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[ 280/1920] dml                RMSE=2.313 R2=+0.055 t=0.7s
+[ 281/1920] super_learner      RMSE=1.524 R2=+0.590 t=2.7s
+[ 282/1920] gam                RMSE=1.861 R2=+0.389 t=0.6s
+[ 283/1920] mlp                RMSE=1.495 R2=+0.606 t=0.4s
+[ 284/1920] ft_transformer     RMSE=1.859 R2=+0.390 t=2.1s
+[ 285/1920] tabpfn             RMSE=1.164 R2=+0.761 t=12.7s
+[ 286/1920] deepmix_v3         RMSE=1.524 R2=+0.590 t=4.5s
+[ 287/1920] deepmix_ens        RMSE=1.396 R2=+0.656 t=32.7s
+[ 288/1920] deepmix_icl        RMSE=1.185 R2=+0.752 t=14.3s
+
+>>> nhanes_like/sparse seed=0
+[ 289/1920] ols                RMSE=1.424 R2=+0.319 t=0.0s
+[ 290/1920] lasso              RMSE=1.416 R2=+0.328 t=0.0s
+[ 291/1920] elastic_net        RMSE=1.416 R2=+0.328 t=0.1s
+[ 292/1920] adaptive_lasso     RMSE=1.412 R2=+0.332 t=0.0s
+[ 293/1920] group_lasso        RMSE=1.733 R2=-0.008 t=0.1s
+[ 294/1920] sparse_group_lasso RMSE=1.689 R2=+0.043 t=0.0s
+[ 295/1920] pls                RMSE=1.425 R2=+0.319 t=0.0s
+[ 296/1920] pcr                RMSE=1.477 R2=+0.268 t=0.0s
+[ 297/1920] ers                RMSE=1.468 R2=+0.277 t=0.0s
+[ 298/1920] decision_tree      RMSE=1.431 R2=+0.313 t=0.0s
+[ 299/1920] random_forest      RMSE=1.208 R2=+0.511 t=0.6s
+[ 300/1920] xgboost            RMSE=1.208 R2=+0.511 t=0.2s
+[ 301/1920] catboost           RMSE=1.164 R2=+0.545 t=0.4s
+[ 302/1920] lightgbm           RMSE=1.221 R2=+0.500 t=1.4s
+[ 303/1920] bart               RMSE=1.169 R2=+0.541 t=0.2s
+[ 304/1920] svr                RMSE=1.246 R2=+0.479 t=0.4s
+[ 305/1920] krr_bkmr           RMSE=1.445 R2=+0.300 t=0.3s
+[ 306/1920] bkmr               RMSE=1.059 R2=+0.624 t=80.8s
+[ 307/1920] wqs                RMSE=1.469 R2=+0.276 t=3.1s
+[ 308/1920] qgcomp             RMSE=1.439 R2=+0.305 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.74024 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 22.00518 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 30.37321 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 38.6162 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 50.34687 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 59.41363 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.15992 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.31939 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.46414 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.66683 mins elapsed)
+  
+[ 309/1920] bkmr_r             RMSE=1.070 R2=+0.616 t=100.4s
+[ 310/1920] qgcomp_r           RMSE=1.439 R2=+0.305 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[ 311/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[ 312/1920] dml                RMSE=1.559 R2=+0.185 t=1.2s
+[ 313/1920] super_learner      RMSE=1.192 R2=+0.523 t=2.9s
+[ 314/1920] gam                RMSE=1.373 R2=+0.368 t=0.4s
+[ 315/1920] mlp                RMSE=1.210 R2=+0.509 t=1.0s
+[ 316/1920] ft_transformer     RMSE=1.533 R2=+0.212 t=4.9s
+[ 317/1920] tabpfn             RMSE=1.073 R2=+0.614 t=11.0s
+[ 318/1920] deepmix_v3         RMSE=1.156 R2=+0.552 t=6.2s
+[ 319/1920] deepmix_ens        RMSE=1.144 R2=+0.561 t=29.3s
+[ 320/1920] deepmix_icl        RMSE=1.074 R2=+0.613 t=15.7s
+
+>>> nhanes_like/sparse seed=1
+[ 321/1920] ols                RMSE=1.460 R2=+0.471 t=0.0s
+[ 322/1920] lasso              RMSE=1.457 R2=+0.473 t=0.0s
+[ 323/1920] elastic_net        RMSE=1.457 R2=+0.473 t=0.1s
+[ 324/1920] adaptive_lasso     RMSE=1.451 R2=+0.478 t=0.0s
+[ 325/1920] group_lasso        RMSE=2.008 R2=-0.000 t=0.1s
+[ 326/1920] sparse_group_lasso RMSE=1.938 R2=+0.068 t=0.0s
+[ 327/1920] pls                RMSE=1.460 R2=+0.471 t=0.0s
+[ 328/1920] pcr                RMSE=1.590 R2=+0.373 t=0.0s
+[ 329/1920] ers                RMSE=1.611 R2=+0.356 t=0.0s
+[ 330/1920] decision_tree      RMSE=1.334 R2=+0.558 t=0.0s
+[ 331/1920] random_forest      RMSE=1.146 R2=+0.674 t=0.6s
+[ 332/1920] xgboost            RMSE=1.101 R2=+0.699 t=0.2s
+[ 333/1920] catboost           RMSE=1.075 R2=+0.713 t=0.4s
+[ 334/1920] lightgbm           RMSE=1.094 R2=+0.703 t=0.2s
+[ 335/1920] bart               RMSE=1.084 R2=+0.709 t=0.2s
+[ 336/1920] svr                RMSE=1.191 R2=+0.648 t=0.5s
+[ 337/1920] krr_bkmr           RMSE=1.541 R2=+0.411 t=0.2s
+[ 338/1920] bkmr               RMSE=1.013 R2=+0.745 t=70.2s
+[ 339/1920] wqs                RMSE=1.562 R2=+0.395 t=3.2s
+[ 340/1920] qgcomp             RMSE=1.473 R2=+0.461 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.12487 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 16.50796 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 24.98874 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 35.90099 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 45.00996 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 53.50983 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.07632 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.23609 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.36765 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.50625 mins elapsed)
+  
+[ 341/1920] bkmr_r             RMSE=0.996 R2=+0.754 t=90.7s
+[ 342/1920] qgcomp_r           RMSE=1.473 R2=+0.461 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[ 343/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[ 344/1920] dml                RMSE=1.566 R2=+0.392 t=1.2s
+[ 345/1920] super_learner      RMSE=1.096 R2=+0.702 t=2.9s
+[ 346/1920] gam                RMSE=1.334 R2=+0.558 t=0.5s
+[ 347/1920] mlp                RMSE=1.116 R2=+0.691 t=1.0s
+[ 348/1920] ft_transformer     RMSE=1.306 R2=+0.577 t=5.1s
+[ 349/1920] tabpfn             RMSE=0.987 R2=+0.758 t=11.0s
+[ 350/1920] deepmix_v3         RMSE=1.091 R2=+0.705 t=7.1s
+[ 351/1920] deepmix_ens        RMSE=1.075 R2=+0.713 t=29.1s
+[ 352/1920] deepmix_icl        RMSE=0.983 R2=+0.760 t=15.8s
+
+>>> nhanes_like/sparse seed=2
+[ 353/1920] ols                RMSE=1.304 R2=+0.328 t=0.0s
+[ 354/1920] lasso              RMSE=1.288 R2=+0.344 t=0.0s
+[ 355/1920] elastic_net        RMSE=1.289 R2=+0.344 t=0.1s
+[ 356/1920] adaptive_lasso     RMSE=1.290 R2=+0.343 t=0.0s
+[ 357/1920] group_lasso        RMSE=1.600 R2=-0.011 t=0.1s
+[ 358/1920] sparse_group_lasso RMSE=1.554 R2=+0.046 t=0.0s
+[ 359/1920] pls                RMSE=1.308 R2=+0.324 t=0.0s
+[ 360/1920] pcr                RMSE=1.316 R2=+0.316 t=0.0s
+[ 361/1920] ers                RMSE=1.301 R2=+0.332 t=0.0s
+[ 362/1920] decision_tree      RMSE=1.350 R2=+0.280 t=0.0s
+[ 363/1920] random_forest      RMSE=1.112 R2=+0.512 t=0.6s
+[ 364/1920] xgboost            RMSE=1.052 R2=+0.563 t=0.2s
+[ 365/1920] catboost           RMSE=1.035 R2=+0.577 t=0.4s
+[ 366/1920] lightgbm           RMSE=1.076 R2=+0.543 t=0.6s
+[ 367/1920] bart               RMSE=1.050 R2=+0.564 t=0.3s
+[ 368/1920] svr                RMSE=1.139 R2=+0.488 t=0.4s
+[ 369/1920] krr_bkmr           RMSE=1.307 R2=+0.325 t=0.3s
+[ 370/1920] bkmr               RMSE=0.934 R2=+0.655 t=40.8s
+[ 371/1920] wqs                RMSE=1.422 R2=+0.202 t=2.7s
+[ 372/1920] qgcomp             RMSE=1.297 R2=+0.335 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 11.02416 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 20.46393 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 29.96722 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 38.79781 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 47.60135 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 56.20649 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.07772 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.21521 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.36573 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.50661 mins elapsed)
+  
+[ 373/1920] bkmr_r             RMSE=0.940 R2=+0.651 t=90.8s
+[ 374/1920] qgcomp_r           RMSE=1.297 R2=+0.335 t=0.2s
+[ 375/1920] wqs_r              RMSE=1.560 R2=+0.039 t=33.9s
+[ 376/1920] dml                RMSE=1.480 R2=+0.135 t=1.2s
+[ 377/1920] super_learner      RMSE=1.079 R2=+0.540 t=2.9s
+[ 378/1920] gam                RMSE=1.271 R2=+0.362 t=0.4s
+[ 379/1920] mlp                RMSE=1.108 R2=+0.515 t=0.9s
+[ 380/1920] ft_transformer     RMSE=1.340 R2=+0.290 t=5.1s
+[ 381/1920] tabpfn             RMSE=0.938 R2=+0.652 t=11.0s
+[ 382/1920] deepmix_v3         RMSE=1.045 R2=+0.568 t=6.2s
+[ 383/1920] deepmix_ens        RMSE=1.076 R2=+0.543 t=29.9s
+[ 384/1920] deepmix_icl        RMSE=0.945 R2=+0.647 t=15.7s
+
+>>> nhanes_like/very_highdim seed=0
+[ 385/1920] ols                RMSE=1.396 R2=+0.469 t=0.2s
+[ 386/1920] lasso              RMSE=1.377 R2=+0.483 t=0.0s
+[ 387/1920] elastic_net        RMSE=1.375 R2=+0.484 t=0.1s
+[ 388/1920] adaptive_lasso     RMSE=1.352 R2=+0.502 t=0.0s
+[ 389/1920] group_lasso        RMSE=1.915 R2=-0.000 t=0.3s
+[ 390/1920] sparse_group_lasso RMSE=1.825 R2=+0.091 t=0.1s
+[ 391/1920] pls                RMSE=1.412 R2=+0.457 t=0.0s
+[ 392/1920] pcr                RMSE=1.668 R2=+0.241 t=0.0s
+[ 393/1920] ers                RMSE=1.522 R2=+0.368 t=0.0s
+[ 394/1920] decision_tree      RMSE=1.676 R2=+0.234 t=0.0s
+[ 395/1920] random_forest      RMSE=1.377 R2=+0.483 t=0.8s
+[ 396/1920] xgboost            RMSE=1.236 R2=+0.583 t=0.4s
+[ 397/1920] catboost           RMSE=1.224 R2=+0.592 t=0.7s
+[ 398/1920] lightgbm           RMSE=1.256 R2=+0.570 t=0.4s
+[ 399/1920] bart               RMSE=1.243 R2=+0.579 t=0.4s
+[ 400/1920] svr                RMSE=1.383 R2=+0.479 t=0.8s
+[ 401/1920] krr_bkmr           RMSE=1.751 R2=+0.164 t=0.3s
+[ 402/1920] bkmr               RMSE=1.916 R2=-0.001 t=10.4s
+[ 403/1920] wqs                RMSE=1.577 R2=+0.322 t=2.7s
+[ 404/1920] qgcomp             RMSE=1.488 R2=+0.397 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.06799 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.54056 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 26.26771 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 34.19093 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 42.16659 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 50.71585 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 58.36408 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.10194 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.25335 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.38663 mins elapsed)
+  
+[ 405/1920] bkmr_r             RMSE=1.733 R2=+0.181 t=83.6s
+[ 406/1920] qgcomp_r           RMSE=1.488 R2=+0.397 t=0.2s
+[ 407/1920] wqs_r              RMSE=1.788 R2=+0.128 t=143.0s
+[ 408/1920] dml                RMSE=1.478 R2=+0.405 t=1.0s
+[ 409/1920] super_learner      RMSE=1.291 R2=+0.546 t=4.4s
+[ 410/1920] gam                RMSE=1.808 R2=+0.108 t=2.2s
+[ 411/1920] mlp                RMSE=1.332 R2=+0.516 t=0.5s
+[ 412/1920] ft_transformer     RMSE=1.897 R2=+0.019 t=4.6s
+[ 413/1920] tabpfn             RMSE=1.058 R2=+0.695 t=48.1s
+[ 414/1920] deepmix_v3         RMSE=1.308 R2=+0.533 t=6.8s
+[ 415/1920] deepmix_ens        RMSE=1.287 R2=+0.548 t=32.1s
+[ 416/1920] deepmix_icl        RMSE=1.058 R2=+0.695 t=16.2s
+
+>>> nhanes_like/very_highdim seed=1
+[ 417/1920] ols                RMSE=1.988 R2=+0.272 t=0.2s
+[ 418/1920] lasso              RMSE=1.859 R2=+0.364 t=0.1s
+[ 419/1920] elastic_net        RMSE=1.866 R2=+0.359 t=0.1s
+[ 420/1920] adaptive_lasso     RMSE=1.859 R2=+0.364 t=0.0s
+[ 421/1920] group_lasso        RMSE=2.360 R2=-0.025 t=0.3s
+[ 422/1920] sparse_group_lasso RMSE=2.278 R2=+0.045 t=0.0s
+[ 423/1920] pls                RMSE=1.983 R2=+0.276 t=0.0s
+[ 424/1920] pcr                RMSE=2.125 R2=+0.169 t=0.0s
+[ 425/1920] ers                RMSE=1.947 R2=+0.302 t=0.0s
+[ 426/1920] decision_tree      RMSE=1.757 R2=+0.432 t=0.0s
+[ 427/1920] random_forest      RMSE=1.464 R2=+0.606 t=0.8s
+[ 428/1920] xgboost            RMSE=1.431 R2=+0.623 t=0.4s
+[ 429/1920] catboost           RMSE=1.377 R2=+0.651 t=0.7s
+[ 430/1920] lightgbm           RMSE=1.351 R2=+0.664 t=1.0s
+[ 431/1920] bart               RMSE=1.387 R2=+0.646 t=0.6s
+[ 432/1920] svr                RMSE=1.925 R2=+0.318 t=0.8s
+[ 433/1920] krr_bkmr           RMSE=2.217 R2=+0.095 t=0.2s
+[ 434/1920] bkmr               RMSE=2.376 R2=-0.038 t=16.4s
+[ 435/1920] wqs                RMSE=2.105 R2=+0.184 t=2.7s
+[ 436/1920] qgcomp             RMSE=2.100 R2=+0.189 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 10.30809 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 18.1144 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 26.57201 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 34.34709 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 44.49 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 52.871 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.02273 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.17464 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.31784 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.44952 mins elapsed)
+  
+[ 437/1920] bkmr_r             RMSE=2.171 R2=+0.133 t=87.3s
+[ 438/1920] qgcomp_r           RMSE=2.100 R2=+0.189 t=0.3s
+[ 439/1920] wqs_r              RMSE=2.282 R2=+0.042 t=140.8s
+[ 440/1920] dml                RMSE=2.198 R2=+0.111 t=1.0s
+[ 441/1920] super_learner      RMSE=1.461 R2=+0.607 t=4.6s
+[ 442/1920] gam                RMSE=1.990 R2=+0.271 t=2.2s
+[ 443/1920] mlp                RMSE=1.786 R2=+0.413 t=0.5s
+[ 444/1920] ft_transformer     RMSE=1.879 R2=+0.350 t=4.6s
+[ 445/1920] tabpfn             RMSE=1.028 R2=+0.806 t=48.0s
+[ 446/1920] deepmix_v3         RMSE=1.481 R2=+0.596 t=5.8s
+[ 447/1920] deepmix_ens        RMSE=1.435 R2=+0.621 t=26.6s
+[ 448/1920] deepmix_icl        RMSE=1.071 R2=+0.789 t=16.0s
+
+>>> nhanes_like/very_highdim seed=2
+[ 449/1920] ols                RMSE=1.712 R2=+0.299 t=0.1s
+[ 450/1920] lasso              RMSE=1.575 R2=+0.406 t=0.1s
+[ 451/1920] elastic_net        RMSE=1.577 R2=+0.405 t=0.1s
+[ 452/1920] adaptive_lasso     RMSE=1.589 R2=+0.396 t=0.0s
+[ 453/1920] group_lasso        RMSE=2.045 R2=-0.000 t=0.3s
+[ 454/1920] sparse_group_lasso RMSE=1.971 R2=+0.070 t=0.1s
+[ 455/1920] pls                RMSE=1.673 R2=+0.330 t=0.0s
+[ 456/1920] pcr                RMSE=1.890 R2=+0.146 t=0.0s
+[ 457/1920] ers                RMSE=1.868 R2=+0.166 t=0.0s
+[ 458/1920] decision_tree      RMSE=1.766 R2=+0.254 t=0.0s
+[ 459/1920] random_forest      RMSE=1.471 R2=+0.482 t=0.9s
+[ 460/1920] xgboost            RMSE=1.323 R2=+0.582 t=0.4s
+[ 461/1920] catboost           RMSE=1.262 R2=+0.619 t=0.7s
+[ 462/1920] lightgbm           RMSE=1.380 R2=+0.544 t=0.3s
+[ 463/1920] bart               RMSE=1.305 R2=+0.592 t=0.5s
+[ 464/1920] svr                RMSE=1.593 R2=+0.393 t=0.8s
+[ 465/1920] krr_bkmr           RMSE=1.914 R2=+0.124 t=0.4s
+[ 466/1920] bkmr               RMSE=2.046 R2=-0.002 t=12.5s
+[ 467/1920] wqs                RMSE=1.815 R2=+0.212 t=2.7s
+[ 468/1920] qgcomp             RMSE=1.738 R2=+0.278 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.43719 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.01587 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 24.80864 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 34.4284 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 42.00013 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 53.05076 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.02183 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.1712 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.3262 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.45958 mins elapsed)
+  
+[ 469/1920] bkmr_r             RMSE=1.877 R2=+0.157 t=88.1s
+[ 470/1920] qgcomp_r           RMSE=1.738 R2=+0.278 t=0.2s
+[ 471/1920] wqs_r              RMSE=2.016 R2=+0.027 t=146.7s
+[ 472/1920] dml                RMSE=1.897 R2=+0.139 t=1.0s
+[ 473/1920] super_learner      RMSE=1.362 R2=+0.556 t=4.4s
+[ 474/1920] gam                RMSE=1.690 R2=+0.317 t=2.0s
+[ 475/1920] mlp                RMSE=1.500 R2=+0.461 t=0.5s
+[ 476/1920] ft_transformer     RMSE=1.662 R2=+0.339 t=4.6s
+[ 477/1920] tabpfn             RMSE=1.132 R2=+0.693 t=48.3s
+[ 478/1920] deepmix_v3         RMSE=1.446 R2=+0.500 t=7.7s
+[ 479/1920] deepmix_ens        RMSE=1.290 R2=+0.602 t=33.2s
+[ 480/1920] deepmix_icl        RMSE=1.127 R2=+0.696 t=16.0s
+
+>>> nhanes_like/small_n seed=0
+[ 481/1920] ols                RMSE=1.435 R2=+0.399 t=0.0s
+[ 482/1920] lasso              RMSE=1.406 R2=+0.423 t=0.0s
+[ 483/1920] elastic_net        RMSE=1.407 R2=+0.422 t=0.0s
+[ 484/1920] adaptive_lasso     RMSE=1.393 R2=+0.434 t=0.0s
+[ 485/1920] group_lasso        RMSE=1.816 R2=+0.038 t=0.0s
+[ 486/1920] sparse_group_lasso RMSE=1.555 R2=+0.294 t=0.0s
+[ 487/1920] pls                RMSE=1.450 R2=+0.386 t=0.0s
+[ 488/1920] pcr                RMSE=1.511 R2=+0.334 t=0.0s
+[ 489/1920] ers                RMSE=1.532 R2=+0.315 t=0.0s
+[ 490/1920] decision_tree      RMSE=1.801 R2=+0.054 t=0.0s
+[ 491/1920] random_forest      RMSE=1.296 R2=+0.510 t=0.3s
+[ 492/1920] xgboost            RMSE=1.250 R2=+0.544 t=0.1s
+[ 493/1920] catboost           RMSE=1.165 R2=+0.604 t=0.3s
+[ 494/1920] lightgbm           RMSE=1.205 R2=+0.576 t=0.1s
+[ 495/1920] bart               RMSE=1.177 R2=+0.596 t=0.2s
+[ 496/1920] svr                RMSE=1.232 R2=+0.557 t=0.0s
+[ 497/1920] krr_bkmr           RMSE=1.500 R2=+0.344 t=0.0s
+[ 498/1920] bkmr               RMSE=0.955 R2=+0.734 t=1.7s
+[ 499/1920] wqs                RMSE=1.662 R2=+0.194 t=2.9s
+[ 500/1920] qgcomp             RMSE=1.446 R2=+0.390 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 1.33668 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 2.85678 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 3.62535 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 4.39137 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 5.28945 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 6.33684 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 7.0636 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 7.90145 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 8.66577 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 9.47999 secs elapsed)
+  
+[ 501/1920] bkmr_r             RMSE=0.963 R2=+0.730 t=9.8s
+[ 502/1920] qgcomp_r           RMSE=1.446 R2=+0.390 t=0.1s
+[ 503/1920] wqs_r              RMSE=1.711 R2=+0.146 t=7.2s
+[ 504/1920] dml                RMSE=1.595 R2=+0.258 t=0.5s
+[ 505/1920] super_learner      RMSE=1.231 R2=+0.558 t=1.7s
+[ 506/1920] gam                RMSE=1.382 R2=+0.443 t=0.3s
+[ 507/1920] mlp                RMSE=1.254 R2=+0.541 t=0.2s
+[ 508/1920] ft_transformer     RMSE=1.694 R2=+0.163 t=1.0s
+[ 509/1920] tabpfn             RMSE=1.020 R2=+0.696 t=2.0s
+[ 510/1920] deepmix_v3         RMSE=1.408 R2=+0.422 t=6.5s
+[ 511/1920] deepmix_ens        RMSE=1.268 R2=+0.531 t=25.7s
+[ 512/1920] deepmix_icl        RMSE=1.141 R2=+0.620 t=10.3s
+
+>>> nhanes_like/small_n seed=1
+[ 513/1920] ols                RMSE=1.982 R2=+0.050 t=0.0s
+[ 514/1920] lasso              RMSE=1.939 R2=+0.092 t=0.0s
+[ 515/1920] elastic_net        RMSE=1.937 R2=+0.093 t=0.0s
+[ 516/1920] adaptive_lasso     RMSE=1.990 R2=+0.043 t=0.0s
+[ 517/1920] group_lasso        RMSE=2.055 R2=-0.021 t=0.0s
+[ 518/1920] sparse_group_lasso RMSE=1.981 R2=+0.051 t=0.0s
+[ 519/1920] pls                RMSE=1.965 R2=+0.067 t=0.0s
+[ 520/1920] pcr                RMSE=1.972 R2=+0.060 t=0.0s
+[ 521/1920] ers                RMSE=1.893 R2=+0.134 t=0.0s
+[ 522/1920] decision_tree      RMSE=1.801 R2=+0.216 t=0.0s
+[ 523/1920] random_forest      RMSE=1.472 R2=+0.476 t=0.4s
+[ 524/1920] xgboost            RMSE=1.470 R2=+0.478 t=0.1s
+[ 525/1920] catboost           RMSE=1.469 R2=+0.478 t=0.3s
+[ 526/1920] lightgbm           RMSE=1.477 R2=+0.473 t=0.1s
+[ 527/1920] bart               RMSE=1.473 R2=+0.476 t=0.2s
+[ 528/1920] svr                RMSE=1.579 R2=+0.398 t=0.0s
+[ 529/1920] krr_bkmr           RMSE=1.922 R2=+0.108 t=0.0s
+[ 530/1920] bkmr               RMSE=1.174 R2=+0.667 t=1.7s
+[ 531/1920] wqs                RMSE=2.015 R2=+0.019 t=3.0s
+[ 532/1920] qgcomp             RMSE=2.046 R2=-0.012 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 0.72547 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 1.53882 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 2.32968 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 3.16501 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 4.18319 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 5.03555 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 5.86531 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 6.66138 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 7.6052 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 8.49917 secs elapsed)
+  
+[ 533/1920] bkmr_r             RMSE=1.142 R2=+0.685 t=8.8s
+[ 534/1920] qgcomp_r           RMSE=2.046 R2=-0.012 t=0.1s
+[ 535/1920] wqs_r              RMSE=1.926 R2=+0.104 t=7.1s
+[ 536/1920] dml                RMSE=2.024 R2=+0.010 t=0.5s
+[ 537/1920] super_learner      RMSE=1.545 R2=+0.423 t=1.7s
+[ 538/1920] gam                RMSE=1.998 R2=+0.035 t=0.2s
+[ 539/1920] mlp                RMSE=1.374 R2=+0.544 t=0.2s
+[ 540/1920] ft_transformer     RMSE=1.597 R2=+0.384 t=1.0s
+[ 541/1920] tabpfn             RMSE=1.190 R2=+0.658 t=2.0s
+[ 542/1920] deepmix_v3         RMSE=1.520 R2=+0.442 t=6.6s
+[ 543/1920] deepmix_ens        RMSE=1.451 R2=+0.491 t=25.3s
+[ 544/1920] deepmix_icl        RMSE=1.245 R2=+0.625 t=8.6s
+
+>>> nhanes_like/small_n seed=2
+[ 545/1920] ols                RMSE=1.277 R2=+0.432 t=0.0s
+[ 546/1920] lasso              RMSE=1.292 R2=+0.418 t=0.0s
+[ 547/1920] elastic_net        RMSE=1.293 R2=+0.418 t=0.0s
+[ 548/1920] adaptive_lasso     RMSE=1.286 R2=+0.424 t=0.0s
+[ 549/1920] group_lasso        RMSE=1.684 R2=+0.012 t=0.0s
+[ 550/1920] sparse_group_lasso RMSE=1.451 R2=+0.267 t=0.0s
+[ 551/1920] pls                RMSE=1.270 R2=+0.439 t=0.0s
+[ 552/1920] pcr                RMSE=1.379 R2=+0.338 t=0.0s
+[ 553/1920] ers                RMSE=1.356 R2=+0.360 t=0.0s
+[ 554/1920] decision_tree      RMSE=1.510 R2=+0.206 t=0.0s
+[ 555/1920] random_forest      RMSE=1.269 R2=+0.439 t=0.3s
+[ 556/1920] xgboost            RMSE=1.252 R2=+0.454 t=0.1s
+[ 557/1920] catboost           RMSE=1.152 R2=+0.538 t=0.3s
+[ 558/1920] lightgbm           RMSE=1.245 R2=+0.460 t=0.8s
+[ 559/1920] bart               RMSE=1.219 R2=+0.483 t=0.2s
+[ 560/1920] svr                RMSE=1.130 R2=+0.555 t=0.0s
+[ 561/1920] krr_bkmr           RMSE=1.402 R2=+0.316 t=0.0s
+[ 562/1920] bkmr               RMSE=1.016 R2=+0.641 t=0.9s
+[ 563/1920] wqs                RMSE=1.355 R2=+0.360 t=3.2s
+[ 564/1920] qgcomp             RMSE=1.318 R2=+0.395 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 1.42803 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 2.17979 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 3.32889 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 4.12081 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 4.96621 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 5.80089 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 6.77417 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 7.58842 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 8.39994 secs elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 9.71994 secs elapsed)
+  
+[ 565/1920] bkmr_r             RMSE=0.998 R2=+0.653 t=10.0s
+[ 566/1920] qgcomp_r           RMSE=1.318 R2=+0.395 t=0.1s
+[ 567/1920] wqs_r              RMSE=1.785 R2=-0.110 t=6.8s
+[ 568/1920] dml                RMSE=1.633 R2=+0.071 t=0.5s
+[ 569/1920] super_learner      RMSE=1.266 R2=+0.442 t=1.7s
+[ 570/1920] gam                RMSE=1.565 R2=+0.147 t=0.2s
+[ 571/1920] mlp                RMSE=1.204 R2=+0.495 t=0.2s
+[ 572/1920] ft_transformer     RMSE=1.522 R2=+0.193 t=1.0s
+[ 573/1920] tabpfn             RMSE=1.084 R2=+0.590 t=2.1s
+[ 574/1920] deepmix_v3         RMSE=1.257 R2=+0.450 t=4.4s
+[ 575/1920] deepmix_ens        RMSE=1.254 R2=+0.452 t=26.7s
+[ 576/1920] deepmix_icl        RMSE=1.088 R2=+0.588 t=10.2s
+
+>>> nhanes_like/noisy seed=0
+[ 577/1920] ols                RMSE=2.298 R2=+0.153 t=0.0s
+[ 578/1920] lasso              RMSE=2.286 R2=+0.162 t=0.0s
+[ 579/1920] elastic_net        RMSE=2.286 R2=+0.162 t=0.1s
+[ 580/1920] adaptive_lasso     RMSE=2.287 R2=+0.161 t=0.0s
+[ 581/1920] group_lasso        RMSE=2.497 R2=-0.000 t=0.1s
+[ 582/1920] sparse_group_lasso RMSE=2.467 R2=+0.024 t=0.0s
+[ 583/1920] pls                RMSE=2.303 R2=+0.150 t=0.0s
+[ 584/1920] pcr                RMSE=2.339 R2=+0.123 t=0.0s
+[ 585/1920] ers                RMSE=2.340 R2=+0.122 t=0.0s
+[ 586/1920] decision_tree      RMSE=2.310 R2=+0.145 t=0.0s
+[ 587/1920] random_forest      RMSE=2.147 R2=+0.261 t=0.6s
+[ 588/1920] xgboost            RMSE=2.231 R2=+0.202 t=0.2s
+[ 589/1920] catboost           RMSE=2.145 R2=+0.262 t=0.4s
+[ 590/1920] lightgbm           RMSE=2.225 R2=+0.206 t=0.6s
+[ 591/1920] bart               RMSE=2.125 R2=+0.276 t=0.3s
+[ 592/1920] svr                RMSE=2.173 R2=+0.243 t=0.4s
+[ 593/1920] krr_bkmr           RMSE=2.298 R2=+0.153 t=0.2s
+[ 594/1920] bkmr               RMSE=2.087 R2=+0.301 t=59.8s
+[ 595/1920] wqs                RMSE=2.403 R2=+0.074 t=2.7s
+[ 596/1920] qgcomp             RMSE=2.345 R2=+0.118 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.61937 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 18.46584 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 27.43181 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 35.49983 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 45.73622 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 54.78833 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.10785 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.29805 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.56024 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.70689 mins elapsed)
+  
+[ 597/1920] bkmr_r             RMSE=2.206 R2=+0.219 t=102.8s
+[ 598/1920] qgcomp_r           RMSE=2.345 R2=+0.118 t=0.2s
+[ 599/1920] wqs_r              RMSE=2.457 R2=+0.032 t=28.4s
+[ 600/1920] dml                RMSE=2.310 R2=+0.144 t=1.2s
+[ 601/1920] super_learner      RMSE=2.149 R2=+0.259 t=2.5s
+[ 602/1920] gam                RMSE=2.347 R2=+0.116 t=0.7s
+[ 603/1920] mlp                RMSE=2.302 R2=+0.150 t=0.9s
+[ 604/1920] ft_transformer     RMSE=2.771 R2=-0.232 t=5.0s
+[ 605/1920] tabpfn             RMSE=2.061 R2=+0.319 t=7.9s
+[ 606/1920] deepmix_v3         RMSE=2.186 R2=+0.234 t=4.3s
+[ 607/1920] deepmix_ens        RMSE=2.164 R2=+0.249 t=22.0s
+[ 608/1920] deepmix_icl        RMSE=2.086 R2=+0.302 t=15.6s
+
+>>> nhanes_like/noisy seed=1
+[ 609/1920] ols                RMSE=2.238 R2=+0.303 t=0.0s
+[ 610/1920] lasso              RMSE=2.244 R2=+0.299 t=0.0s
+[ 611/1920] elastic_net        RMSE=2.244 R2=+0.300 t=0.0s
+[ 612/1920] adaptive_lasso     RMSE=2.236 R2=+0.305 t=0.0s
+[ 613/1920] group_lasso        RMSE=2.681 R2=-0.000 t=0.1s
+[ 614/1920] sparse_group_lasso RMSE=2.626 R2=+0.041 t=0.0s
+[ 615/1920] pls                RMSE=2.236 R2=+0.305 t=0.0s
+[ 616/1920] pcr                RMSE=2.373 R2=+0.217 t=0.0s
+[ 617/1920] ers                RMSE=2.311 R2=+0.257 t=0.0s
+[ 618/1920] decision_tree      RMSE=2.470 R2=+0.151 t=0.0s
+[ 619/1920] random_forest      RMSE=2.142 R2=+0.362 t=0.6s
+[ 620/1920] xgboost            RMSE=2.151 R2=+0.357 t=0.2s
+[ 621/1920] catboost           RMSE=2.124 R2=+0.372 t=0.3s
+[ 622/1920] lightgbm           RMSE=2.166 R2=+0.347 t=0.2s
+[ 623/1920] bart               RMSE=2.101 R2=+0.386 t=0.3s
+[ 624/1920] svr                RMSE=2.203 R2=+0.325 t=0.3s
+[ 625/1920] krr_bkmr           RMSE=2.304 R2=+0.261 t=0.3s
+[ 626/1920] bkmr               RMSE=2.120 R2=+0.375 t=32.8s
+[ 627/1920] wqs                RMSE=2.297 R2=+0.266 t=2.7s
+[ 628/1920] qgcomp             RMSE=2.256 R2=+0.292 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.85244 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.86316 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 25.6459 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 33.88601 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 41.98503 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 50.18336 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 58.20252 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.1022 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.24704 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.40781 mins elapsed)
+  
+[ 629/1920] bkmr_r             RMSE=2.268 R2=+0.285 t=84.8s
+[ 630/1920] qgcomp_r           RMSE=2.256 R2=+0.292 t=0.2s
+[ 631/1920] wqs_r              RMSE=2.683 R2=-0.001 t=24.8s
+[ 632/1920] dml                RMSE=2.388 R2=+0.207 t=1.2s
+[ 633/1920] super_learner      RMSE=2.132 R2=+0.368 t=2.5s
+[ 634/1920] gam                RMSE=2.309 R2=+0.258 t=0.3s
+[ 635/1920] mlp                RMSE=2.327 R2=+0.247 t=0.9s
+[ 636/1920] ft_transformer     RMSE=2.744 R2=-0.047 t=4.9s
+[ 637/1920] tabpfn             RMSE=2.077 R2=+0.400 t=7.9s
+[ 638/1920] deepmix_v3         RMSE=2.170 R2=+0.345 t=6.3s
+[ 639/1920] deepmix_ens        RMSE=2.121 R2=+0.374 t=27.5s
+[ 640/1920] deepmix_icl        RMSE=2.079 R2=+0.399 t=15.4s
+
+>>> nhanes_like/noisy seed=2
+[ 641/1920] ols                RMSE=2.226 R2=+0.173 t=0.0s
+[ 642/1920] lasso              RMSE=2.227 R2=+0.173 t=0.0s
+[ 643/1920] elastic_net        RMSE=2.227 R2=+0.173 t=0.0s
+[ 644/1920] adaptive_lasso     RMSE=2.222 R2=+0.176 t=0.0s
+[ 645/1920] group_lasso        RMSE=2.449 R2=-0.000 t=0.1s
+[ 646/1920] sparse_group_lasso RMSE=2.399 R2=+0.040 t=0.0s
+[ 647/1920] pls                RMSE=2.232 R2=+0.169 t=0.0s
+[ 648/1920] pcr                RMSE=2.261 R2=+0.147 t=0.0s
+[ 649/1920] ers                RMSE=2.250 R2=+0.156 t=0.0s
+[ 650/1920] decision_tree      RMSE=2.391 R2=+0.046 t=0.0s
+[ 651/1920] random_forest      RMSE=2.125 R2=+0.247 t=0.6s
+[ 652/1920] xgboost            RMSE=2.105 R2=+0.261 t=0.1s
+[ 653/1920] catboost           RMSE=2.110 R2=+0.257 t=0.3s
+[ 654/1920] lightgbm           RMSE=2.086 R2=+0.274 t=1.3s
+[ 655/1920] bart               RMSE=2.055 R2=+0.296 t=0.3s
+[ 656/1920] svr                RMSE=2.119 R2=+0.251 t=0.4s
+[ 657/1920] krr_bkmr           RMSE=2.238 R2=+0.164 t=0.2s
+[ 658/1920] bkmr               RMSE=1.971 R2=+0.352 t=30.5s
+[ 659/1920] wqs                RMSE=2.266 R2=+0.144 t=3.2s
+[ 660/1920] qgcomp             RMSE=2.255 R2=+0.152 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.55845 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.58499 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 29.06193 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 37.2608 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 45.44144 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 53.27868 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.01741 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.14969 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.28694 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.42657 mins elapsed)
+  
+[ 661/1920] bkmr_r             RMSE=2.221 R2=+0.178 t=86.0s
+[ 662/1920] qgcomp_r           RMSE=2.255 R2=+0.152 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[ 663/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[ 664/1920] dml                RMSE=2.377 R2=+0.057 t=1.2s
+[ 665/1920] super_learner      RMSE=2.108 R2=+0.259 t=2.5s
+[ 666/1920] gam                RMSE=2.264 R2=+0.145 t=2.0s
+[ 667/1920] mlp                RMSE=2.319 R2=+0.103 t=1.0s
+[ 668/1920] ft_transformer     RMSE=2.758 R2=-0.269 t=5.0s
+[ 669/1920] tabpfn             RMSE=1.983 R2=+0.344 t=7.9s
+[ 670/1920] deepmix_v3         RMSE=2.129 R2=+0.244 t=4.6s
+[ 671/1920] deepmix_ens        RMSE=2.095 R2=+0.268 t=22.2s
+[ 672/1920] deepmix_icl        RMSE=1.968 R2=+0.354 t=14.5s
+
+>>> tabular/california_housing seed=0
+[ 673/1920] ols                RMSE=0.705 R2=+0.637 t=0.0s
+[ 674/1920] lasso              RMSE=0.707 R2=+0.635 t=0.1s
+[ 675/1920] elastic_net        RMSE=0.707 R2=+0.635 t=0.1s
+[ 676/1920] adaptive_lasso     RMSE=0.706 R2=+0.636 t=0.2s
+[ 677/1920] group_lasso        RMSE=1.170 R2=-0.000 t=0.3s
+[ 678/1920] sparse_group_lasso RMSE=1.165 R2=+0.009 t=0.0s
+[ 679/1920] pls                RMSE=0.704 R2=+0.638 t=0.0s
+[ 680/1920] pcr                RMSE=0.838 R2=+0.488 t=0.0s
+[ 681/1920] ers                RMSE=0.803 R2=+0.530 t=0.0s
+[ 682/1920] decision_tree      RMSE=0.654 R2=+0.688 t=0.1s
+[ 683/1920] random_forest      RMSE=0.487 R2=+0.827 t=3.1s
+[ 684/1920] xgboost            RMSE=0.443 R2=+0.857 t=0.2s
+[ 685/1920] catboost           RMSE=0.459 R2=+0.847 t=0.5s
+[ 686/1920] lightgbm           RMSE=0.434 R2=+0.863 t=0.3s
+[ 687/1920] bart               RMSE=0.539 R2=+0.788 t=0.3s
+[ 688/1920] svr                RMSE=0.610 R2=+0.728 t=0.5s
+[ 689/1920] krr_bkmr           RMSE=0.625 R2=+0.714 t=9.6s
+[ 690/1920] bkmr               RMSE=0.572 R2=+0.761 t=9.6s
+[ 691/1920] wqs                RMSE=0.897 R2=+0.412 t=2.8s
+[ 692/1920] qgcomp             RMSE=0.799 R2=+0.534 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 693/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 694/1920] qgcomp_r           RMSE=0.800 R2=+0.533 t=0.4s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 695/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 696/1920] dml                RMSE=0.705 R2=+0.637 t=0.7s
+[ 697/1920] super_learner      RMSE=0.451 R2=+0.851 t=12.6s
+[ 698/1920] gam                RMSE=0.612 R2=+0.726 t=0.4s
+[ 699/1920] mlp                RMSE=0.502 R2=+0.816 t=11.4s
+[ 700/1920] ft_transformer     RMSE=0.484 R2=+0.829 t=62.4s
+[ 701/1920] tabpfn             RMSE=0.415 R2=+0.875 t=14.9s
+[ 702/1920] deepmix_v3         RMSE=0.501 R2=+0.817 t=63.0s
+[ 703/1920] deepmix_ens        RMSE=0.496 R2=+0.820 t=294.5s
+[ 704/1920] deepmix_icl        RMSE=0.406 R2=+0.880 t=97.0s
+
+>>> tabular/california_housing seed=1
+[ 705/1920] ols                RMSE=0.705 R2=+0.623 t=0.0s
+[ 706/1920] lasso              RMSE=0.716 R2=+0.611 t=0.7s
+[ 707/1920] elastic_net        RMSE=0.716 R2=+0.611 t=0.2s
+[ 708/1920] adaptive_lasso     RMSE=0.706 R2=+0.622 t=0.1s
+[ 709/1920] group_lasso        RMSE=1.148 R2=-0.000 t=0.3s
+[ 710/1920] sparse_group_lasso RMSE=1.143 R2=+0.009 t=0.0s
+[ 711/1920] pls                RMSE=0.704 R2=+0.624 t=0.0s
+[ 712/1920] pcr                RMSE=0.838 R2=+0.467 t=0.0s
+[ 713/1920] ers                RMSE=0.799 R2=+0.516 t=0.0s
+[ 714/1920] decision_tree      RMSE=0.665 R2=+0.665 t=0.1s
+[ 715/1920] random_forest      RMSE=0.489 R2=+0.819 t=3.1s
+[ 716/1920] xgboost            RMSE=0.441 R2=+0.852 t=0.2s
+[ 717/1920] catboost           RMSE=0.458 R2=+0.841 t=0.4s
+[ 718/1920] lightgbm           RMSE=0.430 R2=+0.860 t=0.2s
+[ 719/1920] bart               RMSE=0.538 R2=+0.780 t=0.3s
+[ 720/1920] svr                RMSE=0.612 R2=+0.716 t=0.5s
+[ 721/1920] krr_bkmr           RMSE=0.629 R2=+0.700 t=9.2s
+[ 722/1920] bkmr               RMSE=0.550 R2=+0.771 t=6.6s
+[ 723/1920] wqs                RMSE=0.880 R2=+0.413 t=2.7s
+[ 724/1920] qgcomp             RMSE=0.781 R2=+0.537 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 725/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 726/1920] qgcomp_r           RMSE=0.782 R2=+0.536 t=0.3s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 727/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 728/1920] dml                RMSE=0.705 R2=+0.623 t=0.7s
+[ 729/1920] super_learner      RMSE=0.454 R2=+0.844 t=12.0s
+[ 730/1920] gam                RMSE=0.611 R2=+0.716 t=0.4s
+[ 731/1920] mlp                RMSE=0.501 R2=+0.809 t=11.4s
+[ 732/1920] ft_transformer     RMSE=0.490 R2=+0.818 t=62.7s
+[ 733/1920] tabpfn             RMSE=0.407 R2=+0.875 t=14.9s
+[ 734/1920] deepmix_v3         RMSE=0.510 R2=+0.803 t=62.8s
+[ 735/1920] deepmix_ens        RMSE=0.505 R2=+0.807 t=246.5s
+[ 736/1920] deepmix_icl        RMSE=0.402 R2=+0.877 t=97.1s
+
+>>> tabular/california_housing seed=2
+[ 737/1920] ols                RMSE=0.717 R2=+0.616 t=0.0s
+[ 738/1920] lasso              RMSE=0.718 R2=+0.614 t=0.6s
+[ 739/1920] elastic_net        RMSE=0.718 R2=+0.614 t=0.2s
+[ 740/1920] adaptive_lasso     RMSE=0.717 R2=+0.615 t=0.1s
+[ 741/1920] group_lasso        RMSE=1.156 R2=-0.000 t=0.3s
+[ 742/1920] sparse_group_lasso RMSE=1.151 R2=+0.008 t=0.0s
+[ 743/1920] pls                RMSE=0.717 R2=+0.615 t=0.0s
+[ 744/1920] pcr                RMSE=0.847 R2=+0.463 t=0.0s
+[ 745/1920] ers                RMSE=0.811 R2=+0.508 t=0.0s
+[ 746/1920] decision_tree      RMSE=0.684 R2=+0.650 t=0.1s
+[ 747/1920] random_forest      RMSE=0.508 R2=+0.807 t=3.1s
+[ 748/1920] xgboost            RMSE=0.454 R2=+0.846 t=0.2s
+[ 749/1920] catboost           RMSE=0.468 R2=+0.836 t=0.5s
+[ 750/1920] lightgbm           RMSE=0.446 R2=+0.851 t=1.0s
+[ 751/1920] bart               RMSE=0.556 R2=+0.769 t=0.2s
+[ 752/1920] svr                RMSE=0.605 R2=+0.725 t=0.5s
+[ 753/1920] krr_bkmr           RMSE=0.645 R2=+0.688 t=9.6s
+[ 754/1920] bkmr               RMSE=0.586 R2=+0.743 t=6.4s
+[ 755/1920] wqs                RMSE=0.892 R2=+0.404 t=2.9s
+[ 756/1920] qgcomp             RMSE=0.799 R2=+0.522 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 757/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 758/1920] qgcomp_r           RMSE=0.799 R2=+0.521 t=0.3s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 759/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 760/1920] dml                RMSE=0.717 R2=+0.616 t=0.7s
+[ 761/1920] super_learner      RMSE=0.462 R2=+0.840 t=10.8s
+[ 762/1920] gam                RMSE=0.620 R2=+0.712 t=0.5s
+[ 763/1920] mlp                RMSE=0.506 R2=+0.808 t=11.0s
+[ 764/1920] ft_transformer     RMSE=0.504 R2=+0.810 t=62.3s
+[ 765/1920] tabpfn             RMSE=0.420 R2=+0.868 t=15.0s
+[ 766/1920] deepmix_v3         RMSE=0.513 R2=+0.803 t=63.0s
+[ 767/1920] deepmix_ens        RMSE=0.513 R2=+0.803 t=271.7s
+[ 768/1920] deepmix_icl        RMSE=0.413 R2=+0.872 t=96.8s
+
+>>> tabular/diabetes seed=0
+[ 769/1920] ols                RMSE=53.260 R2=+0.523 t=0.0s
+[ 770/1920] lasso              RMSE=53.170 R2=+0.524 t=0.0s
+[ 771/1920] elastic_net        RMSE=53.108 R2=+0.525 t=0.0s
+[ 772/1920] adaptive_lasso     RMSE=53.315 R2=+0.522 t=0.0s
+[ 773/1920] group_lasso        RMSE=53.071 R2=+0.526 t=0.0s
+[ 774/1920] sparse_group_lasso RMSE=62.347 R2=+0.346 t=0.0s
+[ 775/1920] pls                RMSE=53.180 R2=+0.524 t=0.0s
+[ 776/1920] pcr                RMSE=54.079 R2=+0.508 t=0.0s
+[ 777/1920] ers                RMSE=57.734 R2=+0.439 t=0.0s
+[ 778/1920] decision_tree      RMSE=60.472 R2=+0.385 t=0.0s
+[ 779/1920] random_forest      RMSE=55.523 R2=+0.481 t=0.4s
+[ 780/1920] xgboost            RMSE=59.017 R2=+0.414 t=0.1s
+[ 781/1920] catboost           RMSE=57.628 R2=+0.441 t=0.3s
+[ 782/1920] lightgbm           RMSE=61.833 R2=+0.357 t=0.1s
+[ 783/1920] bart               RMSE=55.207 R2=+0.487 t=0.2s
+[ 784/1920] svr                RMSE=71.343 R2=+0.143 t=0.0s
+[ 785/1920] krr_bkmr           RMSE=54.051 R2=+0.508 t=0.0s
+[ 786/1920] bkmr               RMSE=68.230 R2=+0.217 t=1.5s
+[ 787/1920] wqs                RMSE=157.011 R2=-3.149 t=3.2s
+[ 788/1920] qgcomp             RMSE=55.507 R2=+0.482 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 789/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[ 790/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 791/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 792/1920] dml                RMSE=53.277 R2=+0.522 t=0.4s
+[ 793/1920] super_learner      RMSE=53.136 R2=+0.525 t=1.5s
+[ 794/1920] gam                RMSE=57.933 R2=+0.435 t=0.1s
+[ 795/1920] mlp                RMSE=55.564 R2=+0.480 t=0.4s
+[ 796/1920] ft_transformer     RMSE=125.748 R2=-1.661 t=1.6s
+[ 797/1920] tabpfn             RMSE=53.321 R2=+0.522 t=1.5s
+[ 798/1920] deepmix_v3         RMSE=58.045 R2=+0.433 t=7.4s
+[ 799/1920] deepmix_ens        RMSE=56.185 R2=+0.469 t=34.9s
+[ 800/1920] deepmix_icl        RMSE=53.763 R2=+0.514 t=13.5s
+
+>>> tabular/diabetes seed=1
+[ 801/1920] ols                RMSE=54.373 R2=+0.536 t=0.0s
+[ 802/1920] lasso              RMSE=54.652 R2=+0.531 t=0.0s
+[ 803/1920] elastic_net        RMSE=54.319 R2=+0.537 t=0.0s
+[ 804/1920] adaptive_lasso     RMSE=54.225 R2=+0.538 t=0.0s
+[ 805/1920] group_lasso        RMSE=54.304 R2=+0.537 t=0.0s
+[ 806/1920] sparse_group_lasso RMSE=67.374 R2=+0.287 t=0.0s
+[ 807/1920] pls                RMSE=53.860 R2=+0.544 t=0.0s
+[ 808/1920] pcr                RMSE=53.884 R2=+0.544 t=0.0s
+[ 809/1920] ers                RMSE=63.940 R2=+0.358 t=0.0s
+[ 810/1920] decision_tree      RMSE=70.024 R2=+0.230 t=0.0s
+[ 811/1920] random_forest      RMSE=59.707 R2=+0.440 t=0.4s
+[ 812/1920] xgboost            RMSE=61.807 R2=+0.400 t=0.1s
+[ 813/1920] catboost           RMSE=58.425 R2=+0.464 t=0.2s
+[ 814/1920] lightgbm           RMSE=62.147 R2=+0.394 t=0.1s
+[ 815/1920] bart               RMSE=57.242 R2=+0.485 t=0.2s
+[ 816/1920] svr                RMSE=77.015 R2=+0.069 t=0.0s
+[ 817/1920] krr_bkmr           RMSE=55.876 R2=+0.510 t=0.0s
+[ 818/1920] bkmr               RMSE=81.681 R2=-0.048 t=0.8s
+[ 819/1920] wqs                RMSE=167.963 R2=-3.430 t=3.3s
+[ 820/1920] qgcomp             RMSE=58.091 R2=+0.470 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 821/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[ 822/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 823/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 824/1920] dml                RMSE=54.508 R2=+0.533 t=0.4s
+[ 825/1920] super_learner      RMSE=54.832 R2=+0.528 t=1.6s
+[ 826/1920] gam                RMSE=56.198 R2=+0.504 t=0.1s
+[ 827/1920] mlp                RMSE=57.382 R2=+0.483 t=0.3s
+[ 828/1920] ft_transformer     RMSE=135.670 R2=-1.890 t=1.5s
+[ 829/1920] tabpfn             RMSE=54.297 R2=+0.537 t=1.5s
+[ 830/1920] deepmix_v3         RMSE=61.345 R2=+0.409 t=5.9s
+[ 831/1920] deepmix_ens        RMSE=59.614 R2=+0.442 t=33.0s
+[ 832/1920] deepmix_icl        RMSE=54.683 R2=+0.530 t=13.3s
+
+>>> tabular/diabetes seed=2
+[ 833/1920] ols                RMSE=59.231 R2=+0.501 t=0.0s
+[ 834/1920] lasso              RMSE=59.798 R2=+0.491 t=0.0s
+[ 835/1920] elastic_net        RMSE=59.738 R2=+0.492 t=0.0s
+[ 836/1920] adaptive_lasso     RMSE=59.722 R2=+0.493 t=0.0s
+[ 837/1920] group_lasso        RMSE=59.794 R2=+0.492 t=0.0s
+[ 838/1920] sparse_group_lasso RMSE=70.420 R2=+0.295 t=0.0s
+[ 839/1920] pls                RMSE=59.635 R2=+0.494 t=0.0s
+[ 840/1920] pcr                RMSE=59.177 R2=+0.502 t=0.0s
+[ 841/1920] ers                RMSE=64.856 R2=+0.402 t=0.0s
+[ 842/1920] decision_tree      RMSE=68.398 R2=+0.335 t=0.0s
+[ 843/1920] random_forest      RMSE=61.942 R2=+0.454 t=0.4s
+[ 844/1920] xgboost            RMSE=66.741 R2=+0.367 t=0.1s
+[ 845/1920] catboost           RMSE=61.507 R2=+0.462 t=0.2s
+[ 846/1920] lightgbm           RMSE=65.717 R2=+0.386 t=0.5s
+[ 847/1920] bart               RMSE=60.651 R2=+0.477 t=0.2s
+[ 848/1920] svr                RMSE=77.475 R2=+0.146 t=0.0s
+[ 849/1920] krr_bkmr           RMSE=60.654 R2=+0.477 t=0.0s
+[ 850/1920] bkmr               RMSE=83.914 R2=-0.001 t=0.9s
+[ 851/1920] wqs                RMSE=160.201 R2=-2.650 t=2.7s
+[ 852/1920] qgcomp             RMSE=61.860 R2=+0.456 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 853/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[ 854/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 855/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 856/1920] dml                RMSE=59.291 R2=+0.500 t=0.4s
+[ 857/1920] super_learner      RMSE=59.199 R2=+0.502 t=1.5s
+[ 858/1920] gam                RMSE=60.561 R2=+0.478 t=0.1s
+[ 859/1920] mlp                RMSE=59.945 R2=+0.489 t=0.3s
+[ 860/1920] ft_transformer     RMSE=129.708 R2=-1.393 t=1.5s
+[ 861/1920] tabpfn             RMSE=57.767 R2=+0.525 t=1.5s
+[ 862/1920] deepmix_v3         RMSE=61.555 R2=+0.461 t=7.8s
+[ 863/1920] deepmix_ens        RMSE=60.432 R2=+0.481 t=33.4s
+[ 864/1920] deepmix_icl        RMSE=58.103 R2=+0.520 t=13.5s
+
+>>> tabular/wine_quality_red seed=0
+[ 865/1920] ols                RMSE=0.669 R2=+0.350 t=0.0s
+[ 866/1920] lasso              RMSE=0.668 R2=+0.352 t=0.0s
+[ 867/1920] elastic_net        RMSE=0.668 R2=+0.352 t=0.0s
+[ 868/1920] adaptive_lasso     RMSE=0.668 R2=+0.354 t=0.0s
+[ 869/1920] group_lasso        RMSE=0.837 R2=-0.016 t=0.0s
+[ 870/1920] sparse_group_lasso RMSE=0.810 R2=+0.049 t=0.0s
+[ 871/1920] pls                RMSE=0.668 R2=+0.353 t=0.0s
+[ 872/1920] pcr                RMSE=0.679 R2=+0.332 t=0.0s
+[ 873/1920] ers                RMSE=0.677 R2=+0.335 t=0.0s
+[ 874/1920] decision_tree      RMSE=0.697 R2=+0.295 t=0.0s
+[ 875/1920] random_forest      RMSE=0.588 R2=+0.498 t=0.4s
+[ 876/1920] xgboost            RMSE=0.576 R2=+0.519 t=0.1s
+[ 877/1920] catboost           RMSE=0.594 R2=+0.489 t=0.3s
+[ 878/1920] lightgbm           RMSE=0.570 R2=+0.529 t=0.2s
+[ 879/1920] bart               RMSE=0.615 R2=+0.451 t=0.2s
+[ 880/1920] svr                RMSE=0.642 R2=+0.402 t=0.2s
+[ 881/1920] krr_bkmr           RMSE=0.675 R2=+0.339 t=0.2s
+[ 882/1920] bkmr               RMSE=0.652 R2=+0.384 t=31.1s
+[ 883/1920] wqs                RMSE=0.744 R2=+0.197 t=2.8s
+[ 884/1920] qgcomp             RMSE=0.668 R2=+0.352 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 885/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 886/1920] qgcomp_r           RMSE=0.670 R2=+0.349 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 887/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 888/1920] dml                RMSE=0.669 R2=+0.351 t=0.5s
+[ 889/1920] super_learner      RMSE=0.583 R2=+0.507 t=1.9s
+[ 890/1920] gam                RMSE=0.661 R2=+0.366 t=0.2s
+[ 891/1920] mlp                RMSE=0.659 R2=+0.370 t=1.1s
+[ 892/1920] ft_transformer     RMSE=0.655 R2=+0.377 t=5.1s
+[ 893/1920] tabpfn             RMSE=0.617 R2=+0.447 t=3.3s
+[ 894/1920] deepmix_v3         RMSE=0.634 R2=+0.417 t=8.2s
+[ 895/1920] deepmix_ens        RMSE=0.635 R2=+0.415 t=41.0s
+[ 896/1920] deepmix_icl        RMSE=0.631 R2=+0.423 t=14.9s
+
+>>> tabular/wine_quality_red seed=1
+[ 897/1920] ols                RMSE=0.620 R2=+0.381 t=0.0s
+[ 898/1920] lasso              RMSE=0.622 R2=+0.377 t=0.0s
+[ 899/1920] elastic_net        RMSE=0.624 R2=+0.375 t=0.0s
+[ 900/1920] adaptive_lasso     RMSE=0.622 R2=+0.379 t=0.0s
+[ 901/1920] group_lasso        RMSE=0.790 R2=-0.004 t=0.0s
+[ 902/1920] sparse_group_lasso RMSE=0.765 R2=+0.059 t=0.0s
+[ 903/1920] pls                RMSE=0.621 R2=+0.381 t=0.0s
+[ 904/1920] pcr                RMSE=0.642 R2=+0.337 t=0.0s
+[ 905/1920] ers                RMSE=0.644 R2=+0.334 t=0.0s
+[ 906/1920] decision_tree      RMSE=0.689 R2=+0.236 t=0.0s
+[ 907/1920] random_forest      RMSE=0.574 R2=+0.470 t=0.4s
+[ 908/1920] xgboost            RMSE=0.580 R2=+0.460 t=0.1s
+[ 909/1920] catboost           RMSE=0.576 R2=+0.466 t=0.3s
+[ 910/1920] lightgbm           RMSE=0.602 R2=+0.418 t=0.1s
+[ 911/1920] bart               RMSE=0.587 R2=+0.445 t=0.2s
+[ 912/1920] svr                RMSE=0.584 R2=+0.452 t=0.2s
+[ 913/1920] krr_bkmr           RMSE=0.618 R2=+0.385 t=0.3s
+[ 914/1920] bkmr               RMSE=0.600 R2=+0.421 t=29.5s
+[ 915/1920] wqs                RMSE=0.692 R2=+0.231 t=2.9s
+[ 916/1920] qgcomp             RMSE=0.626 R2=+0.370 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 917/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 918/1920] qgcomp_r           RMSE=0.631 R2=+0.360 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 919/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 920/1920] dml                RMSE=0.621 R2=+0.381 t=0.4s
+[ 921/1920] super_learner      RMSE=0.580 R2=+0.459 t=1.8s
+[ 922/1920] gam                RMSE=0.623 R2=+0.377 t=0.2s
+[ 923/1920] mlp                RMSE=0.592 R2=+0.436 t=0.9s
+[ 924/1920] ft_transformer     RMSE=0.719 R2=+0.169 t=5.0s
+[ 925/1920] tabpfn             RMSE=0.581 R2=+0.458 t=3.3s
+[ 926/1920] deepmix_v3         RMSE=0.620 R2=+0.381 t=8.4s
+[ 927/1920] deepmix_ens        RMSE=0.595 R2=+0.431 t=40.7s
+[ 928/1920] deepmix_icl        RMSE=0.609 R2=+0.403 t=14.8s
+
+>>> tabular/wine_quality_red seed=2
+[ 929/1920] ols                RMSE=0.677 R2=+0.233 t=0.0s
+[ 930/1920] lasso              RMSE=0.674 R2=+0.240 t=0.0s
+[ 931/1920] elastic_net        RMSE=0.674 R2=+0.239 t=0.0s
+[ 932/1920] adaptive_lasso     RMSE=0.674 R2=+0.239 t=0.0s
+[ 933/1920] group_lasso        RMSE=0.773 R2=-0.000 t=0.0s
+[ 934/1920] sparse_group_lasso RMSE=0.750 R2=+0.057 t=0.0s
+[ 935/1920] pls                RMSE=0.677 R2=+0.232 t=0.0s
+[ 936/1920] pcr                RMSE=0.683 R2=+0.218 t=0.0s
+[ 937/1920] ers                RMSE=0.678 R2=+0.230 t=0.0s
+[ 938/1920] decision_tree      RMSE=0.684 R2=+0.217 t=0.0s
+[ 939/1920] random_forest      RMSE=0.618 R2=+0.361 t=0.4s
+[ 940/1920] xgboost            RMSE=0.616 R2=+0.365 t=0.1s
+[ 941/1920] catboost           RMSE=0.631 R2=+0.333 t=0.3s
+[ 942/1920] lightgbm           RMSE=0.613 R2=+0.370 t=0.1s
+[ 943/1920] bart               RMSE=0.643 R2=+0.308 t=0.1s
+[ 944/1920] svr                RMSE=0.645 R2=+0.304 t=0.2s
+[ 945/1920] krr_bkmr           RMSE=0.662 R2=+0.266 t=0.2s
+[ 946/1920] bkmr               RMSE=0.664 R2=+0.263 t=18.9s
+[ 947/1920] wqs                RMSE=0.744 R2=+0.073 t=3.1s
+[ 948/1920] qgcomp             RMSE=0.693 R2=+0.196 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 949/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 950/1920] qgcomp_r           RMSE=0.696 R2=+0.188 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 951/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 952/1920] dml                RMSE=0.677 R2=+0.233 t=0.5s
+[ 953/1920] super_learner      RMSE=0.614 R2=+0.369 t=1.8s
+[ 954/1920] gam                RMSE=0.668 R2=+0.253 t=0.4s
+[ 955/1920] mlp                RMSE=0.671 R2=+0.246 t=0.9s
+[ 956/1920] ft_transformer     RMSE=0.717 R2=+0.140 t=5.0s
+[ 957/1920] tabpfn             RMSE=0.634 R2=+0.328 t=3.3s
+[ 958/1920] deepmix_v3         RMSE=0.666 R2=+0.258 t=8.3s
+[ 959/1920] deepmix_ens        RMSE=0.652 R2=+0.289 t=40.2s
+[ 960/1920] deepmix_icl        RMSE=0.643 R2=+0.308 t=15.1s
+
+>>> tabular/abalone seed=0
+[ 961/1920] ols                RMSE=2.164 R2=+0.515 t=0.0s
+[ 962/1920] lasso              RMSE=2.167 R2=+0.513 t=0.0s
+[ 963/1920] elastic_net        RMSE=2.167 R2=+0.513 t=0.1s
+[ 964/1920] adaptive_lasso     RMSE=2.197 R2=+0.500 t=0.0s
+[ 965/1920] group_lasso        RMSE=2.603 R2=+0.298 t=0.1s
+[ 966/1920] sparse_group_lasso RMSE=3.029 R2=+0.049 t=0.0s
+[ 967/1920] pls                RMSE=2.202 R2=+0.497 t=0.0s
+[ 968/1920] pcr                RMSE=2.203 R2=+0.497 t=0.0s
+[ 969/1920] ers                RMSE=2.522 R2=+0.341 t=0.0s
+[ 970/1920] decision_tree      RMSE=2.257 R2=+0.472 t=0.0s
+[ 971/1920] random_forest      RMSE=2.145 R2=+0.523 t=0.5s
+[ 972/1920] xgboost            RMSE=2.216 R2=+0.491 t=0.1s
+[ 973/1920] catboost           RMSE=2.136 R2=+0.527 t=0.4s
+[ 974/1920] lightgbm           RMSE=2.217 R2=+0.491 t=0.2s
+[ 975/1920] bart               RMSE=2.127 R2=+0.531 t=0.2s
+[ 976/1920] svr                RMSE=2.099 R2=+0.543 t=0.4s
+[ 977/1920] krr_bkmr           RMSE=2.138 R2=+0.526 t=0.3s
+[ 978/1920] bkmr               RMSE=2.084 R2=+0.550 t=17.6s
+[ 979/1920] wqs                RMSE=2.584 R2=+0.308 t=3.1s
+[ 980/1920] qgcomp             RMSE=2.416 R2=+0.395 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[ 981/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[ 982/1920] qgcomp_r           RMSE=2.408 R2=+0.399 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[ 983/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[ 984/1920] dml                RMSE=2.164 R2=+0.515 t=0.5s
+[ 985/1920] super_learner      RMSE=2.103 R2=+0.542 t=2.0s
+[ 986/1920] gam                RMSE=2.099 R2=+0.543 t=0.2s
+[ 987/1920] mlp                RMSE=2.075 R2=+0.554 t=2.5s
+[ 988/1920] ft_transformer     RMSE=2.115 R2=+0.536 t=13.4s
+[ 989/1920] tabpfn             RMSE=2.014 R2=+0.580 t=5.3s
+[ 990/1920] deepmix_v3         RMSE=2.103 R2=+0.541 t=10.0s
+[ 991/1920] deepmix_ens        RMSE=2.078 R2=+0.552 t=58.7s
+[ 992/1920] deepmix_icl        RMSE=2.031 R2=+0.572 t=21.6s
+
+>>> tabular/abalone seed=1
+[ 993/1920] ols                RMSE=2.213 R2=+0.536 t=0.0s
+[ 994/1920] lasso              RMSE=2.215 R2=+0.535 t=0.0s
+[ 995/1920] elastic_net        RMSE=2.216 R2=+0.535 t=0.1s
+[ 996/1920] adaptive_lasso     RMSE=2.226 R2=+0.530 t=0.0s
+[ 997/1920] group_lasso        RMSE=2.726 R2=+0.296 t=0.1s
+[ 998/1920] sparse_group_lasso RMSE=3.164 R2=+0.051 t=0.0s
+[ 999/1920] pls                RMSE=2.251 R2=+0.520 t=0.0s
+[1000/1920] pcr                RMSE=2.296 R2=+0.500 t=0.0s
+[1001/1920] ers                RMSE=2.649 R2=+0.335 t=0.0s
+[1002/1920] decision_tree      RMSE=2.331 R2=+0.485 t=0.0s
+[1003/1920] random_forest      RMSE=2.155 R2=+0.560 t=0.5s
+[1004/1920] xgboost            RMSE=2.165 R2=+0.556 t=0.1s
+[1005/1920] catboost           RMSE=2.143 R2=+0.565 t=0.3s
+[1006/1920] lightgbm           RMSE=2.202 R2=+0.541 t=0.3s
+[1007/1920] bart               RMSE=2.168 R2=+0.554 t=0.2s
+[1008/1920] svr                RMSE=2.217 R2=+0.534 t=0.4s
+[1009/1920] krr_bkmr           RMSE=2.203 R2=+0.540 t=0.3s
+[1010/1920] bkmr               RMSE=2.148 R2=+0.563 t=11.6s
+[1011/1920] wqs                RMSE=2.762 R2=+0.277 t=3.3s
+[1012/1920] qgcomp             RMSE=2.549 R2=+0.384 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1013/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1014/1920] qgcomp_r           RMSE=2.552 R2=+0.383 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1015/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1016/1920] dml                RMSE=2.213 R2=+0.536 t=0.5s
+[1017/1920] super_learner      RMSE=2.127 R2=+0.571 t=2.0s
+[1018/1920] gam                RMSE=2.112 R2=+0.577 t=0.6s
+[1019/1920] mlp                RMSE=2.119 R2=+0.574 t=2.5s
+[1020/1920] ft_transformer     RMSE=2.177 R2=+0.551 t=13.3s
+[1021/1920] tabpfn             RMSE=2.043 R2=+0.604 t=5.3s
+[1022/1920] deepmix_v3         RMSE=2.162 R2=+0.557 t=12.0s
+[1023/1920] deepmix_ens        RMSE=2.147 R2=+0.563 t=59.7s
+[1024/1920] deepmix_icl        RMSE=2.048 R2=+0.602 t=21.7s
+
+>>> tabular/abalone seed=2
+[1025/1920] ols                RMSE=2.489 R2=+0.478 t=0.0s
+[1026/1920] lasso              RMSE=2.487 R2=+0.479 t=0.0s
+[1027/1920] elastic_net        RMSE=2.487 R2=+0.479 t=0.1s
+[1028/1920] adaptive_lasso     RMSE=2.483 R2=+0.480 t=0.0s
+[1029/1920] group_lasso        RMSE=2.957 R2=+0.263 t=0.1s
+[1030/1920] sparse_group_lasso RMSE=3.369 R2=+0.043 t=0.0s
+[1031/1920] pls                RMSE=2.457 R2=+0.491 t=0.0s
+[1032/1920] pcr                RMSE=2.559 R2=+0.448 t=0.0s
+[1033/1920] ers                RMSE=2.834 R2=+0.323 t=0.0s
+[1034/1920] decision_tree      RMSE=2.460 R2=+0.490 t=0.0s
+[1035/1920] random_forest      RMSE=2.246 R2=+0.575 t=0.5s
+[1036/1920] xgboost            RMSE=2.250 R2=+0.573 t=0.1s
+[1037/1920] catboost           RMSE=2.279 R2=+0.562 t=0.4s
+[1038/1920] lightgbm           RMSE=2.304 R2=+0.552 t=0.1s
+[1039/1920] bart               RMSE=2.304 R2=+0.553 t=0.2s
+[1040/1920] svr                RMSE=2.355 R2=+0.532 t=0.4s
+[1041/1920] krr_bkmr           RMSE=2.355 R2=+0.533 t=0.4s
+[1042/1920] bkmr               RMSE=2.372 R2=+0.526 t=11.1s
+[1043/1920] wqs                RMSE=2.984 R2=+0.250 t=3.1s
+[1044/1920] qgcomp             RMSE=2.632 R2=+0.416 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1045/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1046/1920] qgcomp_r           RMSE=2.671 R2=+0.399 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1047/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1048/1920] dml                RMSE=2.488 R2=+0.478 t=0.5s
+[1049/1920] super_learner      RMSE=2.258 R2=+0.570 t=2.2s
+[1050/1920] gam                RMSE=2.300 R2=+0.554 t=0.4s
+[1051/1920] mlp                RMSE=2.269 R2=+0.566 t=2.6s
+[1052/1920] ft_transformer     RMSE=2.241 R2=+0.577 t=13.2s
+[1053/1920] tabpfn             RMSE=2.159 R2=+0.607 t=5.3s
+[1054/1920] deepmix_v3         RMSE=2.338 R2=+0.539 t=11.2s
+[1055/1920] deepmix_ens        RMSE=2.255 R2=+0.571 t=64.4s
+[1056/1920] deepmix_icl        RMSE=2.165 R2=+0.605 t=21.7s
+
+>>> tabular/concrete seed=0
+[1057/1920] ols                RMSE=10.142 R2=+0.598 t=0.0s
+[1058/1920] lasso              RMSE=10.128 R2=+0.599 t=0.0s
+[1059/1920] elastic_net        RMSE=10.117 R2=+0.600 t=0.0s
+[1060/1920] adaptive_lasso     RMSE=10.104 R2=+0.601 t=0.0s
+[1061/1920] group_lasso        RMSE=10.592 R2=+0.561 t=0.0s
+[1062/1920] sparse_group_lasso RMSE=14.579 R2=+0.168 t=0.0s
+[1063/1920] pls                RMSE=10.063 R2=+0.604 t=0.0s
+[1064/1920] pcr                RMSE=11.898 R2=+0.446 t=0.0s
+[1065/1920] ers                RMSE=10.679 R2=+0.554 t=0.0s
+[1066/1920] decision_tree      RMSE=7.312 R2=+0.791 t=0.0s
+[1067/1920] random_forest      RMSE=5.434 R2=+0.884 t=0.4s
+[1068/1920] xgboost            RMSE=3.590 R2=+0.950 t=0.1s
+[1069/1920] catboost           RMSE=3.938 R2=+0.939 t=0.3s
+[1070/1920] lightgbm           RMSE=3.890 R2=+0.941 t=1.1s
+[1071/1920] bart               RMSE=5.051 R2=+0.900 t=0.1s
+[1072/1920] svr                RMSE=9.449 R2=+0.651 t=0.1s
+[1073/1920] krr_bkmr           RMSE=8.764 R2=+0.699 t=0.2s
+[1074/1920] bkmr               RMSE=11.540 R2=+0.479 t=12.9s
+[1075/1920] wqs                RMSE=24.967 R2=-1.439 t=3.0s
+[1076/1920] qgcomp             RMSE=7.289 R2=+0.792 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1077/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1078/1920] qgcomp_r           RMSE=8.086 R2=+0.744 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1079/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1080/1920] dml                RMSE=10.134 R2=+0.598 t=0.5s
+[1081/1920] super_learner      RMSE=3.916 R2=+0.940 t=1.8s
+[1082/1920] gam                RMSE=5.408 R2=+0.886 t=0.1s
+[1083/1920] mlp                RMSE=6.123 R2=+0.853 t=0.6s
+[1084/1920] ft_transformer     RMSE=6.362 R2=+0.842 t=3.6s
+[1085/1920] tabpfn             RMSE=3.577 R2=+0.950 t=1.7s
+[1086/1920] deepmix_v3         RMSE=6.992 R2=+0.809 t=8.2s
+[1087/1920] deepmix_ens        RMSE=6.638 R2=+0.828 t=40.0s
+[1088/1920] deepmix_icl        RMSE=4.081 R2=+0.935 t=14.4s
+
+>>> tabular/concrete seed=1
+[1089/1920] ols                RMSE=9.998 R2=+0.618 t=0.0s
+[1090/1920] lasso              RMSE=10.069 R2=+0.612 t=0.0s
+[1091/1920] elastic_net        RMSE=10.078 R2=+0.611 t=0.0s
+[1092/1920] adaptive_lasso     RMSE=10.047 R2=+0.614 t=0.0s
+[1093/1920] group_lasso        RMSE=10.741 R2=+0.559 t=0.0s
+[1094/1920] sparse_group_lasso RMSE=14.760 R2=+0.167 t=0.0s
+[1095/1920] pls                RMSE=10.248 R2=+0.598 t=0.0s
+[1096/1920] pcr                RMSE=12.294 R2=+0.422 t=0.0s
+[1097/1920] ers                RMSE=11.008 R2=+0.536 t=0.0s
+[1098/1920] decision_tree      RMSE=7.690 R2=+0.774 t=0.0s
+[1099/1920] random_forest      RMSE=5.468 R2=+0.886 t=0.4s
+[1100/1920] xgboost            RMSE=3.960 R2=+0.940 t=0.1s
+[1101/1920] catboost           RMSE=3.926 R2=+0.941 t=0.3s
+[1102/1920] lightgbm           RMSE=3.832 R2=+0.944 t=0.1s
+[1103/1920] bart               RMSE=5.346 R2=+0.891 t=0.1s
+[1104/1920] svr                RMSE=9.451 R2=+0.658 t=0.1s
+[1105/1920] krr_bkmr           RMSE=8.842 R2=+0.701 t=0.1s
+[1106/1920] bkmr               RMSE=16.177 R2=-0.001 t=15.6s
+[1107/1920] wqs                RMSE=25.497 R2=-1.487 t=3.2s
+[1108/1920] qgcomp             RMSE=7.803 R2=+0.767 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1109/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1110/1920] qgcomp_r           RMSE=8.122 R2=+0.748 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1111/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1112/1920] dml                RMSE=10.006 R2=+0.617 t=0.4s
+[1113/1920] super_learner      RMSE=4.218 R2=+0.932 t=1.8s
+[1114/1920] gam                RMSE=5.363 R2=+0.890 t=0.2s
+[1115/1920] mlp                RMSE=5.688 R2=+0.876 t=0.6s
+[1116/1920] ft_transformer     RMSE=6.128 R2=+0.856 t=3.5s
+[1117/1920] tabpfn             RMSE=3.039 R2=+0.965 t=1.7s
+[1118/1920] deepmix_v3         RMSE=7.016 R2=+0.812 t=7.1s
+[1119/1920] deepmix_ens        RMSE=6.329 R2=+0.847 t=38.5s
+[1120/1920] deepmix_icl        RMSE=3.622 R2=+0.950 t=16.3s
+
+>>> tabular/concrete seed=2
+[1121/1920] ols                RMSE=10.243 R2=+0.606 t=0.0s
+[1122/1920] lasso              RMSE=10.276 R2=+0.603 t=0.0s
+[1123/1920] elastic_net        RMSE=10.278 R2=+0.603 t=0.0s
+[1124/1920] adaptive_lasso     RMSE=10.264 R2=+0.604 t=0.0s
+[1125/1920] group_lasso        RMSE=10.765 R2=+0.564 t=0.0s
+[1126/1920] sparse_group_lasso RMSE=14.785 R2=+0.178 t=0.0s
+[1127/1920] pls                RMSE=10.512 R2=+0.585 t=0.0s
+[1128/1920] pcr                RMSE=12.728 R2=+0.391 t=0.0s
+[1129/1920] ers                RMSE=11.484 R2=+0.504 t=0.0s
+[1130/1920] decision_tree      RMSE=8.274 R2=+0.743 t=0.0s
+[1131/1920] random_forest      RMSE=6.468 R2=+0.843 t=0.4s
+[1132/1920] xgboost            RMSE=5.197 R2=+0.898 t=0.1s
+[1133/1920] catboost           RMSE=5.046 R2=+0.904 t=0.2s
+[1134/1920] lightgbm           RMSE=4.960 R2=+0.908 t=0.1s
+[1135/1920] bart               RMSE=6.118 R2=+0.859 t=0.1s
+[1136/1920] svr                RMSE=9.909 R2=+0.631 t=0.1s
+[1137/1920] krr_bkmr           RMSE=8.856 R2=+0.705 t=0.2s
+[1138/1920] bkmr               RMSE=17.523 R2=-0.154 t=18.4s
+[1139/1920] wqs                RMSE=26.234 R2=-1.587 t=2.8s
+[1140/1920] qgcomp             RMSE=7.985 R2=+0.760 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1141/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1142/1920] qgcomp_r           RMSE=8.649 R2=+0.719 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1143/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1144/1920] dml                RMSE=10.237 R2=+0.606 t=0.5s
+[1145/1920] super_learner      RMSE=5.319 R2=+0.894 t=1.6s
+[1146/1920] gam                RMSE=6.363 R2=+0.848 t=0.1s
+[1147/1920] mlp                RMSE=6.787 R2=+0.827 t=0.7s
+[1148/1920] ft_transformer     RMSE=6.674 R2=+0.833 t=3.6s
+[1149/1920] tabpfn             RMSE=4.601 R2=+0.920 t=1.8s
+[1150/1920] deepmix_v3         RMSE=7.507 R2=+0.788 t=8.0s
+[1151/1920] deepmix_ens        RMSE=7.549 R2=+0.786 t=39.2s
+[1152/1920] deepmix_icl        RMSE=4.912 R2=+0.909 t=14.0s
+
+>>> tabular/energy_efficiency seed=0
+[1153/1920] ols                RMSE=6.571 R2=+0.594 t=0.0s
+[1154/1920] lasso              RMSE=6.601 R2=+0.590 t=0.0s
+[1155/1920] elastic_net        RMSE=6.582 R2=+0.592 t=0.0s
+[1156/1920] adaptive_lasso     RMSE=6.587 R2=+0.592 t=0.0s
+[1157/1920] group_lasso        RMSE=6.912 R2=+0.550 t=0.0s
+[1158/1920] sparse_group_lasso RMSE=8.647 R2=+0.296 t=0.0s
+[1159/1920] pls                RMSE=6.584 R2=+0.592 t=0.0s
+[1160/1920] pcr                RMSE=6.756 R2=+0.571 t=0.0s
+[1161/1920] ers                RMSE=7.313 R2=+0.497 t=0.0s
+[1162/1920] decision_tree      RMSE=1.351 R2=+0.983 t=0.0s
+[1163/1920] random_forest      RMSE=1.186 R2=+0.987 t=0.4s
+[1164/1920] xgboost            RMSE=0.493 R2=+0.998 t=0.1s
+[1165/1920] catboost           RMSE=0.487 R2=+0.998 t=0.2s
+[1166/1920] lightgbm           RMSE=0.627 R2=+0.996 t=2.4s
+[1167/1920] bart               RMSE=1.077 R2=+0.989 t=0.2s
+[1168/1920] svr                RMSE=5.857 R2=+0.677 t=0.1s
+[1169/1920] krr_bkmr           RMSE=6.126 R2=+0.647 t=0.0s
+[1170/1920] bkmr               RMSE=0.495 R2=+0.998 t=9.8s
+[1171/1920] wqs                RMSE=9.937 R2=+0.071 t=2.8s
+[1172/1920] qgcomp             RMSE=7.006 R2=+0.538 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1173/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[1174/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1175/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1176/1920] dml                RMSE=6.564 R2=+0.595 t=0.4s
+[1177/1920] super_learner      RMSE=0.528 R2=+0.997 t=1.5s
+[1178/1920] gam                RMSE=2.251 R2=+0.952 t=0.1s
+[1179/1920] mlp                RMSE=3.553 R2=+0.881 t=0.5s
+[1180/1920] ft_transformer     RMSE=0.764 R2=+0.995 t=2.6s
+[1181/1920] tabpfn             RMSE=0.466 R2=+0.998 t=1.9s
+[1182/1920] deepmix_v3         RMSE=1.616 R2=+0.975 t=7.7s
+[1183/1920] deepmix_ens        RMSE=1.504 R2=+0.979 t=38.6s
+[1184/1920] deepmix_icl        RMSE=0.471 R2=+0.998 t=13.7s
+
+>>> tabular/energy_efficiency seed=1
+[1185/1920] ols                RMSE=5.537 R2=+0.681 t=0.0s
+[1186/1920] lasso              RMSE=5.549 R2=+0.680 t=0.0s
+[1187/1920] elastic_net        RMSE=5.544 R2=+0.680 t=0.0s
+[1188/1920] adaptive_lasso     RMSE=5.546 R2=+0.680 t=0.0s
+[1189/1920] group_lasso        RMSE=6.027 R2=+0.622 t=0.0s
+[1190/1920] sparse_group_lasso RMSE=7.776 R2=+0.371 t=0.0s
+[1191/1920] pls                RMSE=5.532 R2=+0.682 t=0.0s
+[1192/1920] pcr                RMSE=5.767 R2=+0.654 t=0.0s
+[1193/1920] ers                RMSE=6.105 R2=+0.612 t=0.0s
+[1194/1920] decision_tree      RMSE=1.613 R2=+0.973 t=0.0s
+[1195/1920] random_forest      RMSE=1.236 R2=+0.984 t=0.4s
+[1196/1920] xgboost            RMSE=0.594 R2=+0.996 t=0.1s
+[1197/1920] catboost           RMSE=0.620 R2=+0.996 t=0.3s
+[1198/1920] lightgbm           RMSE=0.895 R2=+0.992 t=0.1s
+[1199/1920] bart               RMSE=1.182 R2=+0.985 t=0.1s
+[1200/1920] svr                RMSE=4.803 R2=+0.760 t=0.1s
+[1201/1920] krr_bkmr           RMSE=5.114 R2=+0.728 t=0.0s
+[1202/1920] bkmr               RMSE=6.252 R2=+0.594 t=2.7s
+[1203/1920] wqs                RMSE=8.069 R2=+0.323 t=3.0s
+[1204/1920] qgcomp             RMSE=5.718 R2=+0.660 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1205/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[1206/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1207/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1208/1920] dml                RMSE=5.521 R2=+0.683 t=0.4s
+[1209/1920] super_learner      RMSE=0.660 R2=+0.995 t=1.5s
+[1210/1920] gam                RMSE=2.295 R2=+0.945 t=0.1s
+[1211/1920] mlp                RMSE=2.610 R2=+0.929 t=0.5s
+[1212/1920] ft_transformer     RMSE=0.840 R2=+0.993 t=2.6s
+[1213/1920] tabpfn             RMSE=0.441 R2=+0.998 t=1.8s
+[1214/1920] deepmix_v3         RMSE=1.524 R2=+0.976 t=7.9s
+[1215/1920] deepmix_ens        RMSE=1.512 R2=+0.976 t=38.4s
+[1216/1920] deepmix_icl        RMSE=0.457 R2=+0.998 t=13.7s
+
+>>> tabular/energy_efficiency seed=2
+[1217/1920] ols                RMSE=5.592 R2=+0.667 t=0.0s
+[1218/1920] lasso              RMSE=5.591 R2=+0.667 t=0.0s
+[1219/1920] elastic_net        RMSE=5.593 R2=+0.666 t=0.0s
+[1220/1920] adaptive_lasso     RMSE=5.599 R2=+0.666 t=0.0s
+[1221/1920] group_lasso        RMSE=6.144 R2=+0.597 t=0.0s
+[1222/1920] sparse_group_lasso RMSE=7.801 R2=+0.351 t=0.0s
+[1223/1920] pls                RMSE=5.563 R2=+0.670 t=0.0s
+[1224/1920] pcr                RMSE=5.946 R2=+0.623 t=0.0s
+[1225/1920] ers                RMSE=6.447 R2=+0.557 t=0.0s
+[1226/1920] decision_tree      RMSE=1.367 R2=+0.980 t=0.0s
+[1227/1920] random_forest      RMSE=1.211 R2=+0.984 t=0.4s
+[1228/1920] xgboost            RMSE=0.630 R2=+0.996 t=0.1s
+[1229/1920] catboost           RMSE=0.534 R2=+0.997 t=0.2s
+[1230/1920] lightgbm           RMSE=0.701 R2=+0.995 t=0.9s
+[1231/1920] bart               RMSE=1.120 R2=+0.987 t=0.1s
+[1232/1920] svr                RMSE=4.886 R2=+0.745 t=0.1s
+[1233/1920] krr_bkmr           RMSE=5.232 R2=+0.708 t=0.1s
+[1234/1920] bkmr               RMSE=5.131 R2=+0.719 t=4.9s
+[1235/1920] wqs                RMSE=8.969 R2=+0.142 t=3.1s
+[1236/1920] qgcomp             RMSE=5.857 R2=+0.634 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1237/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+R callback write-console: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occurred, likely due to perfectly correlated quantized exposures.
+           Try one of the following:
+             1) set 'bayes' to TRUE in the qgcomp function (recommended)
+             2) set 'q' to a higher value in the qgcomp function (recommended)
+             3) check correlation matrix of exposures, and drop all but one variable in each highly correlated set  (not recommended)
+           
+  
+[1238/1920] qgcomp_r           FAIL: RRuntimeError: Error in qgcomp.glm.noboot(form, data = df_r, expnms = expnames, q = q_r,  : 
+  Model aliasing occur
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1239/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1240/1920] dml                RMSE=5.600 R2=+0.665 t=0.4s
+[1241/1920] super_learner      RMSE=0.728 R2=+0.994 t=1.5s
+[1242/1920] gam                RMSE=2.426 R2=+0.937 t=0.2s
+[1243/1920] mlp                RMSE=3.351 R2=+0.880 t=0.5s
+[1244/1920] ft_transformer     RMSE=0.652 R2=+0.995 t=2.6s
+[1245/1920] tabpfn             RMSE=0.428 R2=+0.998 t=1.8s
+[1246/1920] deepmix_v3         RMSE=1.961 R2=+0.959 t=7.8s
+[1247/1920] deepmix_ens        RMSE=1.583 R2=+0.973 t=39.0s
+[1248/1920] deepmix_icl        RMSE=0.449 R2=+0.998 t=13.8s
+
+>>> tabular/airfoil_self_noise seed=0
+[1249/1920] ols                RMSE=5.166 R2=+0.508 t=0.0s
+[1250/1920] lasso              RMSE=5.166 R2=+0.508 t=0.0s
+[1251/1920] elastic_net        RMSE=5.166 R2=+0.508 t=0.0s
+[1252/1920] adaptive_lasso     RMSE=5.167 R2=+0.508 t=0.0s
+[1253/1920] group_lasso        RMSE=6.202 R2=+0.292 t=0.0s
+[1254/1920] sparse_group_lasso RMSE=7.117 R2=+0.067 t=0.0s
+[1255/1920] pls                RMSE=5.166 R2=+0.508 t=0.0s
+[1256/1920] pcr                RMSE=5.166 R2=+0.508 t=0.0s
+[1257/1920] ers                RMSE=5.192 R2=+0.503 t=0.0s
+[1258/1920] decision_tree      RMSE=3.719 R2=+0.745 t=0.0s
+[1259/1920] random_forest      RMSE=2.471 R2=+0.887 t=0.4s
+[1260/1920] xgboost            RMSE=1.858 R2=+0.936 t=0.1s
+[1261/1920] catboost           RMSE=1.745 R2=+0.944 t=0.2s
+[1262/1920] lightgbm           RMSE=1.583 R2=+0.954 t=1.9s
+[1263/1920] bart               RMSE=3.384 R2=+0.789 t=0.1s
+[1264/1920] svr                RMSE=4.073 R2=+0.694 t=0.1s
+[1265/1920] krr_bkmr           RMSE=5.410 R2=+0.461 t=0.2s
+[1266/1920] bkmr               RMSE=1.956 R2=+0.930 t=16.7s
+[1267/1920] wqs                RMSE=108.838 R2=-217.205 t=2.9s
+[1268/1920] qgcomp             RMSE=5.865 R2=+0.366 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1269/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1270/1920] qgcomp_r           RMSE=5.641 R2=+0.414 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1271/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1272/1920] dml                RMSE=5.167 R2=+0.508 t=0.4s
+[1273/1920] super_learner      RMSE=1.859 R2=+0.936 t=1.6s
+[1274/1920] gam                RMSE=4.791 R2=+0.577 t=0.3s
+[1275/1920] mlp                RMSE=5.398 R2=+0.463 t=1.0s
+[1276/1920] ft_transformer     RMSE=2.471 R2=+0.888 t=5.0s
+[1277/1920] tabpfn             RMSE=0.970 R2=+0.983 t=1.3s
+[1278/1920] deepmix_v3         RMSE=4.697 R2=+0.594 t=8.3s
+[1279/1920] deepmix_ens        RMSE=4.539 R2=+0.620 t=40.7s
+[1280/1920] deepmix_icl        RMSE=1.087 R2=+0.978 t=14.4s
+
+>>> tabular/airfoil_self_noise seed=1
+[1281/1920] ols                RMSE=4.964 R2=+0.455 t=0.0s
+[1282/1920] lasso              RMSE=4.964 R2=+0.455 t=0.0s
+[1283/1920] elastic_net        RMSE=4.964 R2=+0.455 t=0.0s
+[1284/1920] adaptive_lasso     RMSE=4.964 R2=+0.455 t=0.0s
+[1285/1920] group_lasso        RMSE=5.521 R2=+0.325 t=0.0s
+[1286/1920] sparse_group_lasso RMSE=6.479 R2=+0.071 t=0.0s
+[1287/1920] pls                RMSE=4.964 R2=+0.455 t=0.0s
+[1288/1920] pcr                RMSE=4.964 R2=+0.455 t=0.0s
+[1289/1920] ers                RMSE=5.087 R2=+0.427 t=0.0s
+[1290/1920] decision_tree      RMSE=4.295 R2=+0.592 t=0.0s
+[1291/1920] random_forest      RMSE=2.654 R2=+0.844 t=0.4s
+[1292/1920] xgboost            RMSE=1.854 R2=+0.924 t=0.1s
+[1293/1920] catboost           RMSE=1.765 R2=+0.931 t=0.2s
+[1294/1920] lightgbm           RMSE=1.556 R2=+0.946 t=0.1s
+[1295/1920] bart               RMSE=3.340 R2=+0.753 t=0.1s
+[1296/1920] svr                RMSE=3.815 R2=+0.678 t=0.1s
+[1297/1920] krr_bkmr           RMSE=4.895 R2=+0.470 t=0.1s
+[1298/1920] bkmr               RMSE=2.601 R2=+0.850 t=11.6s
+[1299/1920] wqs                RMSE=109.363 R2=-263.717 t=2.7s
+[1300/1920] qgcomp             RMSE=5.858 R2=+0.241 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1301/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1302/1920] qgcomp_r           RMSE=5.483 R2=+0.335 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1303/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1304/1920] dml                RMSE=4.964 R2=+0.455 t=0.4s
+[1305/1920] super_learner      RMSE=1.812 R2=+0.927 t=1.6s
+[1306/1920] gam                RMSE=4.820 R2=+0.486 t=0.0s
+[1307/1920] mlp                RMSE=5.201 R2=+0.401 t=1.1s
+[1308/1920] ft_transformer     RMSE=3.003 R2=+0.800 t=5.0s
+[1309/1920] tabpfn             RMSE=1.076 R2=+0.974 t=1.3s
+[1310/1920] deepmix_v3         RMSE=4.403 R2=+0.571 t=8.3s
+[1311/1920] deepmix_ens        RMSE=4.006 R2=+0.645 t=40.9s
+[1312/1920] deepmix_icl        RMSE=1.284 R2=+0.964 t=14.5s
+
+>>> tabular/airfoil_self_noise seed=2
+[1313/1920] ols                RMSE=4.935 R2=+0.518 t=0.0s
+[1314/1920] lasso              RMSE=4.935 R2=+0.518 t=0.0s
+[1315/1920] elastic_net        RMSE=4.936 R2=+0.518 t=0.0s
+[1316/1920] adaptive_lasso     RMSE=4.935 R2=+0.518 t=0.0s
+[1317/1920] group_lasso        RMSE=5.897 R2=+0.312 t=0.0s
+[1318/1920] sparse_group_lasso RMSE=6.886 R2=+0.062 t=0.0s
+[1319/1920] pls                RMSE=4.935 R2=+0.518 t=0.0s
+[1320/1920] pcr                RMSE=4.935 R2=+0.518 t=0.0s
+[1321/1920] ers                RMSE=5.095 R2=+0.486 t=0.0s
+[1322/1920] decision_tree      RMSE=3.896 R2=+0.700 t=0.0s
+[1323/1920] random_forest      RMSE=2.460 R2=+0.880 t=0.4s
+[1324/1920] xgboost            RMSE=1.713 R2=+0.942 t=0.1s
+[1325/1920] catboost           RMSE=1.693 R2=+0.943 t=0.2s
+[1326/1920] lightgbm           RMSE=1.487 R2=+0.956 t=0.1s
+[1327/1920] bart               RMSE=3.298 R2=+0.785 t=0.1s
+[1328/1920] svr                RMSE=3.730 R2=+0.725 t=0.1s
+[1329/1920] krr_bkmr           RMSE=4.952 R2=+0.515 t=0.1s
+[1330/1920] bkmr               RMSE=7.150 R2=-0.012 t=4.5s
+[1331/1920] wqs                RMSE=109.289 R2=-235.368 t=2.9s
+[1332/1920] qgcomp             RMSE=5.746 R2=+0.347 t=0.0s
+R callback write-console: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+  
+[1333/1920] bkmr_r             FAIL: RRuntimeError: Error in chol.default(XVinv %*% X) : 
+  the leading minor of order 1 is not positive
+
+[1334/1920] qgcomp_r           RMSE=5.515 R2=+0.398 t=0.1s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite value supplied by optim
+  
+R callback write-console: In addition:   
+R callback write-console: Warning message:
+  
+R callback write-console: Caught simpleError. Canceling all iterations ... 
+  
+[1335/1920] wqs_r              FAIL: RRuntimeError: Error in optim(par = initp, fn = objfn, method = optim.method, control = control,  : 
+  non-finite v
+[1336/1920] dml                RMSE=4.934 R2=+0.518 t=0.4s
+[1337/1920] super_learner      RMSE=1.769 R2=+0.938 t=1.6s
+[1338/1920] gam                RMSE=4.690 R2=+0.565 t=0.0s
+[1339/1920] mlp                RMSE=5.192 R2=+0.467 t=1.0s
+[1340/1920] ft_transformer     RMSE=2.551 R2=+0.871 t=5.0s
+[1341/1920] tabpfn             RMSE=0.994 R2=+0.980 t=1.3s
+[1342/1920] deepmix_v3         RMSE=4.080 R2=+0.671 t=8.3s
+[1343/1920] deepmix_ens        RMSE=4.147 R2=+0.660 t=40.7s
+[1344/1920] deepmix_icl        RMSE=1.082 R2=+0.977 t=14.5s
+
+>>> nhanes_real/bmi seed=0
+[1345/1920] ols                RMSE=7.244 R2=+0.071 t=0.0s
+[1346/1920] lasso              RMSE=7.244 R2=+0.071 t=0.0s
+[1347/1920] elastic_net        RMSE=7.245 R2=+0.070 t=0.0s
+[1348/1920] adaptive_lasso     RMSE=7.244 R2=+0.071 t=0.0s
+[1349/1920] group_lasso        RMSE=7.516 R2=-0.000 t=0.1s
+[1350/1920] sparse_group_lasso RMSE=7.510 R2=+0.001 t=0.0s
+[1351/1920] pls                RMSE=7.244 R2=+0.071 t=0.0s
+[1352/1920] pcr                RMSE=7.244 R2=+0.071 t=0.0s
+[1353/1920] ers                RMSE=7.335 R2=+0.047 t=0.0s
+[1354/1920] decision_tree      RMSE=7.215 R2=+0.078 t=0.0s
+[1355/1920] random_forest      RMSE=6.992 R2=+0.134 t=0.9s
+[1356/1920] xgboost            RMSE=7.004 R2=+0.131 t=0.1s
+[1357/1920] catboost           RMSE=6.945 R2=+0.146 t=0.3s
+[1358/1920] lightgbm           RMSE=7.055 R2=+0.119 t=0.2s
+[1359/1920] bart               RMSE=6.972 R2=+0.139 t=0.2s
+[1360/1920] svr                RMSE=7.251 R2=+0.069 t=0.4s
+[1361/1920] krr_bkmr           RMSE=7.103 R2=+0.106 t=0.7s
+[1362/1920] bkmr               RMSE=7.176 R2=+0.088 t=11.9s
+[1363/1920] wqs                RMSE=17.924 R2=-4.690 t=3.4s
+[1364/1920] qgcomp             RMSE=7.284 R2=+0.060 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.944 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.88662 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 21.89915 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 28.88877 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 36.53991 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 44.58388 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 53.23315 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.00346 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.14706 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.37091 mins elapsed)
+  
+[1365/1920] bkmr_r             RMSE=7.274 R2=+0.063 t=82.7s
+[1366/1920] qgcomp_r           RMSE=7.284 R2=+0.060 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1367/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1368/1920] dml                RMSE=7.362 R2=+0.040 t=3.6s
+[1369/1920] super_learner      RMSE=6.955 R2=+0.144 t=3.3s
+[1370/1920] gam                RMSE=7.037 R2=+0.123 t=0.3s
+[1371/1920] mlp                RMSE=7.045 R2=+0.121 t=4.0s
+[1372/1920] ft_transformer     RMSE=7.081 R2=+0.112 t=22.2s
+[1373/1920] tabpfn             RMSE=6.887 R2=+0.160 t=7.2s
+[1374/1920] deepmix_v3         RMSE=7.050 R2=+0.120 t=14.4s
+[1375/1920] deepmix_ens        RMSE=7.048 R2=+0.120 t=77.5s
+[1376/1920] deepmix_icl        RMSE=6.896 R2=+0.158 t=38.0s
+
+>>> nhanes_real/bmi seed=1
+[1377/1920] ols                RMSE=7.196 R2=+0.060 t=0.0s
+[1378/1920] lasso              RMSE=7.196 R2=+0.060 t=0.0s
+[1379/1920] elastic_net        RMSE=7.197 R2=+0.060 t=0.0s
+[1380/1920] adaptive_lasso     RMSE=7.196 R2=+0.060 t=0.0s
+[1381/1920] group_lasso        RMSE=7.424 R2=-0.000 t=0.1s
+[1382/1920] sparse_group_lasso RMSE=7.417 R2=+0.001 t=0.0s
+[1383/1920] pls                RMSE=7.197 R2=+0.060 t=0.0s
+[1384/1920] pcr                RMSE=7.196 R2=+0.060 t=0.0s
+[1385/1920] ers                RMSE=7.257 R2=+0.044 t=0.0s
+[1386/1920] decision_tree      RMSE=7.183 R2=+0.063 t=0.0s
+[1387/1920] random_forest      RMSE=6.937 R2=+0.126 t=1.0s
+[1388/1920] xgboost            RMSE=6.971 R2=+0.118 t=0.1s
+[1389/1920] catboost           RMSE=6.905 R2=+0.134 t=0.4s
+[1390/1920] lightgbm           RMSE=7.008 R2=+0.108 t=1.4s
+[1391/1920] bart               RMSE=6.902 R2=+0.135 t=0.2s
+[1392/1920] svr                RMSE=7.199 R2=+0.059 t=0.4s
+[1393/1920] krr_bkmr           RMSE=7.078 R2=+0.091 t=0.7s
+[1394/1920] bkmr               RMSE=7.432 R2=-0.003 t=19.7s
+[1395/1920] wqs                RMSE=18.089 R2=-4.940 t=2.8s
+[1396/1920] qgcomp             RMSE=7.212 R2=+0.056 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.93575 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.21763 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 23.85242 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 31.06803 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 38.95822 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 45.63956 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 52.21585 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 58.73418 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.08484 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.19851 mins elapsed)
+  
+[1397/1920] bkmr_r             RMSE=7.250 R2=+0.046 t=72.3s
+[1398/1920] qgcomp_r           RMSE=7.215 R2=+0.055 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1399/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1400/1920] dml                RMSE=7.284 R2=+0.037 t=3.6s
+[1401/1920] super_learner      RMSE=6.893 R2=+0.138 t=3.3s
+[1402/1920] gam                RMSE=6.986 R2=+0.114 t=0.3s
+[1403/1920] mlp                RMSE=6.998 R2=+0.111 t=4.0s
+[1404/1920] ft_transformer     RMSE=7.158 R2=+0.070 t=22.5s
+[1405/1920] tabpfn             RMSE=6.867 R2=+0.144 t=7.2s
+[1406/1920] deepmix_v3         RMSE=6.976 R2=+0.117 t=13.3s
+[1407/1920] deepmix_ens        RMSE=6.985 R2=+0.114 t=76.4s
+[1408/1920] deepmix_icl        RMSE=6.880 R2=+0.141 t=38.3s
+
+>>> nhanes_real/bmi seed=2
+[1409/1920] ols                RMSE=7.103 R2=+0.041 t=0.0s
+[1410/1920] lasso              RMSE=7.102 R2=+0.041 t=0.0s
+[1411/1920] elastic_net        RMSE=7.100 R2=+0.041 t=0.0s
+[1412/1920] adaptive_lasso     RMSE=7.103 R2=+0.041 t=0.0s
+[1413/1920] group_lasso        RMSE=7.254 R2=-0.001 t=0.1s
+[1414/1920] sparse_group_lasso RMSE=7.248 R2=+0.001 t=0.0s
+[1415/1920] pls                RMSE=7.104 R2=+0.040 t=0.0s
+[1416/1920] pcr                RMSE=7.103 R2=+0.041 t=0.0s
+[1417/1920] ers                RMSE=7.094 R2=+0.043 t=0.0s
+[1418/1920] decision_tree      RMSE=7.085 R2=+0.046 t=0.0s
+[1419/1920] random_forest      RMSE=6.963 R2=+0.078 t=0.9s
+[1420/1920] xgboost            RMSE=7.121 R2=+0.036 t=0.1s
+[1421/1920] catboost           RMSE=6.970 R2=+0.076 t=0.3s
+[1422/1920] lightgbm           RMSE=7.119 R2=+0.036 t=0.2s
+[1423/1920] bart               RMSE=6.921 R2=+0.089 t=0.2s
+[1424/1920] svr                RMSE=6.949 R2=+0.082 t=0.4s
+[1425/1920] krr_bkmr           RMSE=6.962 R2=+0.078 t=0.7s
+[1426/1920] bkmr               RMSE=7.260 R2=-0.002 t=5.4s
+[1427/1920] wqs                RMSE=17.802 R2=-5.026 t=2.9s
+[1428/1920] qgcomp             RMSE=7.094 R2=+0.043 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.31942 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.07905 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 24.39501 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 31.92625 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 39.55658 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 49.04615 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 58.29293 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.14695 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.29269 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.45692 mins elapsed)
+  
+[1429/1920] bkmr_r             RMSE=7.113 R2=+0.038 t=87.9s
+[1430/1920] qgcomp_r           RMSE=7.094 R2=+0.043 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1431/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1432/1920] dml                RMSE=7.247 R2=+0.001 t=3.6s
+[1433/1920] super_learner      RMSE=6.959 R2=+0.079 t=3.1s
+[1434/1920] gam                RMSE=7.028 R2=+0.061 t=0.2s
+[1435/1920] mlp                RMSE=6.923 R2=+0.089 t=4.1s
+[1436/1920] ft_transformer     RMSE=7.083 R2=+0.046 t=22.3s
+[1437/1920] tabpfn             RMSE=6.793 R2=+0.123 t=7.2s
+[1438/1920] deepmix_v3         RMSE=7.008 R2=+0.066 t=15.4s
+[1439/1920] deepmix_ens        RMSE=6.936 R2=+0.085 t=66.3s
+[1440/1920] deepmix_icl        RMSE=6.784 R2=+0.125 t=38.3s
+
+>>> nhanes_real/cholesterol seed=0
+[1441/1920] ols                RMSE=39.331 R2=+0.058 t=0.0s
+[1442/1920] lasso              RMSE=39.327 R2=+0.058 t=0.0s
+[1443/1920] elastic_net        RMSE=39.326 R2=+0.059 t=0.0s
+[1444/1920] adaptive_lasso     RMSE=39.335 R2=+0.058 t=0.0s
+[1445/1920] group_lasso        RMSE=40.418 R2=+0.006 t=0.1s
+[1446/1920] sparse_group_lasso RMSE=40.438 R2=+0.005 t=0.0s
+[1447/1920] pls                RMSE=39.332 R2=+0.058 t=0.0s
+[1448/1920] pcr                RMSE=39.331 R2=+0.058 t=0.0s
+[1449/1920] ers                RMSE=39.337 R2=+0.058 t=0.0s
+[1450/1920] decision_tree      RMSE=38.948 R2=+0.077 t=0.0s
+[1451/1920] random_forest      RMSE=38.166 R2=+0.113 t=0.9s
+[1452/1920] xgboost            RMSE=38.532 R2=+0.096 t=0.1s
+[1453/1920] catboost           RMSE=37.873 R2=+0.127 t=0.4s
+[1454/1920] lightgbm           RMSE=38.139 R2=+0.115 t=0.2s
+[1455/1920] bart               RMSE=37.810 R2=+0.130 t=0.2s
+[1456/1920] svr                RMSE=38.975 R2=+0.075 t=0.4s
+[1457/1920] krr_bkmr           RMSE=38.404 R2=+0.102 t=1.0s
+[1458/1920] bkmr               RMSE=40.258 R2=+0.013 t=9.8s
+[1459/1920] wqs                RMSE=177.320 R2=-18.141 t=2.9s
+[1460/1920] qgcomp             RMSE=39.229 R2=+0.063 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.48334 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.15317 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 22.2445 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 29.00321 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 36.76531 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 43.64773 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 51.08671 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 57.63272 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.07239 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.18391 mins elapsed)
+  
+[1461/1920] bkmr_r             RMSE=39.847 R2=+0.033 t=71.5s
+[1462/1920] qgcomp_r           RMSE=39.213 R2=+0.064 t=0.2s
+[1463/1920] wqs_r              RMSE=39.622 R2=+0.044 t=17.3s
+[1464/1920] dml                RMSE=39.505 R2=+0.050 t=3.3s
+[1465/1920] super_learner      RMSE=37.999 R2=+0.121 t=3.2s
+[1466/1920] gam                RMSE=38.300 R2=+0.107 t=0.2s
+[1467/1920] mlp                RMSE=37.957 R2=+0.123 t=3.8s
+[1468/1920] ft_transformer     RMSE=38.860 R2=+0.081 t=21.4s
+[1469/1920] tabpfn             RMSE=37.760 R2=+0.132 t=6.9s
+[1470/1920] deepmix_v3         RMSE=38.239 R2=+0.110 t=14.0s
+[1471/1920] deepmix_ens        RMSE=37.936 R2=+0.124 t=65.6s
+[1472/1920] deepmix_icl        RMSE=37.679 R2=+0.136 t=36.1s
+
+>>> nhanes_real/cholesterol seed=1
+[1473/1920] ols                RMSE=40.354 R2=+0.056 t=0.0s
+[1474/1920] lasso              RMSE=40.368 R2=+0.056 t=0.0s
+[1475/1920] elastic_net        RMSE=40.372 R2=+0.055 t=0.0s
+[1476/1920] adaptive_lasso     RMSE=40.393 R2=+0.054 t=0.0s
+[1477/1920] group_lasso        RMSE=41.461 R2=+0.004 t=0.1s
+[1478/1920] sparse_group_lasso RMSE=41.468 R2=+0.003 t=0.0s
+[1479/1920] pls                RMSE=40.355 R2=+0.056 t=0.0s
+[1480/1920] pcr                RMSE=40.354 R2=+0.056 t=0.0s
+[1481/1920] ers                RMSE=40.394 R2=+0.054 t=0.0s
+[1482/1920] decision_tree      RMSE=40.252 R2=+0.061 t=0.0s
+[1483/1920] random_forest      RMSE=39.097 R2=+0.114 t=0.9s
+[1484/1920] xgboost            RMSE=39.486 R2=+0.096 t=0.1s
+[1485/1920] catboost           RMSE=38.999 R2=+0.119 t=0.4s
+[1486/1920] lightgbm           RMSE=39.799 R2=+0.082 t=0.5s
+[1487/1920] bart               RMSE=38.785 R2=+0.128 t=0.2s
+[1488/1920] svr                RMSE=40.018 R2=+0.072 t=0.4s
+[1489/1920] krr_bkmr           RMSE=39.364 R2=+0.102 t=0.6s
+[1490/1920] bkmr               RMSE=41.589 R2=-0.002 t=5.1s
+[1491/1920] wqs                RMSE=177.024 R2=-17.161 t=3.3s
+[1492/1920] qgcomp             RMSE=40.240 R2=+0.062 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.31773 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.26832 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 22.14051 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 28.95843 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 36.20317 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 42.91773 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 50.25975 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 59.31042 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.10671 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.24746 mins elapsed)
+  
+[1493/1920] bkmr_r             RMSE=40.176 R2=+0.065 t=75.3s
+[1494/1920] qgcomp_r           RMSE=40.275 R2=+0.060 t=0.2s
+[1495/1920] wqs_r              RMSE=40.612 R2=+0.044 t=15.5s
+[1496/1920] dml                RMSE=40.653 R2=+0.042 t=3.3s
+[1497/1920] super_learner      RMSE=39.049 R2=+0.116 t=3.2s
+[1498/1920] gam                RMSE=39.246 R2=+0.107 t=1.1s
+[1499/1920] mlp                RMSE=38.679 R2=+0.133 t=3.9s
+[1500/1920] ft_transformer     RMSE=39.785 R2=+0.083 t=21.6s
+[1501/1920] tabpfn             RMSE=38.493 R2=+0.141 t=6.8s
+[1502/1920] deepmix_v3         RMSE=38.865 R2=+0.125 t=12.6s
+[1503/1920] deepmix_ens        RMSE=38.616 R2=+0.136 t=74.5s
+[1504/1920] deepmix_icl        RMSE=38.507 R2=+0.141 t=36.0s
+
+>>> nhanes_real/cholesterol seed=2
+[1505/1920] ols                RMSE=40.638 R2=+0.059 t=0.0s
+[1506/1920] lasso              RMSE=40.646 R2=+0.058 t=0.0s
+[1507/1920] elastic_net        RMSE=40.658 R2=+0.058 t=0.0s
+[1508/1920] adaptive_lasso     RMSE=40.653 R2=+0.058 t=0.0s
+[1509/1920] group_lasso        RMSE=41.767 R2=+0.006 t=0.1s
+[1510/1920] sparse_group_lasso RMSE=41.803 R2=+0.004 t=0.0s
+[1511/1920] pls                RMSE=40.638 R2=+0.059 t=0.0s
+[1512/1920] pcr                RMSE=40.638 R2=+0.059 t=0.0s
+[1513/1920] ers                RMSE=40.664 R2=+0.057 t=0.0s
+[1514/1920] decision_tree      RMSE=39.988 R2=+0.088 t=0.0s
+[1515/1920] random_forest      RMSE=39.196 R2=+0.124 t=0.8s
+[1516/1920] xgboost            RMSE=39.988 R2=+0.088 t=0.1s
+[1517/1920] catboost           RMSE=39.259 R2=+0.121 t=0.3s
+[1518/1920] lightgbm           RMSE=40.395 R2=+0.070 t=2.1s
+[1519/1920] bart               RMSE=39.088 R2=+0.129 t=0.2s
+[1520/1920] svr                RMSE=40.049 R2=+0.086 t=0.4s
+[1521/1920] krr_bkmr           RMSE=39.705 R2=+0.101 t=0.6s
+[1522/1920] bkmr               RMSE=41.893 R2=-0.000 t=6.6s
+[1523/1920] wqs                RMSE=177.628 R2=-16.986 t=3.0s
+[1524/1920] qgcomp             RMSE=40.485 R2=+0.066 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.726 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 18.11058 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 26.7687 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 35.98377 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 46.17299 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 54.16039 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.02708 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.2087 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.34531 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.45769 mins elapsed)
+  
+[1525/1920] bkmr_r             RMSE=40.716 R2=+0.055 t=87.9s
+[1526/1920] qgcomp_r           RMSE=40.473 R2=+0.066 t=0.2s
+[1527/1920] wqs_r              RMSE=41.030 R2=+0.040 t=17.3s
+[1528/1920] dml                RMSE=41.125 R2=+0.036 t=3.4s
+[1529/1920] super_learner      RMSE=39.291 R2=+0.120 t=3.2s
+[1530/1920] gam                RMSE=39.551 R2=+0.108 t=0.3s
+[1531/1920] mlp                RMSE=39.163 R2=+0.126 t=4.0s
+[1532/1920] ft_transformer     RMSE=40.274 R2=+0.075 t=21.6s
+[1533/1920] tabpfn             RMSE=38.823 R2=+0.141 t=6.9s
+[1534/1920] deepmix_v3         RMSE=39.150 R2=+0.126 t=13.9s
+[1535/1920] deepmix_ens        RMSE=39.139 R2=+0.127 t=86.6s
+[1536/1920] deepmix_icl        RMSE=38.818 R2=+0.141 t=35.9s
+
+>>> nhanes_real/hba1c seed=0
+[1537/1920] ols                RMSE=0.936 R2=+0.133 t=0.0s
+[1538/1920] lasso              RMSE=0.935 R2=+0.134 t=0.0s
+[1539/1920] elastic_net        RMSE=0.935 R2=+0.134 t=0.0s
+[1540/1920] adaptive_lasso     RMSE=0.935 R2=+0.134 t=0.0s
+[1541/1920] group_lasso        RMSE=1.007 R2=-0.005 t=0.1s
+[1542/1920] sparse_group_lasso RMSE=1.004 R2=+0.001 t=0.0s
+[1543/1920] pls                RMSE=0.936 R2=+0.133 t=0.0s
+[1544/1920] pcr                RMSE=0.936 R2=+0.133 t=0.0s
+[1545/1920] ers                RMSE=0.937 R2=+0.130 t=0.0s
+[1546/1920] decision_tree      RMSE=0.970 R2=+0.068 t=0.0s
+[1547/1920] random_forest      RMSE=0.934 R2=+0.135 t=0.8s
+[1548/1920] xgboost            RMSE=0.977 R2=+0.056 t=0.1s
+[1549/1920] catboost           RMSE=0.949 R2=+0.108 t=0.4s
+[1550/1920] lightgbm           RMSE=0.979 R2=+0.051 t=0.2s
+[1551/1920] bart               RMSE=0.923 R2=+0.156 t=0.2s
+[1552/1920] svr                RMSE=0.958 R2=+0.091 t=0.3s
+[1553/1920] krr_bkmr           RMSE=0.929 R2=+0.146 t=0.7s
+[1554/1920] bkmr               RMSE=0.936 R2=+0.132 t=18.0s
+[1555/1920] wqs                RMSE=1.103 R2=-0.204 t=2.8s
+[1556/1920] qgcomp             RMSE=0.938 R2=+0.130 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.90345 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 13.73642 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 20.44298 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 27.2837 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 34.10642 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 40.88143 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 47.40691 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 54.2033 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.03064 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.14496 mins elapsed)
+  
+[1557/1920] bkmr_r             RMSE=0.935 R2=+0.134 t=69.1s
+[1558/1920] qgcomp_r           RMSE=0.937 R2=+0.131 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1559/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1560/1920] dml                RMSE=1.037 R2=-0.066 t=3.3s
+[1561/1920] super_learner      RMSE=0.925 R2=+0.152 t=3.2s
+[1562/1920] gam                RMSE=0.935 R2=+0.135 t=0.2s
+[1563/1920] mlp                RMSE=0.944 R2=+0.118 t=3.7s
+[1564/1920] ft_transformer     RMSE=0.982 R2=+0.045 t=21.5s
+[1565/1920] tabpfn             RMSE=0.918 R2=+0.165 t=7.1s
+[1566/1920] deepmix_v3         RMSE=0.923 R2=+0.157 t=13.3s
+[1567/1920] deepmix_ens        RMSE=0.922 R2=+0.158 t=71.0s
+[1568/1920] deepmix_icl        RMSE=0.917 R2=+0.167 t=37.7s
+
+>>> nhanes_real/hba1c seed=1
+[1569/1920] ols                RMSE=0.981 R2=+0.133 t=0.0s
+[1570/1920] lasso              RMSE=0.981 R2=+0.132 t=0.0s
+[1571/1920] elastic_net        RMSE=0.981 R2=+0.132 t=0.0s
+[1572/1920] adaptive_lasso     RMSE=0.982 R2=+0.132 t=0.0s
+[1573/1920] group_lasso        RMSE=1.054 R2=-0.000 t=0.1s
+[1574/1920] sparse_group_lasso RMSE=1.051 R2=+0.005 t=0.0s
+[1575/1920] pls                RMSE=0.981 R2=+0.133 t=0.0s
+[1576/1920] pcr                RMSE=0.981 R2=+0.133 t=0.0s
+[1577/1920] ers                RMSE=0.981 R2=+0.134 t=0.0s
+[1578/1920] decision_tree      RMSE=1.004 R2=+0.092 t=0.0s
+[1579/1920] random_forest      RMSE=0.964 R2=+0.164 t=0.8s
+[1580/1920] xgboost            RMSE=0.995 R2=+0.108 t=0.1s
+[1581/1920] catboost           RMSE=0.967 R2=+0.157 t=0.3s
+[1582/1920] lightgbm           RMSE=0.993 R2=+0.112 t=0.3s
+[1583/1920] bart               RMSE=0.957 R2=+0.174 t=0.2s
+[1584/1920] svr                RMSE=0.993 R2=+0.112 t=0.3s
+[1585/1920] krr_bkmr           RMSE=0.975 R2=+0.143 t=0.6s
+[1586/1920] bkmr               RMSE=0.975 R2=+0.144 t=14.8s
+[1587/1920] wqs                RMSE=1.193 R2=-0.281 t=2.8s
+[1588/1920] qgcomp             RMSE=0.984 R2=+0.128 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.82612 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 13.36095 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 20.00148 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 27.97692 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 35.54305 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 43.51759 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 50.854 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 57.48402 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.06755 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.18894 mins elapsed)
+  
+[1589/1920] bkmr_r             RMSE=0.991 R2=+0.116 t=71.8s
+[1590/1920] qgcomp_r           RMSE=0.983 R2=+0.129 t=0.2s
+[1591/1920] wqs_r              RMSE=1.054 R2=-0.002 t=16.2s
+[1592/1920] dml                RMSE=1.076 R2=-0.043 t=3.3s
+[1593/1920] super_learner      RMSE=0.962 R2=+0.167 t=3.1s
+[1594/1920] gam                RMSE=0.969 R2=+0.155 t=0.2s
+[1595/1920] mlp                RMSE=0.962 R2=+0.166 t=4.2s
+[1596/1920] ft_transformer     RMSE=0.983 R2=+0.130 t=21.5s
+[1597/1920] tabpfn             RMSE=0.954 R2=+0.180 t=7.1s
+[1598/1920] deepmix_v3         RMSE=0.970 R2=+0.152 t=12.4s
+[1599/1920] deepmix_ens        RMSE=0.966 R2=+0.160 t=69.1s
+[1600/1920] deepmix_icl        RMSE=0.955 R2=+0.179 t=37.9s
+
+>>> nhanes_real/hba1c seed=2
+[1601/1920] ols                RMSE=1.017 R2=+0.151 t=0.0s
+[1602/1920] lasso              RMSE=1.017 R2=+0.151 t=0.0s
+[1603/1920] elastic_net        RMSE=1.017 R2=+0.151 t=0.0s
+[1604/1920] adaptive_lasso     RMSE=1.017 R2=+0.152 t=0.0s
+[1605/1920] group_lasso        RMSE=1.104 R2=-0.001 t=0.1s
+[1606/1920] sparse_group_lasso RMSE=1.101 R2=+0.005 t=0.0s
+[1607/1920] pls                RMSE=1.017 R2=+0.151 t=0.0s
+[1608/1920] pcr                RMSE=1.017 R2=+0.151 t=0.0s
+[1609/1920] ers                RMSE=1.018 R2=+0.149 t=0.0s
+[1610/1920] decision_tree      RMSE=1.056 R2=+0.084 t=0.0s
+[1611/1920] random_forest      RMSE=1.009 R2=+0.164 t=0.9s
+[1612/1920] xgboost            RMSE=1.025 R2=+0.138 t=0.1s
+[1613/1920] catboost           RMSE=1.000 R2=+0.179 t=0.4s
+[1614/1920] lightgbm           RMSE=1.034 R2=+0.123 t=0.2s
+[1615/1920] bart               RMSE=1.001 R2=+0.178 t=0.2s
+[1616/1920] svr                RMSE=1.045 R2=+0.105 t=0.4s
+[1617/1920] krr_bkmr           RMSE=1.011 R2=+0.160 t=0.7s
+[1618/1920] bkmr               RMSE=1.008 R2=+0.166 t=11.9s
+[1619/1920] wqs                RMSE=1.201 R2=-0.183 t=3.1s
+[1620/1920] qgcomp             RMSE=1.017 R2=+0.152 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.50642 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 19.05936 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 27.54061 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 37.33913 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 48.79424 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 57.11584 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 1.09456 mins elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.24557 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.38622 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.55096 mins elapsed)
+  
+[1621/1920] bkmr_r             RMSE=1.020 R2=+0.146 t=93.7s
+[1622/1920] qgcomp_r           RMSE=1.017 R2=+0.152 t=0.2s
+[1623/1920] wqs_r              RMSE=1.106 R2=-0.004 t=14.5s
+[1624/1920] dml                RMSE=1.134 R2=-0.056 t=3.3s
+[1625/1920] super_learner      RMSE=1.003 R2=+0.175 t=3.1s
+[1626/1920] gam                RMSE=1.009 R2=+0.165 t=0.2s
+[1627/1920] mlp                RMSE=0.999 R2=+0.181 t=3.9s
+[1628/1920] ft_transformer     RMSE=1.073 R2=+0.056 t=21.5s
+[1629/1920] tabpfn             RMSE=0.997 R2=+0.184 t=7.0s
+[1630/1920] deepmix_v3         RMSE=1.014 R2=+0.157 t=12.9s
+[1631/1920] deepmix_ens        RMSE=1.009 R2=+0.165 t=67.7s
+[1632/1920] deepmix_icl        RMSE=0.998 R2=+0.183 t=37.7s
+
+>>> nhanes_real/waist seed=0
+[1633/1920] ols                RMSE=16.294 R2=+0.110 t=0.0s
+[1634/1920] lasso              RMSE=16.294 R2=+0.110 t=0.0s
+[1635/1920] elastic_net        RMSE=16.294 R2=+0.110 t=0.0s
+[1636/1920] adaptive_lasso     RMSE=16.295 R2=+0.110 t=0.0s
+[1637/1920] group_lasso        RMSE=17.282 R2=-0.001 t=0.1s
+[1638/1920] sparse_group_lasso RMSE=17.252 R2=+0.003 t=0.0s
+[1639/1920] pls                RMSE=16.293 R2=+0.110 t=0.0s
+[1640/1920] pcr                RMSE=16.294 R2=+0.110 t=0.0s
+[1641/1920] ers                RMSE=16.410 R2=+0.098 t=0.0s
+[1642/1920] decision_tree      RMSE=16.137 R2=+0.127 t=0.0s
+[1643/1920] random_forest      RMSE=15.522 R2=+0.193 t=0.8s
+[1644/1920] xgboost            RMSE=15.675 R2=+0.177 t=0.1s
+[1645/1920] catboost           RMSE=15.517 R2=+0.193 t=0.3s
+[1646/1920] lightgbm           RMSE=15.769 R2=+0.167 t=1.3s
+[1647/1920] bart               RMSE=15.528 R2=+0.192 t=0.2s
+[1648/1920] svr                RMSE=16.057 R2=+0.136 t=0.4s
+[1649/1920] krr_bkmr           RMSE=15.888 R2=+0.154 t=0.7s
+[1650/1920] bkmr               RMSE=16.297 R2=+0.110 t=20.6s
+[1651/1920] wqs                RMSE=87.371 R2=-24.579 t=2.8s
+[1652/1920] qgcomp             RMSE=16.403 R2=+0.098 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.77472 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 13.3269 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 20.6592 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 29.68201 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 39.33612 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 48.88896 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 57.33842 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.07953 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.18734 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.33776 mins elapsed)
+  
+[1653/1920] bkmr_r             RMSE=16.662 R2=+0.070 t=80.7s
+[1654/1920] qgcomp_r           RMSE=16.399 R2=+0.099 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1655/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1656/1920] dml                RMSE=17.352 R2=-0.009 t=3.4s
+[1657/1920] super_learner      RMSE=15.516 R2=+0.193 t=3.2s
+[1658/1920] gam                RMSE=15.719 R2=+0.172 t=0.2s
+[1659/1920] mlp                RMSE=15.746 R2=+0.169 t=3.8s
+[1660/1920] ft_transformer     RMSE=15.913 R2=+0.151 t=21.6s
+[1661/1920] tabpfn             RMSE=15.423 R2=+0.203 t=6.9s
+[1662/1920] deepmix_v3         RMSE=15.914 R2=+0.151 t=11.9s
+[1663/1920] deepmix_ens        RMSE=15.753 R2=+0.168 t=78.4s
+[1664/1920] deepmix_icl        RMSE=15.403 R2=+0.205 t=35.9s
+
+>>> nhanes_real/waist seed=1
+[1665/1920] ols                RMSE=16.777 R2=+0.094 t=0.0s
+[1666/1920] lasso              RMSE=16.777 R2=+0.094 t=0.0s
+[1667/1920] elastic_net        RMSE=16.778 R2=+0.094 t=0.0s
+[1668/1920] adaptive_lasso     RMSE=16.779 R2=+0.094 t=0.0s
+[1669/1920] group_lasso        RMSE=17.628 R2=-0.000 t=0.1s
+[1670/1920] sparse_group_lasso RMSE=17.602 R2=+0.003 t=0.0s
+[1671/1920] pls                RMSE=16.776 R2=+0.094 t=0.0s
+[1672/1920] pcr                RMSE=16.777 R2=+0.094 t=0.0s
+[1673/1920] ers                RMSE=16.982 R2=+0.072 t=0.0s
+[1674/1920] decision_tree      RMSE=16.624 R2=+0.111 t=0.0s
+[1675/1920] random_forest      RMSE=16.155 R2=+0.160 t=0.8s
+[1676/1920] xgboost            RMSE=16.078 R2=+0.168 t=0.1s
+[1677/1920] catboost           RMSE=15.887 R2=+0.188 t=0.4s
+[1678/1920] lightgbm           RMSE=16.115 R2=+0.164 t=0.2s
+[1679/1920] bart               RMSE=16.000 R2=+0.176 t=0.2s
+[1680/1920] svr                RMSE=16.554 R2=+0.118 t=0.4s
+[1681/1920] krr_bkmr           RMSE=16.438 R2=+0.130 t=0.7s
+[1682/1920] bkmr               RMSE=17.628 R2=+0.000 t=12.6s
+[1683/1920] wqs                RMSE=87.358 R2=-23.558 t=2.9s
+[1684/1920] qgcomp             RMSE=16.891 R2=+0.082 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.57182 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.45523 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 26.67124 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 36.18205 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 44.15215 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 51.31608 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 57.91706 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.07338 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.18881 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.31495 mins elapsed)
+  
+[1685/1920] bkmr_r             RMSE=16.900 R2=+0.081 t=79.4s
+[1686/1920] qgcomp_r           RMSE=16.882 R2=+0.083 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1687/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1688/1920] dml                RMSE=17.715 R2=-0.010 t=3.3s
+[1689/1920] super_learner      RMSE=16.069 R2=+0.169 t=3.1s
+[1690/1920] gam                RMSE=16.220 R2=+0.153 t=0.3s
+[1691/1920] mlp                RMSE=16.213 R2=+0.154 t=3.8s
+[1692/1920] ft_transformer     RMSE=16.496 R2=+0.124 t=21.8s
+[1693/1920] tabpfn             RMSE=15.767 R2=+0.200 t=6.9s
+[1694/1920] deepmix_v3         RMSE=16.281 R2=+0.147 t=19.6s
+[1695/1920] deepmix_ens        RMSE=16.233 R2=+0.152 t=71.5s
+[1696/1920] deepmix_icl        RMSE=15.807 R2=+0.196 t=36.1s
+
+>>> nhanes_real/waist seed=2
+[1697/1920] ols                RMSE=16.486 R2=+0.095 t=0.0s
+[1698/1920] lasso              RMSE=16.486 R2=+0.095 t=0.0s
+[1699/1920] elastic_net        RMSE=16.485 R2=+0.095 t=0.0s
+[1700/1920] adaptive_lasso     RMSE=16.486 R2=+0.095 t=0.0s
+[1701/1920] group_lasso        RMSE=17.356 R2=-0.003 t=0.1s
+[1702/1920] sparse_group_lasso RMSE=17.329 R2=-0.000 t=0.0s
+[1703/1920] pls                RMSE=16.486 R2=+0.095 t=0.0s
+[1704/1920] pcr                RMSE=16.486 R2=+0.095 t=0.0s
+[1705/1920] ers                RMSE=16.522 R2=+0.091 t=0.0s
+[1706/1920] decision_tree      RMSE=16.202 R2=+0.126 t=0.0s
+[1707/1920] random_forest      RMSE=15.732 R2=+0.176 t=0.8s
+[1708/1920] xgboost            RMSE=15.863 R2=+0.162 t=0.1s
+[1709/1920] catboost           RMSE=15.590 R2=+0.190 t=0.3s
+[1710/1920] lightgbm           RMSE=15.933 R2=+0.154 t=0.2s
+[1711/1920] bart               RMSE=15.677 R2=+0.181 t=0.2s
+[1712/1920] svr                RMSE=16.422 R2=+0.102 t=0.4s
+[1713/1920] krr_bkmr           RMSE=16.137 R2=+0.133 t=0.7s
+[1714/1920] bkmr               RMSE=17.361 R2=-0.004 t=5.7s
+[1715/1920] wqs                RMSE=88.016 R2=-24.804 t=3.1s
+[1716/1920] qgcomp             RMSE=16.501 R2=+0.093 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.31453 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 13.75299 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 20.35674 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 27.04599 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 34.00544 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 40.86435 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 47.29227 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 54.53739 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.03046 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.15311 mins elapsed)
+  
+[1717/1920] bkmr_r             RMSE=16.548 R2=+0.088 t=69.6s
+[1718/1920] qgcomp_r           RMSE=16.511 R2=+0.092 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1719/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1720/1920] dml                RMSE=17.546 R2=-0.025 t=3.3s
+[1721/1920] super_learner      RMSE=15.720 R2=+0.177 t=3.0s
+[1722/1920] gam                RMSE=15.814 R2=+0.167 t=1.3s
+[1723/1920] mlp                RMSE=16.126 R2=+0.134 t=3.9s
+[1724/1920] ft_transformer     RMSE=16.060 R2=+0.141 t=21.7s
+[1725/1920] tabpfn             RMSE=15.533 R2=+0.196 t=6.9s
+[1726/1920] deepmix_v3         RMSE=16.108 R2=+0.136 t=13.1s
+[1727/1920] deepmix_ens        RMSE=15.937 R2=+0.154 t=76.6s
+[1728/1920] deepmix_icl        RMSE=15.535 R2=+0.196 t=36.0s
+
+>>> nhanes_real/weight seed=0
+[1729/1920] ols                RMSE=21.704 R2=+0.104 t=0.0s
+[1730/1920] lasso              RMSE=21.705 R2=+0.104 t=0.0s
+[1731/1920] elastic_net        RMSE=21.709 R2=+0.104 t=0.0s
+[1732/1920] adaptive_lasso     RMSE=21.701 R2=+0.105 t=0.0s
+[1733/1920] group_lasso        RMSE=22.642 R2=+0.025 t=0.1s
+[1734/1920] sparse_group_lasso RMSE=22.900 R2=+0.003 t=0.0s
+[1735/1920] pls                RMSE=21.708 R2=+0.104 t=0.0s
+[1736/1920] pcr                RMSE=21.704 R2=+0.104 t=0.0s
+[1737/1920] ers                RMSE=22.037 R2=+0.077 t=0.0s
+[1738/1920] decision_tree      RMSE=21.318 R2=+0.136 t=0.0s
+[1739/1920] random_forest      RMSE=20.547 R2=+0.197 t=0.8s
+[1740/1920] xgboost            RMSE=20.780 R2=+0.179 t=0.1s
+[1741/1920] catboost           RMSE=20.380 R2=+0.210 t=0.4s
+[1742/1920] lightgbm           RMSE=20.707 R2=+0.185 t=0.3s
+[1743/1920] bart               RMSE=20.505 R2=+0.201 t=0.2s
+[1744/1920] svr                RMSE=21.793 R2=+0.097 t=0.4s
+[1745/1920] krr_bkmr           RMSE=21.098 R2=+0.154 t=0.7s
+[1746/1920] bkmr               RMSE=21.868 R2=+0.091 t=16.0s
+[1747/1920] wqs                RMSE=71.795 R2=-8.801 t=2.8s
+[1748/1920] qgcomp             RMSE=21.858 R2=+0.092 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 12.01316 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 18.95843 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 25.41458 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 33.44472 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 40.21072 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 46.92476 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 54.17755 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.00929 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.1519 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.30295 mins elapsed)
+  
+[1749/1920] bkmr_r             RMSE=21.798 R2=+0.097 t=78.8s
+[1750/1920] qgcomp_r           RMSE=21.870 R2=+0.091 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1751/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1752/1920] dml                RMSE=22.469 R2=+0.040 t=3.5s
+[1753/1920] super_learner      RMSE=20.422 R2=+0.207 t=3.0s
+[1754/1920] gam                RMSE=20.553 R2=+0.197 t=0.2s
+[1755/1920] mlp                RMSE=20.830 R2=+0.175 t=4.0s
+[1756/1920] ft_transformer     RMSE=20.597 R2=+0.193 t=22.2s
+[1757/1920] tabpfn             RMSE=20.295 R2=+0.217 t=7.2s
+[1758/1920] deepmix_v3         RMSE=21.197 R2=+0.146 t=12.7s
+[1759/1920] deepmix_ens        RMSE=21.004 R2=+0.161 t=64.6s
+[1760/1920] deepmix_icl        RMSE=20.337 R2=+0.214 t=38.3s
+
+>>> nhanes_real/weight seed=1
+[1761/1920] ols                RMSE=21.713 R2=+0.080 t=0.0s
+[1762/1920] lasso              RMSE=21.713 R2=+0.080 t=0.0s
+[1763/1920] elastic_net        RMSE=21.713 R2=+0.080 t=0.0s
+[1764/1920] adaptive_lasso     RMSE=21.711 R2=+0.080 t=0.0s
+[1765/1920] group_lasso        RMSE=22.330 R2=+0.027 t=0.1s
+[1766/1920] sparse_group_lasso RMSE=22.603 R2=+0.003 t=0.0s
+[1767/1920] pls                RMSE=21.720 R2=+0.079 t=0.0s
+[1768/1920] pcr                RMSE=21.713 R2=+0.080 t=0.0s
+[1769/1920] ers                RMSE=21.955 R2=+0.059 t=0.0s
+[1770/1920] decision_tree      RMSE=20.972 R2=+0.142 t=0.0s
+[1771/1920] random_forest      RMSE=20.351 R2=+0.192 t=0.8s
+[1772/1920] xgboost            RMSE=20.576 R2=+0.174 t=0.1s
+[1773/1920] catboost           RMSE=20.248 R2=+0.200 t=0.4s
+[1774/1920] lightgbm           RMSE=20.673 R2=+0.166 t=0.2s
+[1775/1920] bart               RMSE=20.380 R2=+0.189 t=0.2s
+[1776/1920] svr                RMSE=21.407 R2=+0.106 t=0.4s
+[1777/1920] krr_bkmr           RMSE=20.985 R2=+0.141 t=0.7s
+[1778/1920] bkmr               RMSE=22.643 R2=-0.001 t=11.8s
+[1779/1920] wqs                RMSE=71.261 R2=-8.911 t=2.8s
+[1780/1920] qgcomp             RMSE=21.814 R2=+0.071 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.16968 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 16.0518 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 25.01193 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 32.96498 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 40.25269 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 47.35055 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 58.7401 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.14078 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.31982 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.43841 mins elapsed)
+  
+[1781/1920] bkmr_r             RMSE=21.835 R2=+0.069 t=86.8s
+[1782/1920] qgcomp_r           RMSE=21.830 R2=+0.070 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1783/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1784/1920] dml                RMSE=22.723 R2=-0.008 t=3.5s
+[1785/1920] super_learner      RMSE=20.296 R2=+0.196 t=3.1s
+[1786/1920] gam                RMSE=20.582 R2=+0.173 t=0.2s
+[1787/1920] mlp                RMSE=20.771 R2=+0.158 t=4.0s
+[1788/1920] ft_transformer     RMSE=20.865 R2=+0.150 t=22.7s
+[1789/1920] tabpfn             RMSE=20.267 R2=+0.198 t=7.2s
+[1790/1920] deepmix_v3         RMSE=20.780 R2=+0.157 t=15.1s
+[1791/1920] deepmix_ens        RMSE=20.807 R2=+0.155 t=73.0s
+[1792/1920] deepmix_icl        RMSE=20.276 R2=+0.198 t=38.4s
+
+>>> nhanes_real/weight seed=2
+[1793/1920] ols                RMSE=22.305 R2=+0.085 t=0.0s
+[1794/1920] lasso              RMSE=22.305 R2=+0.085 t=0.0s
+[1795/1920] elastic_net        RMSE=22.305 R2=+0.085 t=0.0s
+[1796/1920] adaptive_lasso     RMSE=22.303 R2=+0.085 t=0.0s
+[1797/1920] group_lasso        RMSE=23.017 R2=+0.026 t=0.1s
+[1798/1920] sparse_group_lasso RMSE=23.285 R2=+0.003 t=0.0s
+[1799/1920] pls                RMSE=22.307 R2=+0.085 t=0.0s
+[1800/1920] pcr                RMSE=22.305 R2=+0.085 t=0.0s
+[1801/1920] ers                RMSE=22.418 R2=+0.076 t=0.0s
+[1802/1920] decision_tree      RMSE=21.836 R2=+0.123 t=0.0s
+[1803/1920] random_forest      RMSE=21.020 R2=+0.188 t=0.8s
+[1804/1920] xgboost            RMSE=21.139 R2=+0.178 t=0.1s
+[1805/1920] catboost           RMSE=20.804 R2=+0.204 t=0.3s
+[1806/1920] lightgbm           RMSE=21.362 R2=+0.161 t=3.1s
+[1807/1920] bart               RMSE=20.867 R2=+0.199 t=0.2s
+[1808/1920] svr                RMSE=22.001 R2=+0.110 t=0.4s
+[1809/1920] krr_bkmr           RMSE=21.564 R2=+0.145 t=0.9s
+[1810/1920] bkmr               RMSE=23.332 R2=-0.001 t=6.1s
+[1811/1920] wqs                RMSE=72.106 R2=-8.560 t=2.8s
+[1812/1920] qgcomp             RMSE=22.328 R2=+0.083 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 9.17108 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 17.87398 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 26.44047 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 34.15213 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 41.34414 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 48.69232 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 56.20175 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.04677 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.16752 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.30578 mins elapsed)
+  
+[1813/1920] bkmr_r             RMSE=22.322 R2=+0.084 t=78.8s
+[1814/1920] qgcomp_r           RMSE=22.323 R2=+0.084 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1815/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1816/1920] dml                RMSE=23.186 R2=+0.012 t=3.5s
+[1817/1920] super_learner      RMSE=20.926 R2=+0.195 t=3.1s
+[1818/1920] gam                RMSE=20.886 R2=+0.198 t=1.1s
+[1819/1920] mlp                RMSE=21.377 R2=+0.160 t=4.0s
+[1820/1920] ft_transformer     RMSE=21.456 R2=+0.154 t=22.6s
+[1821/1920] tabpfn             RMSE=20.473 R2=+0.229 t=7.2s
+[1822/1920] deepmix_v3         RMSE=21.449 R2=+0.154 t=12.5s
+[1823/1920] deepmix_ens        RMSE=21.075 R2=+0.183 t=98.4s
+[1824/1920] deepmix_icl        RMSE=20.467 R2=+0.230 t=39.0s
+
+>>> nhanes_real/arm_circumference seed=0
+[1825/1920] ols                RMSE=5.171 R2=+0.083 t=0.0s
+[1826/1920] lasso              RMSE=5.173 R2=+0.082 t=0.0s
+[1827/1920] elastic_net        RMSE=5.174 R2=+0.082 t=0.0s
+[1828/1920] adaptive_lasso     RMSE=5.171 R2=+0.083 t=0.0s
+[1829/1920] group_lasso        RMSE=5.401 R2=-0.001 t=0.1s
+[1830/1920] sparse_group_lasso RMSE=5.394 R2=+0.002 t=0.0s
+[1831/1920] pls                RMSE=5.172 R2=+0.082 t=0.0s
+[1832/1920] pcr                RMSE=5.171 R2=+0.083 t=0.0s
+[1833/1920] ers                RMSE=5.208 R2=+0.070 t=0.0s
+[1834/1920] decision_tree      RMSE=5.011 R2=+0.139 t=0.0s
+[1835/1920] random_forest      RMSE=4.908 R2=+0.174 t=0.8s
+[1836/1920] xgboost            RMSE=4.912 R2=+0.172 t=0.1s
+[1837/1920] catboost           RMSE=4.852 R2=+0.192 t=0.4s
+[1838/1920] lightgbm           RMSE=4.967 R2=+0.154 t=0.2s
+[1839/1920] bart               RMSE=4.837 R2=+0.197 t=0.2s
+[1840/1920] svr                RMSE=4.995 R2=+0.144 t=0.4s
+[1841/1920] krr_bkmr           RMSE=4.983 R2=+0.148 t=0.7s
+[1842/1920] bkmr               RMSE=5.049 R2=+0.126 t=17.3s
+[1843/1920] wqs                RMSE=20.598 R2=-13.554 t=3.3s
+[1844/1920] qgcomp             RMSE=5.202 R2=+0.072 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 7.57649 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.05998 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 23.45489 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 32.29279 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 38.72718 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 46.0915 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 55.3925 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.06751 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.18916 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.32558 mins elapsed)
+  
+[1845/1920] bkmr_r             RMSE=5.222 R2=+0.065 t=79.9s
+[1846/1920] qgcomp_r           RMSE=5.201 R2=+0.072 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1847/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1848/1920] dml                RMSE=5.310 R2=+0.033 t=3.4s
+[1849/1920] super_learner      RMSE=4.874 R2=+0.185 t=3.2s
+[1850/1920] gam                RMSE=4.874 R2=+0.185 t=1.0s
+[1851/1920] mlp                RMSE=4.958 R2=+0.157 t=3.8s
+[1852/1920] ft_transformer     RMSE=4.983 R2=+0.148 t=21.3s
+[1853/1920] tabpfn             RMSE=4.801 R2=+0.209 t=7.0s
+[1854/1920] deepmix_v3         RMSE=5.039 R2=+0.129 t=16.1s
+[1855/1920] deepmix_ens        RMSE=4.971 R2=+0.152 t=90.5s
+[1856/1920] deepmix_icl        RMSE=4.820 R2=+0.203 t=37.7s
+
+>>> nhanes_real/arm_circumference seed=1
+[1857/1920] ols                RMSE=5.368 R2=+0.046 t=0.0s
+[1858/1920] lasso              RMSE=5.367 R2=+0.046 t=0.0s
+[1859/1920] elastic_net        RMSE=5.367 R2=+0.046 t=0.0s
+[1860/1920] adaptive_lasso     RMSE=5.367 R2=+0.046 t=0.0s
+[1861/1920] group_lasso        RMSE=5.508 R2=-0.005 t=0.1s
+[1862/1920] sparse_group_lasso RMSE=5.503 R2=-0.003 t=0.0s
+[1863/1920] pls                RMSE=5.368 R2=+0.045 t=0.0s
+[1864/1920] pcr                RMSE=5.368 R2=+0.046 t=0.0s
+[1865/1920] ers                RMSE=5.384 R2=+0.040 t=0.0s
+[1866/1920] decision_tree      RMSE=5.189 R2=+0.108 t=0.0s
+[1867/1920] random_forest      RMSE=5.002 R2=+0.171 t=0.8s
+[1868/1920] xgboost            RMSE=5.091 R2=+0.141 t=0.1s
+[1869/1920] catboost           RMSE=4.968 R2=+0.182 t=0.4s
+[1870/1920] lightgbm           RMSE=5.102 R2=+0.138 t=0.2s
+[1871/1920] bart               RMSE=5.003 R2=+0.171 t=0.2s
+[1872/1920] svr                RMSE=5.232 R2=+0.093 t=0.4s
+[1873/1920] krr_bkmr           RMSE=5.194 R2=+0.106 t=0.7s
+[1874/1920] bkmr               RMSE=5.519 R2=-0.009 t=9.4s
+[1875/1920] wqs                RMSE=20.856 R2=-13.410 t=2.7s
+[1876/1920] qgcomp             RMSE=5.375 R2=+0.043 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 8.79242 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 15.73446 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 22.1886 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 29.5748 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 36.21247 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 44.71408 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 54.20346 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 1.05108 mins elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.16366 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.29224 mins elapsed)
+  
+[1877/1920] bkmr_r             RMSE=5.433 R2=+0.022 t=77.9s
+[1878/1920] qgcomp_r           RMSE=5.377 R2=+0.042 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1879/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1880/1920] dml                RMSE=5.480 R2=+0.005 t=3.4s
+[1881/1920] super_learner      RMSE=4.999 R2=+0.172 t=3.1s
+[1882/1920] gam                RMSE=5.012 R2=+0.168 t=0.3s
+[1883/1920] mlp                RMSE=5.099 R2=+0.139 t=3.9s
+[1884/1920] ft_transformer     RMSE=5.222 R2=+0.097 t=21.5s
+[1885/1920] tabpfn             RMSE=4.928 R2=+0.196 t=7.0s
+[1886/1920] deepmix_v3         RMSE=5.131 R2=+0.128 t=23.2s
+[1887/1920] deepmix_ens        RMSE=5.090 R2=+0.142 t=83.7s
+[1888/1920] deepmix_icl        RMSE=4.940 R2=+0.192 t=37.7s
+
+>>> nhanes_real/arm_circumference seed=2
+[1889/1920] ols                RMSE=5.024 R2=+0.085 t=0.0s
+[1890/1920] lasso              RMSE=5.024 R2=+0.085 t=0.0s
+[1891/1920] elastic_net        RMSE=5.024 R2=+0.085 t=0.0s
+[1892/1920] adaptive_lasso     RMSE=5.024 R2=+0.085 t=0.0s
+[1893/1920] group_lasso        RMSE=5.253 R2=-0.000 t=0.1s
+[1894/1920] sparse_group_lasso RMSE=5.246 R2=+0.003 t=0.0s
+[1895/1920] pls                RMSE=5.023 R2=+0.086 t=0.0s
+[1896/1920] pcr                RMSE=5.024 R2=+0.085 t=0.0s
+[1897/1920] ers                RMSE=5.028 R2=+0.084 t=0.0s
+[1898/1920] decision_tree      RMSE=4.871 R2=+0.140 t=0.0s
+[1899/1920] random_forest      RMSE=4.775 R2=+0.174 t=0.8s
+[1900/1920] xgboost            RMSE=4.794 R2=+0.167 t=0.1s
+[1901/1920] catboost           RMSE=4.723 R2=+0.192 t=0.4s
+[1902/1920] lightgbm           RMSE=4.812 R2=+0.161 t=0.2s
+[1903/1920] bart               RMSE=4.719 R2=+0.193 t=0.2s
+[1904/1920] svr                RMSE=4.839 R2=+0.151 t=0.4s
+[1905/1920] krr_bkmr           RMSE=4.879 R2=+0.137 t=0.7s
+[1906/1920] bkmr               RMSE=5.260 R2=-0.003 t=5.3s
+[1907/1920] wqs                RMSE=20.514 R2=-14.252 t=3.0s
+[1908/1920] qgcomp             RMSE=5.027 R2=+0.084 t=0.0s
+R callback write-console: Iteration: 200 (10% completed; 6.99012 secs elapsed)
+  
+R callback write-console: Iteration: 400 (20% completed; 14.33328 secs elapsed)
+  
+R callback write-console: Iteration: 600 (30% completed; 21.73364 secs elapsed)
+  
+R callback write-console: Iteration: 800 (40% completed; 30.00692 secs elapsed)
+  
+R callback write-console: Iteration: 1000 (50% completed; 37.78592 secs elapsed)
+  
+R callback write-console: Iteration: 1200 (60% completed; 44.42401 secs elapsed)
+  
+R callback write-console: Iteration: 1400 (70% completed; 50.93714 secs elapsed)
+  
+R callback write-console: Iteration: 1600 (80% completed; 58.28352 secs elapsed)
+  
+R callback write-console: Iteration: 1800 (90% completed; 1.08835 mins elapsed)
+  
+R callback write-console: Iteration: 2000 (100% completed; 1.1984 mins elapsed)
+  
+[1909/1920] bkmr_r             RMSE=5.076 R2=+0.066 t=72.3s
+[1910/1920] qgcomp_r           RMSE=5.027 R2=+0.084 t=0.2s
+R callback write-console: Warning:  
+R callback write-console:  Caught simpleError. Canceling all iterations ...
+  
+R callback write-console: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in the specified direction(s) among the bootstrapped models
+  
+[1911/1920] wqs_r              FAIL: RRuntimeError: Error in mean_weight_f(bres, b1_pos = b1_pos, par = "stat") : 
+  There are no b1 or bint values in t
+[1912/1920] dml                RMSE=5.193 R2=+0.023 t=3.4s
+[1913/1920] super_learner      RMSE=4.735 R2=+0.187 t=3.1s
+[1914/1920] gam                RMSE=4.788 R2=+0.169 t=0.2s
+[1915/1920] mlp                RMSE=4.811 R2=+0.161 t=3.9s
+[1916/1920] ft_transformer     RMSE=4.839 R2=+0.151 t=21.5s
+[1917/1920] tabpfn             RMSE=4.697 R2=+0.201 t=7.0s
+[1918/1920] deepmix_v3         RMSE=4.825 R2=+0.156 t=13.8s
+[1919/1920] deepmix_ens        RMSE=4.813 R2=+0.160 t=71.2s
+[1920/1920] deepmix_icl        RMSE=4.692 R2=+0.202 t=37.8s
+
+Saved 1854 rows to results/full_bench_v9/results.json

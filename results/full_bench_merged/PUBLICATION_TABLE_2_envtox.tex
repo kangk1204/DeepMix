@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Environmental toxicology methods head-to-head vs DeepMix-ICL. Paired Wilcoxon signed-rank test (one-sided, H$_1$: ICL better).}
+\begin{tabular}{lrrcr}
+\hline
+Method & $\Delta$RMSE & $n$ pairs & $p$-value & Citation \\
+\hline
+BKMR (GP-ARD) & -1.9641 & 51 & 1.3e-07$^{***}$ & Bobb et al., 2015 \\
+WQS & -23.5830 & 51 & 2.6e-10$^{***}$ & Carrico et al., 2015 \\
+qgcomp & -0.7171 & 51 & 2.6e-10$^{***}$ & Keil et al., 2020 \\
+ERS & -0.9743 & 51 & 2.6e-10$^{***}$ & Park et al., 2014 \\
+GAM & -0.4489 & 51 & 2.6e-10$^{***}$ & Hastie \& Tibshirani, 1986 \\
+Adaptive Lasso & -0.5046 & 51 & 1.4e-08$^{***}$ & Zou, 2006 \\
+Group Lasso & -0.9212 & 51 & 2.0e-09$^{***}$ & Yuan \& Lin, 2006 \\
+Sparse GL & -1.5682 & 51 & 2.6e-10$^{***}$ & Simon et al., 2013 \\
+PLS & -0.4996 & 51 & 2.3e-08$^{***}$ & Wold, 1966 \\
+PCR & -0.5699 & 51 & 2.6e-09$^{***}$ & Massy, 1965 \\
+Lasso & -0.5169 & 51 & 2.2e-09$^{***}$ & Tibshirani, 1996 \\
+Elastic Net & -0.5014 & 51 & 1.7e-08$^{***}$ & Zou \& Hastie, 2005 \\
+\hline
+\end{tabular}
+\end{table}

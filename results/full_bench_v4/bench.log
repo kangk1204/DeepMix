@@ -1,0 +1,136 @@
+Running 110 evaluations (11 task-seeds × 10 methods) on cuda
+================================================================================
+
+>>> nhanes_like/easy seed=0
+[   1/110] lasso              RMSE=1.294 R2=+0.408 t=0.1s
+[   2/110] random_forest      RMSE=1.118 R2=+0.558 t=0.4s
+[   3/110] xgboost            RMSE=1.081 R2=+0.587 t=0.4s
+[   4/110] catboost           RMSE=1.052 R2=+0.608 t=0.3s
+[   5/110] lightgbm           RMSE=1.102 R2=+0.571 t=0.4s
+[   6/110] mlp                RMSE=1.112 R2=+0.562 t=1.4s
+[   7/110] tabpfn             RMSE=0.993 R2=+0.651 t=4.5s
+[   8/110] deepmix_v3         RMSE=1.096 R2=+0.575 t=7.0s
+[   9/110] deepmix_ens        RMSE=1.067 R2=+0.597 t=34.0s
+[  10/110] deepmix_v4         RMSE=1.147 R2=+0.534 t=19.0s
+
+>>> nhanes_like/hard seed=0
+[  11/110] lasso              RMSE=1.533 R2=+0.485 t=0.0s
+[  12/110] random_forest      RMSE=1.222 R2=+0.673 t=0.5s
+[  13/110] xgboost            RMSE=1.173 R2=+0.699 t=0.2s
+[  14/110] catboost           RMSE=1.122 R2=+0.724 t=0.3s
+[  15/110] lightgbm           RMSE=1.171 R2=+0.700 t=0.2s
+[  16/110] mlp                RMSE=1.174 R2=+0.698 t=1.0s
+[  17/110] tabpfn             RMSE=1.056 R2=+0.756 t=8.1s
+[  18/110] deepmix_v3         RMSE=1.164 R2=+0.703 t=5.5s
+[  19/110] deepmix_ens        RMSE=1.165 R2=+0.703 t=34.7s
+[  20/110] deepmix_v4         RMSE=1.297 R2=+0.632 t=19.4s
+
+>>> nhanes_like/highdim seed=0
+[  21/110] lasso              RMSE=1.513 R2=+0.378 t=0.0s
+[  22/110] random_forest      RMSE=1.474 R2=+0.410 t=0.4s
+[  23/110] xgboost            RMSE=1.419 R2=+0.454 t=0.2s
+[  24/110] catboost           RMSE=1.307 R2=+0.536 t=0.5s
+[  25/110] lightgbm           RMSE=1.435 R2=+0.441 t=1.1s
+[  26/110] mlp                RMSE=1.434 R2=+0.442 t=0.4s
+[  27/110] tabpfn             RMSE=1.144 R2=+0.644 t=12.8s
+[  28/110] deepmix_v3         RMSE=1.415 R2=+0.457 t=6.0s
+[  29/110] deepmix_ens        RMSE=1.347 R2=+0.508 t=27.7s
+[  30/110] deepmix_v4         RMSE=1.389 R2=+0.477 t=18.0s
+
+>>> nhanes_like/sparse seed=0
+[  31/110] lasso              RMSE=1.416 R2=+0.328 t=0.0s
+[  32/110] random_forest      RMSE=1.208 R2=+0.511 t=0.6s
+[  33/110] xgboost            RMSE=1.208 R2=+0.511 t=0.3s
+[  34/110] catboost           RMSE=1.164 R2=+0.545 t=0.4s
+[  35/110] lightgbm           RMSE=1.221 R2=+0.500 t=2.2s
+[  36/110] mlp                RMSE=1.210 R2=+0.509 t=0.9s
+[  37/110] tabpfn             RMSE=1.073 R2=+0.614 t=11.1s
+[  38/110] deepmix_v3         RMSE=1.156 R2=+0.552 t=6.1s
+[  39/110] deepmix_ens        RMSE=1.144 R2=+0.561 t=29.3s
+[  40/110] deepmix_v4         RMSE=1.196 R2=+0.520 t=19.0s
+
+>>> tabular/california_housing seed=0
+[  41/110] lasso              RMSE=0.707 R2=+0.635 t=0.1s
+[  42/110] random_forest      RMSE=0.487 R2=+0.827 t=3.1s
+[  43/110] xgboost            RMSE=0.443 R2=+0.857 t=0.2s
+[  44/110] catboost           RMSE=0.459 R2=+0.847 t=0.5s
+[  45/110] lightgbm           RMSE=0.433 R2=+0.863 t=1.2s
+[  46/110] mlp                RMSE=0.499 R2=+0.818 t=11.6s
+[  47/110] tabpfn             RMSE=0.414 R2=+0.875 t=14.9s
+[  48/110] deepmix_v3         RMSE=0.499 R2=+0.818 t=62.2s
+[  49/110] deepmix_ens        RMSE=0.499 R2=+0.819 t=275.8s
+[  50/110] deepmix_v4         RMSE=0.597 R2=+0.740 t=63.9s
+
+>>> tabular/diabetes seed=0
+[  51/110] lasso              RMSE=53.162 R2=+0.524 t=0.0s
+[  52/110] random_forest      RMSE=55.515 R2=+0.481 t=0.3s
+[  53/110] xgboost            RMSE=59.017 R2=+0.414 t=0.1s
+[  54/110] catboost           RMSE=57.652 R2=+0.441 t=0.3s
+[  55/110] lightgbm           RMSE=62.123 R2=+0.351 t=0.1s
+[  56/110] mlp                RMSE=55.539 R2=+0.481 t=0.3s
+[  57/110] tabpfn             RMSE=53.159 R2=+0.524 t=1.5s
+[  58/110] deepmix_v3         RMSE=58.562 R2=+0.423 t=7.2s
+[  59/110] deepmix_ens        RMSE=56.648 R2=+0.460 t=34.6s
+[  60/110] deepmix_v4         RMSE=57.274 R2=+0.448 t=18.8s
+
+>>> tabular/wine_quality_red seed=0
+[  61/110] lasso              RMSE=0.668 R2=+0.352 t=0.0s
+[  62/110] random_forest      RMSE=0.589 R2=+0.498 t=0.4s
+[  63/110] xgboost            RMSE=0.576 R2=+0.519 t=0.1s
+[  64/110] catboost           RMSE=0.593 R2=+0.489 t=0.3s
+[  65/110] lightgbm           RMSE=0.564 R2=+0.540 t=0.1s
+[  66/110] mlp                RMSE=0.659 R2=+0.370 t=0.9s
+[  67/110] tabpfn             RMSE=0.620 R2=+0.442 t=3.3s
+[  68/110] deepmix_v3         RMSE=0.640 R2=+0.407 t=8.4s
+[  69/110] deepmix_ens        RMSE=0.644 R2=+0.399 t=39.9s
+[  70/110] deepmix_v4         RMSE=0.814 R2=+0.040 t=19.6s
+
+>>> tabular/abalone seed=0
+[  71/110] lasso              RMSE=2.167 R2=+0.513 t=0.0s
+[  72/110] random_forest      RMSE=2.144 R2=+0.523 t=0.5s
+[  73/110] xgboost            RMSE=2.216 R2=+0.491 t=0.1s
+[  74/110] catboost           RMSE=2.136 R2=+0.527 t=0.3s
+[  75/110] lightgbm           RMSE=2.223 R2=+0.488 t=1.5s
+[  76/110] mlp                RMSE=2.075 R2=+0.554 t=2.5s
+[  77/110] tabpfn             RMSE=2.013 R2=+0.580 t=5.3s
+[  78/110] deepmix_v3         RMSE=2.108 R2=+0.539 t=12.7s
+[  79/110] deepmix_ens        RMSE=2.085 R2=+0.549 t=62.0s
+[  80/110] deepmix_v4         RMSE=2.135 R2=+0.527 t=27.2s
+
+>>> nhanes_real/bmi seed=0
+[  81/110] lasso              RMSE=7.244 R2=+0.071 t=0.0s
+[  82/110] random_forest      RMSE=6.992 R2=+0.134 t=0.8s
+[  83/110] xgboost            RMSE=7.004 R2=+0.131 t=0.1s
+[  84/110] catboost           RMSE=6.945 R2=+0.146 t=0.4s
+[  85/110] lightgbm           RMSE=7.109 R2=+0.105 t=0.2s
+[  86/110] mlp                RMSE=7.041 R2=+0.122 t=4.1s
+[  87/110] tabpfn             RMSE=6.887 R2=+0.160 t=7.3s
+[  88/110] deepmix_v3         RMSE=6.979 R2=+0.137 t=19.2s
+[  89/110] deepmix_ens        RMSE=6.979 R2=+0.137 t=75.3s
+[  90/110] deepmix_v4         RMSE=7.011 R2=+0.130 t=43.8s
+
+>>> nhanes_real/cholesterol seed=0
+[  91/110] lasso              RMSE=39.327 R2=+0.058 t=0.0s
+[  92/110] random_forest      RMSE=38.163 R2=+0.113 t=0.8s
+[  93/110] xgboost            RMSE=38.532 R2=+0.096 t=0.1s
+[  94/110] catboost           RMSE=37.874 R2=+0.127 t=0.4s
+[  95/110] lightgbm           RMSE=38.582 R2=+0.094 t=0.3s
+[  96/110] mlp                RMSE=37.958 R2=+0.123 t=3.7s
+[  97/110] tabpfn             RMSE=37.759 R2=+0.132 t=6.9s
+[  98/110] deepmix_v3         RMSE=37.972 R2=+0.122 t=14.0s
+[  99/110] deepmix_ens        RMSE=37.757 R2=+0.132 t=66.7s
+[ 100/110] deepmix_v4         RMSE=37.996 R2=+0.121 t=42.1s
+
+>>> nhanes_real/hba1c seed=0
+[ 101/110] lasso              RMSE=0.935 R2=+0.134 t=0.0s
+[ 102/110] random_forest      RMSE=0.934 R2=+0.135 t=0.8s
+[ 103/110] xgboost            RMSE=0.977 R2=+0.056 t=0.1s
+[ 104/110] catboost           RMSE=0.949 R2=+0.108 t=0.4s
+[ 105/110] lightgbm           RMSE=0.980 R2=+0.049 t=0.2s
+[ 106/110] mlp                RMSE=0.944 R2=+0.118 t=3.9s
+[ 107/110] tabpfn             RMSE=0.919 R2=+0.164 t=7.1s
+[ 108/110] deepmix_v3         RMSE=0.936 R2=+0.132 t=13.4s
+[ 109/110] deepmix_ens        RMSE=0.928 R2=+0.147 t=60.5s
+[ 110/110] deepmix_v4         RMSE=0.918 R2=+0.166 t=42.5s
+
+Saved 110 rows to results/full_bench_v4/results.json

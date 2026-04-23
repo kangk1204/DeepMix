@@ -1,0 +1,146 @@
+[
+  {
+    "scenario": "LM",
+    "n": 250,
+    "p": 10,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.3142332483717338,
+      "pred_r2": 0.5176661836439493,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.09523809523809523,
+      "sel_precision": 0.3222222222222222,
+      "sel_fdr": 0.6777777777777777,
+      "je_bias": -0.10931785406007295,
+      "je_se": 0.07039169100750116,
+      "comp_train_time": 418.4512592156728
+    }
+  },
+  {
+    "scenario": "LM",
+    "n": 250,
+    "p": 20,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.9267752020787896,
+      "pred_r2": 0.4417861644137247,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.07142857142857142,
+      "sel_precision": 0.3163742690058479,
+      "sel_fdr": 0.683625730994152,
+      "je_bias": -0.09367819984448666,
+      "je_se": 0.151427136489788,
+      "comp_train_time": 607.9263195196787
+    }
+  },
+  {
+    "scenario": "LM",
+    "n": 1000,
+    "p": 10,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.1273272813486,
+      "pred_r2": 0.536727147836821,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.3333333333333333,
+      "sel_precision": 0.40277777777777773,
+      "sel_fdr": 0.5972222222222222,
+      "je_bias": 0.08884088245922273,
+      "je_se": 0.05786520018904546,
+      "comp_train_time": 1009.7864419619242
+    }
+  },
+  {
+    "scenario": "LM",
+    "n": 1000,
+    "p": 20,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.2698505627001442,
+      "pred_r2": 0.5089077598786562,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.3333333333333333,
+      "sel_precision": 0.39649321266968324,
+      "sel_fdr": 0.6035067873303167,
+      "je_bias": 0.05393458219575845,
+      "je_se": 0.029735349429032925,
+      "comp_train_time": 1454.7327988147736
+    }
+  },
+  {
+    "scenario": "NMI",
+    "n": 250,
+    "p": 10,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 2.1252549103649656,
+      "pred_r2": 0.3367268993893647,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.047619047619047616,
+      "sel_precision": 0.3111111111111111,
+      "sel_fdr": 0.6888888888888888,
+      "je_bias": -1.0059100515171444,
+      "je_se": 1.1113519333124013,
+      "comp_train_time": 276.6385505994161
+    }
+  },
+  {
+    "scenario": "NMI",
+    "n": 250,
+    "p": 20,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 3.5677546744750903,
+      "pred_r2": 0.15375519859477194,
+      "sel_sensitivity": 0.7777777777777777,
+      "sel_specificity": 0.28571428571428564,
+      "sel_precision": 0.3055555555555555,
+      "sel_fdr": 0.6944444444444443,
+      "je_bias": -3.5744174110086244,
+      "je_se": 14.668750915506779,
+      "comp_train_time": 390.4206880728404
+    }
+  },
+  {
+    "scenario": "NMI",
+    "n": 1000,
+    "p": 10,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.3679481237729805,
+      "pred_r2": 0.5707493737548234,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.3333333333333333,
+      "sel_precision": 0.40952380952380957,
+      "sel_fdr": 0.5904761904761905,
+      "je_bias": -1.1624861225158853,
+      "je_se": 1.5026994286756068,
+      "comp_train_time": 1317.139487028122
+    }
+  },
+  {
+    "scenario": "NMI",
+    "n": 1000,
+    "p": 20,
+    "rho": 0.3,
+    "n_rep": 3,
+    "deepmix_autoencoder": {
+      "pred_mse": 1.9922414333498761,
+      "pred_r2": 0.4963741270658794,
+      "sel_sensitivity": 1.0,
+      "sel_specificity": 0.4761904761904762,
+      "sel_precision": 0.45054945054945056,
+      "sel_fdr": 0.5494505494505494,
+      "je_bias": -1.4282053142229867,
+      "je_se": 2.4152286271243524,
+      "comp_train_time": 2265.8260560830436
+    }
+  }
+]

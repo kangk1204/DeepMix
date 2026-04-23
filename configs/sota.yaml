@@ -1,0 +1,48 @@
+# DeepMix SOTA configuration (v3)
+# Tuned for NHANES-style mixture analysis.
+
+model:
+  d_embed: 32
+  subnet_hidden: 32
+  subnet_layers: 2
+  n_heads: 4
+  n_encoder_layers: 3
+  d_out: 64
+  interaction_dropout: 0.2
+  subnet_dropout: 0.1
+  gate_temperature: 0.1
+  gate_init_mean: 0.0
+  encoder: ft             # or "attn" for legacy single-layer
+  recon_mode: shared
+  task: regression
+
+trainer:
+  epochs: 300
+  lr: 1.0e-3
+  lr_min: 1.0e-5
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  batch_size: auto        # min(256, max(32, n//8))
+  val_frac: 0.2
+  early_stopping_patience: 30
+  gamma: 0.8              # bimodality penalty
+  ema_decay: 0.995
+  mixup_alpha: 0.15
+  lr_warmup_epochs: auto  # max(5, int(0.03 * epochs))
+  use_swa: true
+  swa_start_frac: 0.85
+  amp: true               # automatic mixed precision on CUDA
+
+sparsity_scheduler:
+  warmup_frac: 0.15
+  select_frac: 0.65
+  lambda_max: auto        # max(0.15, 4.0 / max(p, 4))
+  beta_init: 0.5
+  beta_final: 0.1
+  temp_init: 1.5
+  temp_final: 0.05
+
+ensemble:
+  n_members: 5
+  stability_threshold: 0.6
+  conformal_alpha: 0.1

@@ -1,0 +1,1362 @@
+[
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.294,
+      "r2": 0.407
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.294,
+      "r2": 0.408
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.294,
+      "r2": 0.408
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.118,
+      "r2": 0.558
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.081,
+      "r2": 0.587
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.272,
+      "r2": 0.427
+    },
+    "selection": {
+      "f1": 0.4,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.408,
+      "r2": 0.299
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 0.5
+    },
+    "compute": {
+      "train_time_sec": 3.5
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.312,
+      "r2": 0.391
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.135,
+      "r2": 0.544
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.5
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.326,
+      "r2": 0.378
+    },
+    "selection": {
+      "f1": 0.727,
+      "specificity": 0.625,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 7.7
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.092,
+      "r2": 0.578
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 0.75,
+      "auroc_selection": 0.75
+    },
+    "compute": {
+      "train_time_sec": 8.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 0,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 1.05,
+      "r2": 0.61
+    },
+    "selection": {
+      "f1": 0.889,
+      "specificity": 0.875,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 51.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.259,
+      "r2": 0.288
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.257,
+      "r2": 0.29
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.256,
+      "r2": 0.291
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.019,
+      "r2": 0.534
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.01,
+      "r2": 0.542
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.216,
+      "r2": 0.336
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.413,
+      "r2": 0.103
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 0.969
+    },
+    "compute": {
+      "train_time_sec": 3.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.301,
+      "r2": 0.239
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.0,
+      "r2": 0.55
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.3
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.284,
+      "r2": 0.259
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 0.75,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 7.7
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.014,
+      "r2": 0.538
+    },
+    "selection": {
+      "f1": 0.727,
+      "specificity": 0.625,
+      "auroc_selection": 0.625
+    },
+    "compute": {
+      "train_time_sec": 6.7
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 1,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 0.975,
+      "r2": 0.573
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 30.6
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.663,
+      "r2": 0.498
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.672,
+      "r2": 0.493
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.673,
+      "r2": 0.493
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.333,
+      "r2": 0.678
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.295,
+      "r2": 0.696
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.691,
+      "r2": 0.482
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.999,
+      "r2": 0.276
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 0.5
+    },
+    "compute": {
+      "train_time_sec": 2.9
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.813,
+      "r2": 0.404
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.184,
+      "r2": 0.746
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.5
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.431,
+      "r2": 0.629
+    },
+    "selection": {
+      "f1": 0.727,
+      "specificity": 0.625,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 7.5
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.241,
+      "r2": 0.721
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 0.5,
+      "auroc_selection": 0.594
+    },
+    "compute": {
+      "train_time_sec": 6.8
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 2,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 1.216,
+      "r2": 0.732
+    },
+    "selection": {
+      "f1": 0.889,
+      "specificity": 0.875,
+      "auroc_selection": 0.875
+    },
+    "compute": {
+      "train_time_sec": 31.3
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.538,
+      "r2": 0.271
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.535,
+      "r2": 0.274
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.535,
+      "r2": 0.274
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.15,
+      "r2": 0.592
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.13,
+      "r2": 0.606
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.492,
+      "r2": 0.313
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.714,
+      "r2": 0.094
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 2.8
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.596,
+      "r2": 0.215
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.109,
+      "r2": 0.621
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.5
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.448,
+      "r2": 0.353
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 0.75,
+      "auroc_selection": 0.969
+    },
+    "compute": {
+      "train_time_sec": 7.6
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.093,
+      "r2": 0.632
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 7.8
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 3,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 1.127,
+      "r2": 0.608
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 43.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.254,
+      "r2": 0.426
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.256,
+      "r2": 0.425
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.256,
+      "r2": 0.425
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.103,
+      "r2": 0.556
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.6
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.07,
+      "r2": 0.582
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 80.9
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.265,
+      "r2": 0.417
+    },
+    "selection": {
+      "f1": 0.857,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.8
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.46,
+      "r2": 0.222
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 4.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.315,
+      "r2": 0.369
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.122,
+      "r2": 0.541
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 2.2
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.376,
+      "r2": 0.309
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 11.4
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.039,
+      "r2": 0.606
+    },
+    "selection": {
+      "f1": 0.727,
+      "specificity": 0.625,
+      "auroc_selection": 0.75
+    },
+    "compute": {
+      "train_time_sec": 5.6
+    }
+  },
+  {
+    "scenario": "easy",
+    "seed": 4,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 1.03,
+      "r2": 0.613
+    },
+    "selection": {
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 30.2
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.545,
+      "r2": 0.477
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.533,
+      "r2": 0.485
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.532,
+      "r2": 0.486
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.1
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.222,
+      "r2": 0.673
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.173,
+      "r2": 0.699
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.552,
+      "r2": 0.473
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 1.0,
+      "auroc_selection": 0.833
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.641,
+      "r2": 0.41
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 0.536
+    },
+    "compute": {
+      "train_time_sec": 3.1
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.61,
+      "r2": 0.432
+    },
+    "selection": {
+      "f1": 0.909,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "mlp",
+    "prediction": {
+      "rmse": 1.221,
+      "r2": 0.673
+    },
+    "selection": {
+      "f1": 0.909,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 1.4
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "ft_transformer",
+    "prediction": {
+      "rmse": 1.445,
+      "r2": 0.543
+    },
+    "selection": {
+      "f1": 0.923,
+      "specificity": 0.929,
+      "auroc_selection": 0.988
+    },
+    "compute": {
+      "train_time_sec": 8.6
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "deepmix_v3",
+    "prediction": {
+      "rmse": 1.149,
+      "r2": 0.711
+    },
+    "selection": {
+      "f1": 0.667,
+      "specificity": 0.571,
+      "auroc_selection": 0.881
+    },
+    "compute": {
+      "train_time_sec": 6.5
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 0,
+    "name": "deepmix_ens",
+    "prediction": {
+      "rmse": 1.126,
+      "r2": 0.722
+    },
+    "selection": {
+      "f1": 0.769,
+      "specificity": 0.857,
+      "auroc_selection": 0.893
+    },
+    "compute": {
+      "train_time_sec": 41.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "ols",
+    "prediction": {
+      "rmse": 1.427,
+      "r2": 0.418
+    },
+    "selection": {
+      "f1": 0.909,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "lasso",
+    "prediction": {
+      "rmse": 1.426,
+      "r2": 0.418
+    },
+    "selection": {
+      "f1": 0.909,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "elastic_net",
+    "prediction": {
+      "rmse": 1.426,
+      "r2": 0.418
+    },
+    "selection": {
+      "f1": 0.909,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "random_forest",
+    "prediction": {
+      "rmse": 1.274,
+      "r2": 0.536
+    },
+    "selection": {
+      "f1": 0.286,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "xgboost",
+    "prediction": {
+      "rmse": 1.128,
+      "r2": 0.636
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.2
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "krr_bkmr",
+    "prediction": {
+      "rmse": 1.502,
+      "r2": 0.355
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.4
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "wqs",
+    "prediction": {
+      "rmse": 1.688,
+      "r2": 0.186
+    },
+    "selection": {
+      "f1": 0.5,
+      "specificity": 1.0,
+      "auroc_selection": 0.929
+    },
+    "compute": {
+      "train_time_sec": 2.8
+    }
+  },
+  {
+    "scenario": "hard",
+    "seed": 1,
+    "name": "qgcomp",
+    "prediction": {
+      "rmse": 1.459,
+      "r2": 0.391
+    },
+    "selection": {
+      "f1": 0.8,
+      "specificity": 1.0,
+      "auroc_selection": 1.0
+    },
+    "compute": {
+      "train_time_sec": 0.0
+    }
+  }
+]

@@ -1,0 +1,84 @@
+Running 418 evaluations (22 task-seeds × 19 methods) on cuda
+================================================================================
+
+>>> nhanes_like/easy seed=0
+[   1/418] ols                RMSE=1.294 R2=+0.407 t=0.0s
+[   2/418] lasso              RMSE=1.294 R2=+0.408 t=0.0s
+[   3/418] elastic_net        RMSE=1.294 R2=+0.408 t=0.0s
+[   4/418] group_lasso        RMSE=1.684 R2=-0.004 t=0.0s
+[   5/418] random_forest      RMSE=1.118 R2=+0.558 t=0.4s
+[   6/418] xgboost            RMSE=1.081 R2=+0.587 t=0.3s
+[   7/418] catboost           RMSE=1.052 R2=+0.608 t=0.3s
+[   8/418] lightgbm           RMSE=1.102 R2=+0.571 t=0.4s
+[   9/418] bart               RMSE=1.086 R2=+0.582 t=0.1s
+[  10/418] krr_bkmr           RMSE=1.272 R2=+0.427 t=0.3s
+[  11/418] wqs                RMSE=1.408 R2=+0.299 t=3.4s
+[  12/418] qgcomp             RMSE=1.312 R2=+0.391 t=0.0s
+[  13/418] dml                RMSE=1.356 R2=+0.350 t=1.4s
+[  14/418] super_learner      RMSE=1.074 R2=+0.592 t=2.1s
+[  15/418] mlp                RMSE=1.112 R2=+0.562 t=0.9s
+[  16/418] ft_transformer     RMSE=1.259 R2=+0.439 t=4.8s
+[  17/418] tabpfn             RMSE=0.993 R2=+0.651 t=4.4s
+[  18/418] deepmix_v3         RMSE=1.096 R2=+0.575 t=7.0s
+[  19/418] deepmix_ens        RMSE=1.078 R2=+0.589 t=21.7s
+
+>>> nhanes_like/easy seed=1
+[  20/418] ols                RMSE=1.259 R2=+0.288 t=0.0s
+[  21/418] lasso              RMSE=1.257 R2=+0.290 t=0.0s
+[  22/418] elastic_net        RMSE=1.256 R2=+0.291 t=0.0s
+[  23/418] group_lasso        RMSE=1.492 R2=-0.001 t=0.0s
+[  24/418] random_forest      RMSE=1.019 R2=+0.534 t=0.4s
+[  25/418] xgboost            RMSE=1.010 R2=+0.542 t=0.1s
+[  26/418] catboost           RMSE=0.977 R2=+0.571 t=0.3s
+[  27/418] lightgbm           RMSE=1.007 R2=+0.544 t=0.2s
+[  28/418] bart               RMSE=0.976 R2=+0.572 t=0.1s
+[  29/418] krr_bkmr           RMSE=1.216 R2=+0.336 t=0.2s
+[  30/418] wqs                RMSE=1.413 R2=+0.103 t=2.8s
+[  31/418] qgcomp             RMSE=1.301 R2=+0.239 t=0.0s
+[  32/418] dml                RMSE=1.338 R2=+0.195 t=1.2s
+[  33/418] super_learner      RMSE=1.007 R2=+0.544 t=2.1s
+[  34/418] mlp                RMSE=0.995 R2=+0.555 t=1.0s
+[  35/418] ft_transformer     RMSE=1.231 R2=+0.319 t=5.0s
+[  36/418] tabpfn             RMSE=0.963 R2=+0.583 t=3.9s
+[  37/418] deepmix_v3         RMSE=1.001 R2=+0.550 t=6.1s
+[  38/418] deepmix_ens        RMSE=0.983 R2=+0.566 t=18.9s
+
+>>> nhanes_like/hard seed=0
+[  39/418] ols                RMSE=1.545 R2=+0.477 t=0.0s
+[  40/418] lasso              RMSE=1.533 R2=+0.485 t=0.0s
+[  41/418] elastic_net        RMSE=1.532 R2=+0.486 t=0.1s
+[  42/418] group_lasso        RMSE=2.140 R2=-0.003 t=0.1s
+[  43/418] random_forest      RMSE=1.222 R2=+0.673 t=0.5s
+[  44/418] xgboost            RMSE=1.173 R2=+0.699 t=0.2s
+[  45/418] catboost           RMSE=1.122 R2=+0.724 t=0.3s
+[  46/418] lightgbm           RMSE=1.171 R2=+0.700 t=0.2s
+[  47/418] bart               RMSE=1.170 R2=+0.700 t=0.2s
+[  48/418] krr_bkmr           RMSE=1.552 R2=+0.473 t=0.4s
+[  49/418] wqs                RMSE=1.641 R2=+0.410 t=2.8s
+[  50/418] qgcomp             RMSE=1.610 R2=+0.432 t=0.0s
+[  51/418] dml                RMSE=1.632 R2=+0.417 t=1.2s
+[  52/418] super_learner      RMSE=1.195 R2=+0.687 t=2.6s
+[  53/418] mlp                RMSE=1.174 R2=+0.698 t=0.9s
+[  54/418] ft_transformer     RMSE=1.377 R2=+0.585 t=5.0s
+[  55/418] tabpfn             RMSE=1.056 R2=+0.756 t=8.0s
+[  56/418] deepmix_v3         RMSE=1.164 R2=+0.703 t=5.5s
+[  57/418] deepmix_ens        RMSE=1.156 R2=+0.707 t=20.8s
+
+>>> nhanes_like/hard seed=1
+[  58/418] ols                RMSE=1.427 R2=+0.418 t=0.0s
+[  59/418] lasso              RMSE=1.426 R2=+0.418 t=0.0s
+[  60/418] elastic_net        RMSE=1.426 R2=+0.418 t=0.1s
+[  61/418] group_lasso        RMSE=1.870 R2=-0.000 t=0.1s
+[  62/418] random_forest      RMSE=1.274 R2=+0.536 t=0.6s
+[  63/418] xgboost            RMSE=1.128 R2=+0.636 t=0.1s
+[  64/418] catboost           RMSE=1.076 R2=+0.669 t=0.3s
+[  65/418] lightgbm           RMSE=1.146 R2=+0.624 t=0.2s
+[  66/418] bart               RMSE=1.178 R2=+0.603 t=0.3s
+[  67/418] krr_bkmr           RMSE=1.502 R2=+0.355 t=0.7s
+[  68/418] wqs                RMSE=1.688 R2=+0.186 t=3.1s
+[  69/418] qgcomp             RMSE=1.459 R2=+0.391 t=0.0s
+[  70/418] dml                RMSE=1.556 R2=+0.308 t=1.2s
+[  71/418] super_learner      RMSE=1.151 R2=+0.621 t=2.4s
+[  72/418] mlp                RMSE=1.135 R2=+0.631 t=1.0s
+[  73/418] ft_transformer     RMSE=1.368 R2=+0.465 t=4.8s
+[  74/418] tabpfn             RMSE=1.020 R2=+0.703 t=8.0s

@@ -1,0 +1,5144 @@
+{
+  "nemenyi": {
+    "critical_difference": 10.048717530112985,
+    "n_methods": 29,
+    "n_datasets": 20,
+    "mean_ranks": {
+      "adaptive_lasso": 17.6,
+      "bart": 6.65,
+      "bkmr": 16.3,
+      "catboost": 5.75,
+      "decision_tree": 18.8,
+      "deepmix_ens": 7.4,
+      "deepmix_icl": 2.35,
+      "deepmix_v3": 10.3,
+      "dml": 22.95,
+      "elastic_net": 18.25,
+      "ers": 22.95,
+      "ft_transformer": 16.35,
+      "gam": 13.55,
+      "group_lasso": 26.65,
+      "krr_bkmr": 16.95,
+      "lasso": 17.85,
+      "lightgbm": 9.85,
+      "mlp": 10.65,
+      "ols": 17.7,
+      "pcr": 21.4,
+      "pls": 18.25,
+      "qgcomp": 21.25,
+      "random_forest": 9.3,
+      "sparse_group_lasso": 27.15,
+      "super_learner": 6.65,
+      "svr": 14.35,
+      "tabpfn": 1.5,
+      "wqs": 27.2,
+      "xgboost": 9.1
+    }
+  },
+  "bootstrap_rank_ci": {
+    "tabpfn": {
+      "mean_rank": 1.8833333333333333,
+      "ci_low": 1.4166666666666667,
+      "ci_high": 2.466666666666667
+    },
+    "deepmix_icl": {
+      "mean_rank": 2.566666666666667,
+      "ci_low": 1.8333333333333333,
+      "ci_high": 3.517083333333333
+    },
+    "catboost": {
+      "mean_rank": 5.766666666666667,
+      "ci_low": 4.61625,
+      "ci_high": 7.284166666666666
+    },
+    "bart": {
+      "mean_rank": 6.883333333333334,
+      "ci_low": 5.699583333333334,
+      "ci_high": 8.2
+    },
+    "super_learner": {
+      "mean_rank": 6.616666666666666,
+      "ci_low": 5.783333333333333,
+      "ci_high": 7.483333333333333
+    },
+    "deepmix_ens": {
+      "mean_rank": 7.566666666666666,
+      "ci_low": 6.249583333333334,
+      "ci_high": 9.083333333333334
+    },
+    "xgboost": {
+      "mean_rank": 9.483333333333333,
+      "ci_low": 7.4,
+      "ci_high": 11.900833333333333
+    },
+    "random_forest": {
+      "mean_rank": 9.366666666666667,
+      "ci_low": 8.133333333333333,
+      "ci_high": 10.75
+    },
+    "lightgbm": {
+      "mean_rank": 10.083333333333334,
+      "ci_low": 7.666666666666667,
+      "ci_high": 12.617916666666666
+    },
+    "deepmix_v3": {
+      "mean_rank": 10.316666666666666,
+      "ci_low": 9.049583333333334,
+      "ci_high": 11.716666666666667
+    }
+  },
+  "per_dataset_paired": [
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3954593946670564,
+      "relative_improvement_pct": 28.13914647866446,
+      "cohen_dz": -2.3015788514912354,
+      "p_ref_better": 0.02877369522786816
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4384784685770092,
+      "relative_improvement_pct": 30.169063409979056,
+      "cohen_dz": -8.16409567399248,
+      "p_ref_better": 0.0024819299310190226
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.50959361844616,
+      "relative_improvement_pct": 31.21902808568385,
+      "cohen_dz": -2.0801209047904203,
+      "p_ref_better": 0.03457144218350846
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39551933109451326,
+      "relative_improvement_pct": 28.325175122302472,
+      "cohen_dz": -5.591076873125593,
+      "p_ref_better": 0.005247813065354131
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.613226375488109,
+      "relative_improvement_pct": 36.103241958403004,
+      "cohen_dz": -2.106073153989683,
+      "p_ref_better": 0.03380859979590779
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4070375605299534,
+      "relative_improvement_pct": 26.010715855657295,
+      "cohen_dz": -1.400295982065874,
+      "p_ref_better": 0.06806454293877781
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20987042349414597,
+      "relative_improvement_pct": 9.310357774150667,
+      "cohen_dz": -4.250674580334935,
+      "p_ref_better": 0.008976632609298239
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.30152227560918227,
+      "relative_improvement_pct": 42.544535209504424,
+      "cohen_dz": -136.2508045036862,
+      "p_ref_better": 8.977572110616843e-06
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1048964714736987,
+      "relative_improvement_pct": 0.18859009522068007,
+      "cohen_dz": -0.11776492680845532,
+      "p_ref_better": 0.4286226105927914
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0279081769560775,
+      "relative_improvement_pct": 4.257741620808765,
+      "cohen_dz": -1.920968464805602,
+      "p_ref_better": 0.03984186930281583
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20698423317186002,
+      "relative_improvement_pct": 9.045004776572164,
+      "cohen_dz": -2.016769985521906,
+      "p_ref_better": 0.03654137392821613
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.923025959221085,
+      "relative_improvement_pct": 58.482673549174,
+      "cohen_dz": -11.04838347492981,
+      "p_ref_better": 0.0013598054773724712
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.440793491526494,
+      "relative_improvement_pct": 92.22030031942248,
+      "cohen_dz": -9.518530112501795,
+      "p_ref_better": 0.0018294490281459568
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.870712513582999,
+      "relative_improvement_pct": 77.08322777095776,
+      "cohen_dz": -19.41089135034645,
+      "p_ref_better": 0.00044175547374374167
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3280809624312783,
+      "relative_improvement_pct": 4.568663230912144,
+      "cohen_dz": -18.90200696936751,
+      "p_ref_better": 0.0004658280776376795
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7732869284515733,
+      "relative_improvement_pct": 4.421319264344279,
+      "cohen_dz": -16.772005357242723,
+      "p_ref_better": 0.0005914358700515095
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02133961031408434,
+      "relative_improvement_pct": 2.1819007249897693,
+      "cohen_dz": -4.929743107703397,
+      "p_ref_better": 0.006720094234314782
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9371107588167901,
+      "relative_improvement_pct": 5.672998789339654,
+      "cohen_dz": -22.72329112600095,
+      "p_ref_better": 0.0003224675282322834
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.547414897663857,
+      "relative_improvement_pct": 7.0633415208747286,
+      "cohen_dz": -6.093041613967561,
+      "p_ref_better": 0.0044297477777198516
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "ols",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.37019770568956495,
+      "relative_improvement_pct": 7.136451609412045,
+      "cohen_dz": -7.314484163230873,
+      "p_ref_better": 0.0030863533056471708
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3976711479500516,
+      "relative_improvement_pct": 28.252062385152282,
+      "cohen_dz": -2.2409912731964075,
+      "p_ref_better": 0.030210476627642806
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.43496349754995345,
+      "relative_improvement_pct": 29.99977206344572,
+      "cohen_dz": -9.381830623850561,
+      "p_ref_better": 0.0018828470401867213
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.45900802017999576,
+      "relative_improvement_pct": 29.019333628020146,
+      "cohen_dz": -2.070681093866083,
+      "p_ref_better": 0.034855098444534736
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38623529463856593,
+      "relative_improvement_pct": 27.845435558874453,
+      "cohen_dz": -5.0961663565741135,
+      "p_ref_better": 0.006296470596103319
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5181455730358225,
+      "relative_improvement_pct": 32.31432600141911,
+      "cohen_dz": -2.1368722302671594,
+      "p_ref_better": 0.03293451672043188
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38779958368777034,
+      "relative_improvement_pct": 25.089803817560163,
+      "cohen_dz": -1.4545061246260262,
+      "p_ref_better": 0.06399937312726285
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20807031947911078,
+      "relative_improvement_pct": 9.237877909552317,
+      "cohen_dz": -4.447401508258144,
+      "p_ref_better": 0.008219088425294388
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3062495454462118,
+      "relative_improvement_pct": 42.925231750650084,
+      "cohen_dz": -47.40948062058889,
+      "p_ref_better": 7.413473802419553e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.35669131157722705,
+      "relative_improvement_pct": 0.638394213983724,
+      "cohen_dz": -0.29923814453983877,
+      "p_ref_better": 0.327945628682466
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02728174858488497,
+      "relative_improvement_pct": 4.166153705749854,
+      "cohen_dz": -2.1709769651374753,
+      "p_ref_better": 0.03200431834102022
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20828476102439245,
+      "relative_improvement_pct": 9.09666675118582,
+      "cohen_dz": -2.0916033968148917,
+      "p_ref_better": 0.034230884881102326
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.95289622225592,
+      "relative_improvement_pct": 58.604761559959826,
+      "cohen_dz": -10.875234552694787,
+      "p_ref_better": 0.0014032666139656474
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.45503029805544,
+      "relative_improvement_pct": 92.239028387011,
+      "cohen_dz": -9.3186067756752,
+      "p_ref_better": 0.001908336194998766
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.870991536315069,
+      "relative_improvement_pct": 77.0845010918921,
+      "cohen_dz": -19.37740428447559,
+      "p_ref_better": 0.00044328160108939735
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3278037700135276,
+      "relative_improvement_pct": 4.564979420815423,
+      "cohen_dz": -18.493868957233325,
+      "p_ref_better": 0.00048658517582344374
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7793689032981443,
+      "relative_improvement_pct": 4.435810741721674,
+      "cohen_dz": -15.557296612951882,
+      "p_ref_better": 0.0006872020130063042
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.021196399169154462,
+      "relative_improvement_pct": 2.1675752795030117,
+      "cohen_dz": -4.514057238107957,
+      "p_ref_better": 0.007983889893127444
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.937281684773259,
+      "relative_improvement_pct": 5.673974815188944,
+      "cohen_dz": -22.731215982302796,
+      "p_ref_better": 0.0003222429389419354
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5474296414915127,
+      "relative_improvement_pct": 7.063404067004061,
+      "cohen_dz": -6.101929167450636,
+      "p_ref_better": 0.004417023547200281
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3707930279194027,
+      "relative_improvement_pct": 7.147107656689173,
+      "cohen_dz": -7.39027234708814,
+      "p_ref_better": 0.0030239461542309566
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3978362824595252,
+      "relative_improvement_pct": 28.260478708041774,
+      "cohen_dz": -2.234706903762521,
+      "p_ref_better": 0.03036544205548005
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.434881972632988,
+      "relative_improvement_pct": 29.99583584327519,
+      "cohen_dz": -9.419779326729769,
+      "p_ref_better": 0.0018677917802599226
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.46096065099095607,
+      "relative_improvement_pct": 29.106850456401673,
+      "cohen_dz": -2.0488886450600567,
+      "p_ref_better": 0.03552292271240238
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3863345517382948,
+      "relative_improvement_pct": 27.85059849047984,
+      "cohen_dz": -5.093348350495488,
+      "p_ref_better": 0.006303308608483853
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5210100816741756,
+      "relative_improvement_pct": 32.43502816264765,
+      "cohen_dz": -2.108494473850193,
+      "p_ref_better": 0.03373867317090591
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3880081765850277,
+      "relative_improvement_pct": 25.09991196973353,
+      "cohen_dz": -1.463953967192333,
+      "p_ref_better": 0.0633257669155571
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20797268767877863,
+      "relative_improvement_pct": 9.23394352461266,
+      "cohen_dz": -4.412570623910747,
+      "p_ref_better": 0.008346112573350717
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3064497286869954,
+      "relative_improvement_pct": 42.941241599390764,
+      "cohen_dz": -44.572792643661,
+      "p_ref_better": 8.386867420646381e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20540800229010614,
+      "relative_improvement_pct": 0.36863050290966276,
+      "cohen_dz": -0.16483021931848527,
+      "p_ref_better": 0.40105849094351503
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.027858485954909695,
+      "relative_improvement_pct": 4.250482865204553,
+      "cohen_dz": -2.338243713683778,
+      "p_ref_better": 0.027952054060738002
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2082653874209548,
+      "relative_improvement_pct": 9.095897587667334,
+      "cohen_dz": -2.090269680974993,
+      "p_ref_better": 0.034270191587740154
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.953039994659515,
+      "relative_improvement_pct": 58.605347461131764,
+      "cohen_dz": -10.828822215991591,
+      "p_ref_better": 0.0014152700609471242
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.447284246253477,
+      "relative_improvement_pct": 92.22884989952483,
+      "cohen_dz": -9.458478680109577,
+      "p_ref_better": 0.001852623580763731
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.871259258277153,
+      "relative_improvement_pct": 77.08572270872307,
+      "cohen_dz": -19.367238914576514,
+      "p_ref_better": 0.0004437464381797375
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3276749447159162,
+      "relative_improvement_pct": 4.563267271654463,
+      "cohen_dz": -17.22906269949209,
+      "p_ref_better": 0.0005605245910520995
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7845157240615752,
+      "relative_improvement_pct": 4.448070601894415,
+      "cohen_dz": -15.001730440408812,
+      "p_ref_better": 0.0007389285825610451
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.021200883926844678,
+      "relative_improvement_pct": 2.1680239545415136,
+      "cohen_dz": -4.513654521265813,
+      "p_ref_better": 0.007985280683221702
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9374523855306602,
+      "relative_improvement_pct": 5.674949534942323,
+      "cohen_dz": -22.699926169454457,
+      "p_ref_better": 0.00032313105561950086
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5486655487844512,
+      "relative_improvement_pct": 7.0686467222035825,
+      "cohen_dz": -6.14325484878686,
+      "p_ref_better": 0.004358568951766555
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "elastic_net",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.37082098268268,
+      "relative_improvement_pct": 7.147607976477069,
+      "cohen_dz": -7.495723322211208,
+      "p_ref_better": 0.002940205685038293
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39649564782429575,
+      "relative_improvement_pct": 28.192094184943027,
+      "cohen_dz": -2.3339073909955306,
+      "p_ref_better": 0.028047434015827148
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.43332756263505284,
+      "relative_improvement_pct": 29.920700392403386,
+      "cohen_dz": -8.51818141691065,
+      "p_ref_better": 0.002281260215444259
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.46561064265459207,
+      "relative_improvement_pct": 29.314396521900772,
+      "cohen_dz": -2.0529081555800506,
+      "p_ref_better": 0.03539836293447802
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38323853676655045,
+      "relative_improvement_pct": 27.6892082940855,
+      "cohen_dz": -5.263951816665718,
+      "p_ref_better": 0.005908447816302385
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.514597998709683,
+      "relative_improvement_pct": 32.16424231327144,
+      "cohen_dz": -2.0462493592389173,
+      "p_ref_better": 0.035605055682971454
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39873224862018386,
+      "relative_improvement_pct": 25.615937202806222,
+      "cohen_dz": -1.324903050651975,
+      "p_ref_better": 0.07433894356710037
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20412752921351807,
+      "relative_improvement_pct": 9.078718871231139,
+      "cohen_dz": -4.2268793719417905,
+      "p_ref_better": 0.009075242170900985
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.30233777581481824,
+      "relative_improvement_pct": 42.61057114867769,
+      "cohen_dz": -153.37193850902275,
+      "p_ref_better": 7.085128069707414e-06
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.23746081978339836,
+      "relative_improvement_pct": 0.42590832208145346,
+      "cohen_dz": -0.19846084089201396,
+      "p_ref_better": 0.38190648055006116
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02685273271630854,
+      "relative_improvement_pct": 4.10332762328155,
+      "cohen_dz": -2.122164130217789,
+      "p_ref_better": 0.03334780035089103
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22052951974825122,
+      "relative_improvement_pct": 9.580213533566468,
+      "cohen_dz": -2.603960924424678,
+      "p_ref_better": 0.022904137466167745
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.933455082518087,
+      "relative_improvement_pct": 58.525381996102475,
+      "cohen_dz": -10.946645437844598,
+      "p_ref_better": 0.0013850935574107365
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.451354731525981,
+      "relative_improvement_pct": 92.23420193564968,
+      "cohen_dz": -9.461190746630212,
+      "p_ref_better": 0.0018515675091580397
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.871323055376081,
+      "relative_improvement_pct": 77.0860137960306,
+      "cohen_dz": -19.370419744954585,
+      "p_ref_better": 0.0004436009081825019
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.32801517089738635,
+      "relative_improvement_pct": 4.56778890547451,
+      "cohen_dz": -18.584555207755248,
+      "p_ref_better": 0.00048185487028623466
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.79261235781883,
+      "relative_improvement_pct": 4.467350627654097,
+      "cohen_dz": -14.84912159964384,
+      "p_ref_better": 0.000754160485281046
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.021162869159360092,
+      "relative_improvement_pct": 2.164220658289275,
+      "cohen_dz": -4.366289375755899,
+      "p_ref_better": 0.00851946193648823
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9384405604161822,
+      "relative_improvement_pct": 5.680591724397098,
+      "cohen_dz": -22.678454306053062,
+      "p_ref_better": 0.00032374262905390604
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.54487108527582,
+      "relative_improvement_pct": 7.052548923041398,
+      "cohen_dz": -6.075639931501869,
+      "p_ref_better": 0.004454820638241914
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "adaptive_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.37021769534568943,
+      "relative_improvement_pct": 7.136809456532131,
+      "cohen_dz": -7.342810453924451,
+      "p_ref_better": 0.003062804772428515
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8401184741092456,
+      "relative_improvement_pct": 45.41107190222238,
+      "cohen_dz": -2.0488322670914445,
+      "p_ref_better": 0.035524674298199624
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.930358195559099,
+      "relative_improvement_pct": 47.82634190064218,
+      "cohen_dz": -6.491530865512831,
+      "p_ref_better": 0.003908755362956422
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8712373517366826,
+      "relative_improvement_pct": 43.69379873746407,
+      "cohen_dz": -3.0399755498934087,
+      "p_ref_better": 0.01711411639371675
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7795606463497725,
+      "relative_improvement_pct": 43.785851063571904,
+      "cohen_dz": -3.667796196830233,
+      "p_ref_better": 0.011946820062336879
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0212800316911521,
+      "relative_improvement_pct": 48.48026661997849,
+      "cohen_dz": -4.359840699568042,
+      "p_ref_better": 0.008544040195277082
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6939163001294041,
+      "relative_improvement_pct": 37.473281124515644,
+      "cohen_dz": -6.422080199583532,
+      "p_ref_better": 0.003992738393985375
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4983930656551016,
+      "relative_improvement_pct": 19.6010672116564,
+      "cohen_dz": -5.141331775696721,
+      "p_ref_better": 0.006188366665703619
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7509177375174865,
+      "relative_improvement_pct": 64.83954132259838,
+      "cohen_dz": -62.51379545350181,
+      "p_ref_better": 4.264238176999099e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2064170114521744,
+      "relative_improvement_pct": 0.37043458898959175,
+      "cohen_dz": -0.15937684522651502,
+      "p_ref_better": 0.40420982709165204
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1723924372271134,
+      "relative_improvement_pct": 21.550313386828428,
+      "cohen_dz": -4.471853349511421,
+      "p_ref_better": 0.008131625914006357
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6804202267768461,
+      "relative_improvement_pct": 24.636681516017024,
+      "cohen_dz": -6.183563868937606,
+      "p_ref_better": 0.004302658434744179
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -6.494596570709199,
+      "relative_improvement_pct": 60.700562546865356,
+      "cohen_dz": -10.261357356876658,
+      "p_ref_better": 0.001575370900932677
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.9021203446621415,
+      "relative_improvement_pct": 92.78450797640537,
+      "cohen_dz": -12.524217990749142,
+      "p_ref_better": 0.0010591703869701216
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.722589032090429,
+      "relative_improvement_pct": 80.40710015497228,
+      "cohen_dz": -10.594815386216778,
+      "p_ref_better": 0.0014781983525253373
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5450051796081059,
+      "relative_improvement_pct": 7.366886827913999,
+      "cohen_dz": -7.285629462124579,
+      "p_ref_better": 0.0031106205767438013
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.8811055819466937,
+      "relative_improvement_pct": 6.990351423451038,
+      "cohen_dz": -23.43773304372493,
+      "p_ref_better": 0.0003031254956280507
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09846044750281006,
+      "relative_improvement_pct": 9.331423209558503,
+      "cohen_dz": -12.04672099490567,
+      "p_ref_better": 0.0011445055256941118
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.840211103006114,
+      "relative_improvement_pct": 10.562637364457082,
+      "cohen_dz": -55.13820084555825,
+      "p_ref_better": 5.4811558382700206e-05
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.3026802322431954,
+      "relative_improvement_pct": 10.160547438415032,
+      "cohen_dz": -9.284094976295625,
+      "p_ref_better": 0.001922468421147222
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5703138666090682,
+      "relative_improvement_pct": 10.58580152316757,
+      "cohen_dz": -59.431072240486635,
+      "p_ref_better": 4.71802398479297e-05
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7744702483739068,
+      "relative_improvement_pct": 43.40272019464037,
+      "cohen_dz": -2.063753263901966,
+      "p_ref_better": 0.035065418281469286
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.859444396567194,
+      "relative_improvement_pct": 45.85243502588055,
+      "cohen_dz": -7.487984671503313,
+      "p_ref_better": 0.0029462324506553377
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7587370101418932,
+      "relative_improvement_pct": 40.327017456601865,
+      "cohen_dz": -3.186278882921745,
+      "p_ref_better": 0.0156498588109276
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7262050759753965,
+      "relative_improvement_pct": 42.049156614352626,
+      "cohen_dz": -3.6688117980559776,
+      "p_ref_better": 0.011940441747359958
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.939397806926535,
+      "relative_improvement_pct": 46.396730303410095,
+      "cohen_dz": -3.9987646962967713,
+      "p_ref_better": 0.010108105863177792
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5047746100508279,
+      "relative_improvement_pct": 30.360169889023332,
+      "cohen_dz": -2.498803417218036,
+      "p_ref_better": 0.024728753188631256
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4531647678477356,
+      "relative_improvement_pct": 18.145062258713274,
+      "cohen_dz": -5.284560684053475,
+      "p_ref_better": 0.005863259687805038
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7459426628537081,
+      "relative_improvement_pct": 64.68784628281881,
+      "cohen_dz": -62.44517276735894,
+      "p_ref_better": 4.27361429735117e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -11.196910710204422,
+      "relative_improvement_pct": 16.78359447761283,
+      "cohen_dz": -4.931244702536819,
+      "p_ref_better": 0.006716084313396507
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14738211576353136,
+      "relative_improvement_pct": 19.01844716668872,
+      "cohen_dz": -4.056853995429582,
+      "p_ref_better": 0.009829124663653968
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.1063164777959817,
+      "relative_improvement_pct": 34.705638600743654,
+      "cohen_dz": -10.699327473795309,
+      "p_ref_better": 0.0014495858706315894
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -10.502952123006905,
+      "relative_improvement_pct": 71.41097362867268,
+      "cohen_dz": -16.602668714516838,
+      "p_ref_better": 0.0006035399865041006
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -7.615836294725281,
+      "relative_improvement_pct": 94.31584882428218,
+      "cohen_dz": -15.692202916485948,
+      "p_ref_better": 0.0006754608433848201
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.676521994848261,
+      "relative_improvement_pct": 83.14469252006518,
+      "cohen_dz": -13.149025915809593,
+      "p_ref_better": 0.0009611869507606842
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5386851960654827,
+      "relative_improvement_pct": 7.287684719578118,
+      "cohen_dz": -7.219332005507051,
+      "p_ref_better": 0.003167470332080156
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.9021024006057488,
+      "relative_improvement_pct": 7.037710164146105,
+      "cohen_dz": -23.40319296878337,
+      "p_ref_better": 0.00030402008716095993
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09557826986155445,
+      "relative_improvement_pct": 9.08308042944499,
+      "cohen_dz": -11.705928846027097,
+      "p_ref_better": 0.001211869425977194
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.813018789627624,
+      "relative_improvement_pct": 10.422824141885451,
+      "cohen_dz": -57.18591167187359,
+      "p_ref_better": 5.09570474645879e-05
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.5693415614657127,
+      "relative_improvement_pct": 11.20534069290737,
+      "cohen_dz": -10.466889252081515,
+      "p_ref_better": 0.0015143871924445064
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "sparse_group_lasso",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5634356754917773,
+      "relative_improvement_pct": 10.471501753694257,
+      "cohen_dz": -57.19120802674937,
+      "p_ref_better": 5.094761129870252e-05
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39777458867196785,
+      "relative_improvement_pct": 28.25733462457198,
+      "cohen_dz": -2.3069852538831546,
+      "p_ref_better": 0.02865034769888357
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.44998737819064655,
+      "relative_improvement_pct": 30.717681529766317,
+      "cohen_dz": -8.687622720597089,
+      "p_ref_better": 0.0021937207554157787
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5021028926728195,
+      "relative_improvement_pct": 30.90193616661528,
+      "cohen_dz": -2.0473717492038075,
+      "p_ref_better": 0.0355700940974439
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39679540427351845,
+      "relative_improvement_pct": 28.390616194499067,
+      "cohen_dz": -5.709496676786062,
+      "p_ref_better": 0.005035625725072244
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6040421934171237,
+      "relative_improvement_pct": 35.75586633618785,
+      "cohen_dz": -2.127071279179297,
+      "p_ref_better": 0.03320908315222267
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.40374879030968813,
+      "relative_improvement_pct": 25.854892034088017,
+      "cohen_dz": -1.4372917067233102,
+      "p_ref_better": 0.06525269789526333
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.21268226049806435,
+      "relative_improvement_pct": 9.42334297477301,
+      "cohen_dz": -4.008372014084163,
+      "p_ref_better": 0.010061160405302182
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3012857661332295,
+      "relative_improvement_pct": 42.52535518210559,
+      "cohen_dz": -122.63070354304661,
+      "p_ref_better": 1.1082452296114034e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04184814266036104,
+      "relative_improvement_pct": 0.07532285122485531,
+      "cohen_dz": -0.03230197922568937,
+      "p_ref_better": 0.4802346199192554
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.027571461008983517,
+      "relative_improvement_pct": 4.208533322916205,
+      "cohen_dz": -1.9770805557067153,
+      "p_ref_better": 0.03785908918714817
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22206195637122997,
+      "relative_improvement_pct": 9.640367661494945,
+      "cohen_dz": -3.556667280383808,
+      "p_ref_better": 0.012676447649025535
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -6.069504337412089,
+      "relative_improvement_pct": 59.074576207370825,
+      "cohen_dz": -11.706738083876745,
+      "p_ref_better": 0.0012117024973600015
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.434008712849422,
+      "relative_improvement_pct": 92.21134332021153,
+      "cohen_dz": -9.235156526736965,
+      "p_ref_better": 0.0019427783775243144
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.8707123364191407,
+      "relative_improvement_pct": 77.0832269624251,
+      "cohen_dz": -19.410923252484547,
+      "p_ref_better": 0.0004417540236054835
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.32843667210555044,
+      "relative_improvement_pct": 4.573390096883992,
+      "cohen_dz": -19.209756868171215,
+      "p_ref_better": 0.00045104206681528873
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7739241405054689,
+      "relative_improvement_pct": 4.422837750994827,
+      "cohen_dz": -16.784579660202787,
+      "p_ref_better": 0.0005905516128615325
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.021367687800024033,
+      "relative_improvement_pct": 2.1847088308292615,
+      "cohen_dz": -4.993108735308599,
+      "p_ref_better": 0.006553929815818709
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9365797776933965,
+      "relative_improvement_pct": 5.669966638257679,
+      "cohen_dz": -22.948876663598423,
+      "p_ref_better": 0.0003161650120432597
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5511083531405312,
+      "relative_improvement_pct": 7.0790072329764335,
+      "cohen_dz": -6.1537675522177775,
+      "p_ref_better": 0.004343883206768524
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "pls",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.370523059195099,
+      "relative_improvement_pct": 7.142275619643323,
+      "cohen_dz": -7.2684625081202245,
+      "p_ref_better": 0.003125193875304982
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5289881112892075,
+      "relative_improvement_pct": 34.37443761230421,
+      "cohen_dz": -2.4410761971625483,
+      "p_ref_better": 0.025822037119158224
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5796519504945756,
+      "relative_improvement_pct": 36.351437515408236,
+      "cohen_dz": -8.032459497964801,
+      "p_ref_better": 0.00256331474826709
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6074025356969323,
+      "relative_improvement_pct": 35.10741035971258,
+      "cohen_dz": -3.870583681278643,
+      "p_ref_better": 0.010766855946694943
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4601242211420997,
+      "relative_improvement_pct": 31.49470201113276,
+      "cohen_dz": -3.605356612797055,
+      "p_ref_better": 0.012348869203637633
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8090549374199263,
+      "relative_improvement_pct": 42.70852475353037,
+      "cohen_dz": -3.5841139469724856,
+      "p_ref_better": 0.01249022819158087
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4627902309270778,
+      "relative_improvement_pct": 28.556073464406207,
+      "cohen_dz": -1.994826385245246,
+      "p_ref_better": 0.037261586266260784
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2802780738153685,
+      "relative_improvement_pct": 12.05720954552766,
+      "cohen_dz": -11.952000193058888,
+      "p_ref_better": 0.0011626545755890204
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4337487975326857,
+      "relative_improvement_pct": 51.57854910494023,
+      "cohen_dz": -212.86451853927875,
+      "p_ref_better": 3.678217477651099e-06
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.19700192226891744,
+      "relative_improvement_pct": 0.35359807771185997,
+      "cohen_dz": -0.209155407377166,
+      "p_ref_better": 0.37592515024179973
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04047846456133638,
+      "relative_improvement_pct": 6.059293900204378,
+      "cohen_dz": -5.350614223769962,
+      "p_ref_better": 0.005721848996429884
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2713843463059882,
+      "relative_improvement_pct": 11.534615999575564,
+      "cohen_dz": -2.399032749850916,
+      "p_ref_better": 0.026663285678396126
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -8.101594120748505,
+      "relative_improvement_pct": 65.8323726100093,
+      "cohen_dz": -16.39629385692921,
+      "p_ref_better": 0.0006188003574585547
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.697075221101518,
+      "relative_improvement_pct": 92.54417546051667,
+      "cohen_dz": -11.008336989895485,
+      "p_ref_better": 0.0013696762721412293
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.8707127277742805,
+      "relative_improvement_pct": 77.08322874847448,
+      "cohen_dz": -19.410890892447327,
+      "p_ref_better": 0.0004417554945579799
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.32808093961969725,
+      "relative_improvement_pct": 4.568662927764269,
+      "cohen_dz": -18.902000473098365,
+      "p_ref_better": 0.0004658283973834557
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.773286721795775,
+      "relative_improvement_pct": 4.421318771872337,
+      "cohen_dz": -16.77203606276797,
+      "p_ref_better": 0.0005914337083433955
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.021339617288725982,
+      "relative_improvement_pct": 2.1819014225626963,
+      "cohen_dz": -4.929750614738957,
+      "p_ref_better": 0.006720074178345876
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9371107461144105,
+      "relative_improvement_pct": 5.6729987168054645,
+      "cohen_dz": -22.723265118909186,
+      "p_ref_better": 0.00032246826565588934
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5474148744982041,
+      "relative_improvement_pct": 7.063341422601538,
+      "cohen_dz": -6.093040352015028,
+      "p_ref_better": 0.004429749588330785
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "pcr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3701977701850021,
+      "relative_improvement_pct": 7.136452763988929,
+      "cohen_dz": -7.314495462676294,
+      "p_ref_better": 0.0030863438581553004
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5076669912352637,
+      "relative_improvement_pct": 33.4524355961533,
+      "cohen_dz": -2.0610576186137437,
+      "p_ref_better": 0.03514775051339206
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5457956224506809,
+      "relative_improvement_pct": 34.970725673017355,
+      "cohen_dz": -6.914812038980106,
+      "p_ref_better": 0.003449652254131194
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5665417873017689,
+      "relative_improvement_pct": 33.53775791862884,
+      "cohen_dz": -2.6683622956586737,
+      "p_ref_better": 0.02188252185964179
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.45932395901219375,
+      "relative_improvement_pct": 31.45715660638901,
+      "cohen_dz": -3.116468457538188,
+      "p_ref_better": 0.016324489456697098
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6937517365305407,
+      "relative_improvement_pct": 38.9953912210193,
+      "cohen_dz": -3.301017048681601,
+      "p_ref_better": 0.014627274320998992
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.43573489720937153,
+      "relative_improvement_pct": 27.343120544478282,
+      "cohen_dz": -2.2463425105758543,
+      "p_ref_better": 0.03007942551184807
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2560762962590714,
+      "relative_improvement_pct": 11.131977931529773,
+      "cohen_dz": -10.426561225368076,
+      "p_ref_better": 0.0015260709097157936
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39675791188883514,
+      "relative_improvement_pct": 49.35062894272955,
+      "cohen_dz": -1161.088070567112,
+      "p_ref_better": 1.236284039662867e-07
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -6.660204936300818,
+      "relative_improvement_pct": 10.71173426597994,
+      "cohen_dz": -2.51864897445734,
+      "p_ref_better": 0.02436850316785911
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.038738248058607073,
+      "relative_improvement_pct": 5.813942869323916,
+      "cohen_dz": -6.103889705076715,
+      "p_ref_better": 0.004414224011697907
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5868288243723496,
+      "relative_improvement_pct": 21.993218060043368,
+      "cohen_dz": -6.53170778822862,
+      "p_ref_better": 0.003861371161700102
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -6.852323487462306,
+      "relative_improvement_pct": 61.972001816571066,
+      "cohen_dz": -14.804828419480538,
+      "p_ref_better": 0.0007586695591038995
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -6.162601953371972,
+      "relative_improvement_pct": 93.06835276591858,
+      "cohen_dz": -10.04448418138881,
+      "p_ref_better": 0.0016437950980526968
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.9735971329008564,
+      "relative_improvement_pct": 77.54334084909426,
+      "cohen_dz": -25.702021055767965,
+      "p_ref_better": 0.00025210742483532605
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3754438404608133,
+      "relative_improvement_pct": 5.193954310783206,
+      "cohen_dz": -5.799063265314324,
+      "p_ref_better": 0.004883530220738443
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7973620268693982,
+      "relative_improvement_pct": 4.478657107768612,
+      "cohen_dz": -14.749304037409543,
+      "p_ref_better": 0.0007643792818208593
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.022012902518614652,
+      "relative_improvement_pct": 2.249194119294879,
+      "cohen_dz": -6.915198028318742,
+      "p_ref_better": 0.0034492711383682447
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0562587716435565,
+      "relative_improvement_pct": 6.348495639757683,
+      "cohen_dz": -10.268848043328305,
+      "p_ref_better": 0.0015730842385783528
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.7763373125233624,
+      "relative_improvement_pct": 8.024431898769283,
+      "cohen_dz": -11.734122931891475,
+      "p_ref_better": 0.0012060738287779649
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "ers",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38944849550051125,
+      "relative_improvement_pct": 7.479798977227612,
+      "cohen_dz": -7.258793423685599,
+      "p_ref_better": 0.0031334471025370758
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.33650982640117316,
+      "relative_improvement_pct": 24.99290541498161,
+      "cohen_dz": -3.406381183723504,
+      "p_ref_better": 0.01377284664445783
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4953256897981611,
+      "relative_improvement_pct": 32.79756244629121,
+      "cohen_dz": -8.483447686042085,
+      "p_ref_better": 0.0022998498055279096
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6090541590550578,
+      "relative_improvement_pct": 35.16929942534355,
+      "cohen_dz": -13.24453127158189,
+      "p_ref_better": 0.0009474140634931844
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3709573403794184,
+      "relative_improvement_pct": 27.041833249509097,
+      "cohen_dz": -12.705404853003277,
+      "p_ref_better": 0.0010292694966850696
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.647724449521931,
+      "relative_improvement_pct": 37.375182181024165,
+      "cohen_dz": -18.25930349482661,
+      "p_ref_better": 0.0004991483318276794
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5462667663131084,
+      "relative_improvement_pct": 32.05577702876549,
+      "cohen_dz": -4.573410916043636,
+      "p_ref_better": 0.007782786742503423
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3459777464539096,
+      "relative_improvement_pct": 14.474433284736563,
+      "cohen_dz": -3.2299802170261898,
+      "p_ref_better": 0.015248284270704052
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2602461766354218,
+      "relative_improvement_pct": 38.99137957316917,
+      "cohen_dz": -22.5817218130593,
+      "p_ref_better": 0.00032651945635414755
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -10.78147281588055,
+      "relative_improvement_pct": 16.26214202023276,
+      "cohen_dz": -2.4862325819004316,
+      "p_ref_better": 0.02496098927020319
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.06256858733616137,
+      "relative_improvement_pct": 9.06621066471966,
+      "cohen_dz": -3.141911369303937,
+      "p_ref_better": 0.01607373188034311
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2676364203460045,
+      "relative_improvement_pct": 11.393467882271306,
+      "cohen_dz": -7.226076793622766,
+      "p_ref_better": 0.0031616160255931317
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.5539867531613702,
+      "relative_improvement_pct": 45.80593405315077,
+      "cohen_dz": -7.8865901109837,
+      "p_ref_better": 0.002658251308398383
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.9848587921136561,
+      "relative_improvement_pct": 68.21089384110898,
+      "cohen_dz": -6.575441560874778,
+      "p_ref_better": 0.0038107611820548675
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.8193140570620545,
+      "relative_improvement_pct": 71.01415621655616,
+      "cohen_dz": -14.860892929619563,
+      "p_ref_better": 0.0007529689121134771
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.30777308013383475,
+      "relative_improvement_pct": 4.298022182809601,
+      "cohen_dz": -31.772101266606104,
+      "p_ref_better": 0.00016502199289793887
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3946856232569544,
+      "relative_improvement_pct": 3.5104940316664437,
+      "cohen_dz": -4.53824102354002,
+      "p_ref_better": 0.007901026959277425
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.05351282055004943,
+      "relative_improvement_pct": 5.297241284415461,
+      "cohen_dz": -11.118204950212563,
+      "p_ref_better": 0.0013428486816805456
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7393768298973212,
+      "relative_improvement_pct": 4.530202120485878,
+      "cohen_dz": -9.849077641238942,
+      "p_ref_better": 0.0017093307939675564
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0150822057095266,
+      "relative_improvement_pct": 4.748843426116393,
+      "cohen_dz": -3.0068175911587964,
+      "p_ref_better": 0.01747398596086374
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "decision_tree",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20632246296682588,
+      "relative_improvement_pct": 4.107109223960418,
+      "cohen_dz": -5.504964623289126,
+      "p_ref_better": 0.005410600371775307
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1466283601349867,
+      "relative_improvement_pct": 12.678192611977574,
+      "cohen_dz": -1.372313493147097,
+      "p_ref_better": 0.07030447829939526
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22623139851322782,
+      "relative_improvement_pct": 18.227456668433735,
+      "cohen_dz": -5.275366541688658,
+      "p_ref_better": 0.005883355370766235
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.310798307902668,
+      "relative_improvement_pct": 21.68074817356312,
+      "cohen_dz": -2.601639963228071,
+      "p_ref_better": 0.022942250987495937
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15436434369514176,
+      "relative_improvement_pct": 13.362591511214475,
+      "cohen_dz": -8.62822308012999,
+      "p_ref_better": 0.0022238274681664217
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.35202290007601916,
+      "relative_improvement_pct": 24.49141172717666,
+      "cohen_dz": -9.3013336580506,
+      "p_ref_better": 0.0019153898453811691
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1879139206867373,
+      "relative_improvement_pct": 13.963400189381986,
+      "cohen_dz": -5.192685905358722,
+      "p_ref_better": 0.006068778106645536
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09341616864323354,
+      "relative_improvement_pct": 4.369925067087821,
+      "cohen_dz": -1.7140010684521876,
+      "p_ref_better": 0.04860098593906162
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08721107752866526,
+      "relative_improvement_pct": 17.639412867955077,
+      "cohen_dz": -13.002725545469819,
+      "p_ref_better": 0.0009828741590391114
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.5409762854499625,
+      "relative_improvement_pct": 5.995812304858194,
+      "cohen_dz": -2.143467028453489,
+      "p_ref_better": 0.03275161572123798
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.03415347460398547,
+      "relative_improvement_pct": -5.755485498317996,
+      "cohen_dz": 3.803572679245329,
+      "p_ref_better": 0.9888631167114145
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.10068981550272123,
+      "relative_improvement_pct": 4.614380770964088,
+      "cohen_dz": -5.831147501043832,
+      "p_ref_better": 0.0048307117427270115
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5850857208257498,
+      "relative_improvement_pct": 27.376784208344752,
+      "cohen_dz": -6.398290563833806,
+      "p_ref_better": 0.004022126611951087
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7519329865364788,
+      "relative_improvement_pct": 62.096109089669206,
+      "cohen_dz": -22.82969719247834,
+      "p_ref_better": 0.0003194714537678459
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3777949133895373,
+      "relative_improvement_pct": 54.4894365221663,
+      "cohen_dz": -202.8088486551599,
+      "p_ref_better": 4.052002187722572e-06
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11096496501206203,
+      "relative_improvement_pct": 1.593408676873139,
+      "cohen_dz": -1.7860849428883052,
+      "p_ref_better": 0.04526282064651404
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.485296798202107,
+      "relative_improvement_pct": 1.2501317436165031,
+      "cohen_dz": -4.578609687071016,
+      "p_ref_better": 0.007765532259561344
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.012410019309736434,
+      "relative_improvement_pct": 1.2805730722903659,
+      "cohen_dz": -2.886822004372396,
+      "p_ref_better": 0.01887390337874067
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22155081490078743,
+      "relative_improvement_pct": 1.4019337413602808,
+      "cohen_dz": -1.9106421370480644,
+      "p_ref_better": 0.040222977546285205
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.27895472749427697,
+      "relative_improvement_pct": 1.3515753373275876,
+      "cohen_dz": -1.130926253573181,
+      "p_ref_better": 0.0946121582438703
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "random_forest",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0777071028407234,
+      "relative_improvement_pct": 1.587502071868944,
+      "cohen_dz": -5.522113073159432,
+      "p_ref_better": 0.005377587578146894
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1184876340403415,
+      "relative_improvement_pct": 10.500506689936447,
+      "cohen_dz": -1.2521615062773355,
+      "p_ref_better": 0.08117473205354989
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12352256798175909,
+      "relative_improvement_pct": 10.850080400066977,
+      "cohen_dz": -13.366929622319125,
+      "p_ref_better": 0.0009301910983445862
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2423621940761204,
+      "relative_improvement_pct": 17.754354200558605,
+      "cohen_dz": -6.535593018106225,
+      "p_ref_better": 0.003856834536164295
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11959096497619977,
+      "relative_improvement_pct": 10.673721337487367,
+      "cohen_dz": -8.664078689454582,
+      "p_ref_better": 0.0022055806419981993
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2443782600058467,
+      "relative_improvement_pct": 18.378625368426874,
+      "cohen_dz": -2.432333961143746,
+      "p_ref_better": 0.025993738311003444
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1660822233470697,
+      "relative_improvement_pct": 12.544649393131587,
+      "cohen_dz": -2.887036805308056,
+      "p_ref_better": 0.018871251969643416
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11796122078087645,
+      "relative_improvement_pct": 5.455481121514503,
+      "cohen_dz": -2.9709394238661058,
+      "p_ref_better": 0.017876077161666906
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.03903233791970299,
+      "relative_improvement_pct": 8.747103448871577,
+      "cohen_dz": -26.655278658568115,
+      "p_ref_better": 0.00023441036037816757
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -7.0051667555303085,
+      "relative_improvement_pct": 11.204380050290123,
+      "cohen_dz": -4.133295052706428,
+      "p_ref_better": 0.009479104429813782
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.03718124433014095,
+      "relative_improvement_pct": -6.29785393743783,
+      "cohen_dz": 2.3875598383344654,
+      "p_ref_better": 0.9731002078962709
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1289297367063904,
+      "relative_improvement_pct": 5.833061144983376,
+      "cohen_dz": -2.536928652354424,
+      "p_ref_better": 0.024043428491022336
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.044104072367351886,
+      "relative_improvement_pct": 1.0380094743180248,
+      "cohen_dz": -0.09500428452113041,
+      "p_ref_better": 0.4422118684240306
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11370572008154023,
+      "relative_improvement_pct": 19.854645039839404,
+      "cohen_dz": -1.3838419376967448,
+      "p_ref_better": 0.06936943488297513
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6577077319960253,
+      "relative_improvement_pct": 36.36824670536249,
+      "cohen_dz": -6.409223126645164,
+      "p_ref_better": 0.00400858122099939
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1787827664784111,
+      "relative_improvement_pct": 2.5424832646694884,
+      "cohen_dz": -1.3022707222166625,
+      "p_ref_better": 0.07637808931305402
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0010819393279793,
+      "relative_improvement_pct": 2.5449874217794144,
+      "cohen_dz": -6.270905297698258,
+      "p_ref_better": 0.0041851280196972835
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04230552201371033,
+      "relative_improvement_pct": 4.234810797514134,
+      "cohen_dz": -2.6196073231727466,
+      "p_ref_better": 0.022649604829565323
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.29046726243504634,
+      "relative_improvement_pct": 1.8300439810731075,
+      "cohen_dz": -8.855651724031771,
+      "p_ref_better": 0.002111783953323657
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4714511812142632,
+      "relative_improvement_pct": 2.2631403469050535,
+      "cohen_dz": -2.513370285440855,
+      "p_ref_better": 0.02446357250409508
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "xgboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11549223036338614,
+      "relative_improvement_pct": 2.3413524916105617,
+      "cohen_dz": -3.6530228659221775,
+      "p_ref_better": 0.012040175255236246
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08207514653818755,
+      "relative_improvement_pct": 7.516130480477656,
+      "cohen_dz": -0.9652726307372622,
+      "p_ref_better": 0.11825370823497541
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07381095634756123,
+      "relative_improvement_pct": 6.779504132101562,
+      "cohen_dz": -6.304937641924343,
+      "p_ref_better": 0.0041406277396470875
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.18205238696191164,
+      "relative_improvement_pct": 13.952767947882187,
+      "cohen_dz": -2.424877477786219,
+      "p_ref_better": 0.026141507165877608
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09073572729189028,
+      "relative_improvement_pct": 8.31241306223694,
+      "cohen_dz": -76.67409383036126,
+      "p_ref_better": 2.8347483484384945e-05
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20235246010890262,
+      "relative_improvement_pct": 15.714723888769349,
+      "cohen_dz": -2.205773924293476,
+      "p_ref_better": 0.031094005494126265
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.10417310786457053,
+      "relative_improvement_pct": 8.254475821825007,
+      "cohen_dz": -0.9864977745549757,
+      "p_ref_better": 0.11481907037342859
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08210885276392614,
+      "relative_improvement_pct": 3.861403659469534,
+      "cohen_dz": -1.57564410735076,
+      "p_ref_better": 0.0560647120287519
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.05411618729900273,
+      "relative_improvement_pct": 11.730842685612924,
+      "cohen_dz": -42.3278170670344,
+      "p_ref_better": 9.299847502543985e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.670187791955449,
+      "relative_improvement_pct": 6.201034462665422,
+      "cohen_dz": -15.35235720377028,
+      "p_ref_better": 0.0007056323810220279
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.02707014963414837,
+      "relative_improvement_pct": -4.508004914982579,
+      "cohen_dz": 1.9555272597433448,
+      "p_ref_better": 0.9613964712001487
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.10498589321358558,
+      "relative_improvement_pct": 4.801806289315369,
+      "cohen_dz": -10.608845554093707,
+      "p_ref_better": 0.001474308376138432
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09838668091175196,
+      "relative_improvement_pct": 2.286365614498366,
+      "cohen_dz": -0.43540369685173885,
+      "p_ref_better": 0.26473160603631096
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08797936084000281,
+      "relative_improvement_pct": 16.085024671900765,
+      "cohen_dz": -1.1932763324439923,
+      "p_ref_better": 0.08735351752747779
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5834476312205216,
+      "relative_improvement_pct": 33.643485043216735,
+      "cohen_dz": -6.359849731698538,
+      "p_ref_better": 0.004070301519718329
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08674991433770292,
+      "relative_improvement_pct": 1.2500376730869356,
+      "cohen_dz": -1.0014106063982429,
+      "p_ref_better": 0.11248341234907873
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.37602039504360363,
+      "relative_improvement_pct": 0.9713684890632485,
+      "cohen_dz": -2.365470775683816,
+      "p_ref_better": 0.02736384021032862
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.015479635727832952,
+      "relative_improvement_pct": 1.5922790929954294,
+      "cohen_dz": -1.0305894588107716,
+      "p_ref_better": 0.10809060707178232
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08300271017787193,
+      "relative_improvement_pct": 0.5298716580339753,
+      "cohen_dz": -2.820919784998824,
+      "p_ref_better": 0.019713981605415157
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11718934729151205,
+      "relative_improvement_pct": 0.572284488429985,
+      "cohen_dz": -0.6071364766733824,
+      "p_ref_better": 0.20164925178862086
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "catboost",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.030352866061824635,
+      "relative_improvement_pct": 0.6261453643217192,
+      "cohen_dz": -15.599694476074745,
+      "p_ref_better": 0.0006834792900633048
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1280871724139662,
+      "relative_improvement_pct": 11.255475731190687,
+      "cohen_dz": -1.2988223255615658,
+      "p_ref_better": 0.07669552567721664
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12847306949341605,
+      "relative_improvement_pct": 11.2360671336973,
+      "cohen_dz": -58.03170224278566,
+      "p_ref_better": 4.9482730442287085e-05
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22214139396330487,
+      "relative_improvement_pct": 16.517744888182516,
+      "cohen_dz": -4.085874524398315,
+      "p_ref_better": 0.009694014738848403
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12983937992295935,
+      "relative_improvement_pct": 11.483374543962448,
+      "cohen_dz": -7.344736009943303,
+      "p_ref_better": 0.003061213759420319
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.24381115508291304,
+      "relative_improvement_pct": 18.343799412760692,
+      "cohen_dz": -5.774431879371504,
+      "p_ref_better": 0.004924666583919609
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15132616863508686,
+      "relative_improvement_pct": 11.558915489585031,
+      "cohen_dz": -1.7985673142804646,
+      "p_ref_better": 0.044718209789800976
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11485789520622891,
+      "relative_improvement_pct": 5.319593075088522,
+      "cohen_dz": -4.489840985140572,
+      "p_ref_better": 0.008068166412171564
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.029395559376721208,
+      "relative_improvement_pct": 6.73291557344068,
+      "cohen_dz": -12.49208711067335,
+      "p_ref_better": 0.001064608563641792
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -7.716125582825055,
+      "relative_improvement_pct": 12.202757312078637,
+      "cohen_dz": -24.42544428888949,
+      "p_ref_better": 0.00027912582423797954
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.03251551075931136,
+      "relative_improvement_pct": -5.464375469532739,
+      "cohen_dz": 1.2086369913753727,
+      "p_ref_better": 0.9143183415560711
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15946442511796466,
+      "relative_improvement_pct": 7.11620945488253,
+      "cohen_dz": -6.705187425393542,
+      "p_ref_better": 0.0036663134085885766
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02276195509369498,
+      "relative_improvement_pct": 0.5384174546232735,
+      "cohen_dz": -0.11276430106343996,
+      "p_ref_better": 0.4315955313970937
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2817634876286723,
+      "relative_improvement_pct": 38.03767032215959,
+      "cohen_dz": -1.9639890356925802,
+      "p_ref_better": 0.038308770743739964
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.39129214820908237,
+      "relative_improvement_pct": 25.374779970420473,
+      "cohen_dz": -3.4918295186060893,
+      "p_ref_better": 0.01313302277415273
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20784797238596622,
+      "relative_improvement_pct": 2.9436545023213365,
+      "cohen_dz": -1.8619719740459866,
+      "p_ref_better": 0.04209162261046975
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.109986128043026,
+      "relative_improvement_pct": 2.8140566620972005,
+      "cohen_dz": -1.9113984598060714,
+      "p_ref_better": 0.0401948869069154
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04503436181943573,
+      "relative_improvement_pct": 4.495689106263797,
+      "cohen_dz": -3.1586676269333664,
+      "p_ref_better": 0.015911679205120755
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3571465038119559,
+      "relative_improvement_pct": 2.2407328412719663,
+      "cohen_dz": -7.747860060045845,
+      "p_ref_better": 0.0027535067481659226
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5534954539523108,
+      "relative_improvement_pct": 2.646559965506902,
+      "cohen_dz": -1.8731442009033612,
+      "p_ref_better": 0.04165182284940809
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "lightgbm",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14343929863943247,
+      "relative_improvement_pct": 2.8915357552789884,
+      "cohen_dz": -6.824349072539817,
+      "p_ref_better": 0.003540739361439743
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09936788781429402,
+      "relative_improvement_pct": 8.957876845427295,
+      "cohen_dz": -1.0683467384574783,
+      "p_ref_better": 0.10273596801050017
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1378422246583216,
+      "relative_improvement_pct": 11.957498515162735,
+      "cohen_dz": -6.337990895158865,
+      "p_ref_better": 0.004098080901615061
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1704151283883407,
+      "relative_improvement_pct": 13.178408825423135,
+      "cohen_dz": -3.3194757598833755,
+      "p_ref_better": 0.01447202477938334
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.10023298487491394,
+      "relative_improvement_pct": 9.103265196995359,
+      "cohen_dz": -22.0634614097415,
+      "p_ref_better": 0.00034202327438487994
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22622964284198557,
+      "relative_improvement_pct": 17.249177169353082,
+      "cohen_dz": -2.912634240967045,
+      "p_ref_better": 0.018559170248907055
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.13161112949046005,
+      "relative_improvement_pct": 10.20670404031575,
+      "cohen_dz": -1.3754723660072166,
+      "p_ref_better": 0.07004653945133264
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04932064587724009,
+      "relative_improvement_pct": 2.3557694496857513,
+      "cohen_dz": -1.493837274950389,
+      "p_ref_better": 0.061259338022178374
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.13692003374909267,
+      "relative_improvement_pct": 25.163606555407505,
+      "cohen_dz": -27.729526888783344,
+      "p_ref_better": 0.00021661151456434598
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.1837179467070555,
+      "relative_improvement_pct": 3.784591262372682,
+      "cohen_dz": -3.4111904725214943,
+      "p_ref_better": 0.013735623044732598
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.012463546961644903,
+      "relative_improvement_pct": -2.026272460195034,
+      "cohen_dz": 1.1058001950829552,
+      "p_ref_better": 0.9022330300680005
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11811955684431992,
+      "relative_improvement_pct": 5.370249746058472,
+      "cohen_dz": -5.417871886683924,
+      "p_ref_better": 0.00558302402401636
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3002469009815503,
+      "relative_improvement_pct": 23.61916052859962,
+      "cohen_dz": -3.3664736373094586,
+      "p_ref_better": 0.014087566694631978
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6675190515023283,
+      "relative_improvement_pct": 59.25580289518525,
+      "cohen_dz": -11.171897445292487,
+      "p_ref_better": 0.0013300234841083982
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.1899073218757508,
+      "relative_improvement_pct": 65.55300499602006,
+      "cohen_dz": -17.928800640238347,
+      "p_ref_better": 0.0005176919043252404
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07831728942371512,
+      "relative_improvement_pct": 1.1298992832685013,
+      "cohen_dz": -1.361712808775343,
+      "p_ref_better": 0.07117976742718192
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22703199488652595,
+      "relative_improvement_pct": 0.5887547328169243,
+      "cohen_dz": -2.7482834564901686,
+      "p_ref_better": 0.020705121674589072
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.003848566396460732,
+      "relative_improvement_pct": 0.40066803075502033,
+      "cohen_dz": -2.037641192146147,
+      "p_ref_better": 0.035874851270125775
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15354665843901097,
+      "relative_improvement_pct": 0.9758147678129057,
+      "cohen_dz": -4.356879889226968,
+      "p_ref_better": 0.008555360258334149
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22370172692115156,
+      "relative_improvement_pct": 1.0867760831088564,
+      "cohen_dz": -1.4381427634785673,
+      "p_ref_better": 0.06518993374960379
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "bart",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0358709208132432,
+      "relative_improvement_pct": 0.7391352382114447,
+      "cohen_dz": -1.481966867469535,
+      "p_ref_better": 0.06206870550339356
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14943743165852583,
+      "relative_improvement_pct": 12.889771008045548,
+      "cohen_dz": -0.9850706164311369,
+      "p_ref_better": 0.11504590340302646
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.17604720674935495,
+      "relative_improvement_pct": 14.781796001308845,
+      "cohen_dz": -3.6236515299015895,
+      "p_ref_better": 0.012229016902059435
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3103712973143217,
+      "relative_improvement_pct": 21.65741186393848,
+      "cohen_dz": -2.405124068103654,
+      "p_ref_better": 0.026538948344124843
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.19111588389204726,
+      "relative_improvement_pct": 16.033895133259577,
+      "cohen_dz": -10.653946069327443,
+      "p_ref_better": 0.001461907221586775
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5480963757047326,
+      "relative_improvement_pct": 33.555438686054764,
+      "cohen_dz": -1.9984231183551326,
+      "p_ref_better": 0.037142142611019065
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15584249165413003,
+      "relative_improvement_pct": 11.86296651832025,
+      "cohen_dz": -1.000173577461328,
+      "p_ref_better": 0.11267477907491918
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1208553135939366,
+      "relative_improvement_pct": 5.581856279479895,
+      "cohen_dz": -3.7685355589857057,
+      "p_ref_better": 0.011337907864422032
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20186292198073016,
+      "relative_improvement_pct": 33.14323790063794,
+      "cohen_dz": -22.643302308919964,
+      "p_ref_better": 0.0003247476008529262
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -19.761235035596837,
+      "relative_improvement_pct": 26.251097062309945,
+      "cohen_dz": -8.234785497155686,
+      "p_ref_better": 0.002439811632206302
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0039167197282398885,
+      "relative_improvement_pct": -0.6280376305982488,
+      "cohen_dz": 0.2069250996426511,
+      "p_ref_better": 0.6228320418754861
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14228572508977896,
+      "relative_improvement_pct": 6.398650951859495,
+      "cohen_dz": -2.1692946670317927,
+      "p_ref_better": 0.03204930398989634
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.398137302796954,
+      "relative_improvement_pct": 56.213371662089614,
+      "cohen_dz": -12.94732676213349,
+      "p_ref_better": 0.0009912781112164893
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.723072176914479,
+      "relative_improvement_pct": 91.14280232301194,
+      "cohen_dz": -8.197291085911525,
+      "p_ref_better": 0.002462017115304187
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.721958118018256,
+      "relative_improvement_pct": 70.28548335573068,
+      "cohen_dz": -11.526597301617755,
+      "p_ref_better": 0.0012497290886816063
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2800190280542161,
+      "relative_improvement_pct": 3.9256546093608304,
+      "cohen_dz": -2.781778514187696,
+      "p_ref_better": 0.020239189602172955
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3463690587767563,
+      "relative_improvement_pct": 3.3930052138776277,
+      "cohen_dz": -9.216451234578681,
+      "p_ref_better": 0.0019506261955818157
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.041790571548418365,
+      "relative_improvement_pct": 4.1854213688356605,
+      "cohen_dz": -9.509382684422047,
+      "p_ref_better": 0.001832951011195428
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7625927502451765,
+      "relative_improvement_pct": 4.665810437536122,
+      "cohen_dz": -6.510927455585748,
+      "p_ref_better": 0.003885771422051438
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3733723931171167,
+      "relative_improvement_pct": 6.319107056382952,
+      "cohen_dz": -6.424455972833878,
+      "p_ref_better": 0.003989821144712562
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "svr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20448340206959426,
+      "relative_improvement_pct": 4.071991102248964,
+      "cohen_dz": -2.657958677022949,
+      "p_ref_better": 0.022042975528419235
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.383018167254062,
+      "relative_improvement_pct": 27.497307054866138,
+      "cohen_dz": -1.8507847460605316,
+      "p_ref_better": 0.04253871673557357
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.47454072083419807,
+      "relative_improvement_pct": 31.859776656326428,
+      "cohen_dz": -11.802922118276165,
+      "p_ref_better": 0.0011921045063819776
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6468659142678324,
+      "relative_improvement_pct": 36.554571178790944,
+      "cohen_dz": -2.981064339762142,
+      "p_ref_better": 0.017761236877092575
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4303199420598353,
+      "relative_improvement_pct": 30.068054644031665,
+      "cohen_dz": -3.8987457755353816,
+      "p_ref_better": 0.010616772813248607
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8752025161151722,
+      "relative_improvement_pct": 44.64153668781044,
+      "cohen_dz": -3.6525239918176413,
+      "p_ref_better": 0.0120433465707985
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4498072562224489,
+      "relative_improvement_pct": 27.979111754709656,
+      "cohen_dz": -2.2761958341054895,
+      "p_ref_better": 0.029363269282575707
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.23603569314763875,
+      "relative_improvement_pct": 10.350962934516843,
+      "cohen_dz": -7.83931108761014,
+      "p_ref_better": 0.0026901528303040346
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.22616157247634963,
+      "relative_improvement_pct": 35.70817254502114,
+      "cohen_dz": -36.41212410103745,
+      "p_ref_better": 0.0001256588203420518
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.3439108266938813,
+      "relative_improvement_pct": 2.363525816933173,
+      "cohen_dz": -1.1804919541348433,
+      "p_ref_better": 0.08877888955092778
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02428976888658581,
+      "relative_improvement_pct": 3.726278494190568,
+      "cohen_dz": -1.3502627372363345,
+      "p_ref_better": 0.07214223664360335
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.15067368867286124,
+      "relative_improvement_pct": 6.750398121167095,
+      "cohen_dz": -3.644531091376069,
+      "p_ref_better": 0.012094326233690219
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.61586330216434,
+      "relative_improvement_pct": 52.33008956489817,
+      "cohen_dz": -7.20509862440925,
+      "p_ref_better": 0.003179877864110327
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.031549422287546,
+      "relative_improvement_pct": 91.64043036881411,
+      "cohen_dz": -9.251579820985608,
+      "p_ref_better": 0.0019359268781487483
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.934772364870024,
+      "relative_improvement_pct": 77.37189867764323,
+      "cohen_dz": -10.936845121874306,
+      "p_ref_better": 0.0013875666576871996
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.19470569270474206,
+      "relative_improvement_pct": 2.7626685864349234,
+      "cohen_dz": -12.87556083744709,
+      "p_ref_better": 0.0010023259997787334
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.823416133270482,
+      "relative_improvement_pct": 2.1028166196887876,
+      "cohen_dz": -9.563676943277681,
+      "p_ref_better": 0.0018123109704070242
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.015234030968779214,
+      "relative_improvement_pct": 1.5674114777009176,
+      "cohen_dz": -3.2535658890528705,
+      "p_ref_better": 0.015037847586509015
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.572462763310965,
+      "relative_improvement_pct": 3.5437521958014186,
+      "cohen_dz": -7.439261266326653,
+      "p_ref_better": 0.0029846055039713343
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8553021493739017,
+      "relative_improvement_pct": 4.031482043161324,
+      "cohen_dz": -4.064573677281565,
+      "p_ref_better": 0.00979291267324709
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "krr_bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20134357409485512,
+      "relative_improvement_pct": 4.011974463190388,
+      "cohen_dz": -4.251734451031811,
+      "p_ref_better": 0.008972277511675205
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.005172627451641894,
+      "relative_improvement_pct": -0.5148230277712518,
+      "cohen_dz": 0.46046533724257166,
+      "p_ref_better": 0.745611032870737
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.015311726826532332,
+      "relative_improvement_pct": 1.4862326190035486,
+      "cohen_dz": -0.5768887275658056,
+      "p_ref_better": 0.2114787741178185
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.8823705610366819,
+      "relative_improvement_pct": 44.00643676119627,
+      "cohen_dz": -2.8607999203839833,
+      "p_ref_better": 0.01919920792100572
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0011837893911856856,
+      "relative_improvement_pct": 0.11814063763541235,
+      "cohen_dz": -0.047829628633981776,
+      "p_ref_better": 0.4707605785354334
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0272610199892827,
+      "relative_improvement_pct": 48.626126356576876,
+      "cohen_dz": -4.239539171816457,
+      "p_ref_better": 0.00902257948808244
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.10987326961499355,
+      "relative_improvement_pct": -10.484357878233725,
+      "cohen_dz": 1.6646424807818838,
+      "p_ref_better": 0.9489075517229572
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.012012400532133075,
+      "relative_improvement_pct": 0.584174733704705,
+      "cohen_dz": -0.4675737537834017,
+      "p_ref_better": 0.2515283245421514
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.16209838934725732,
+      "relative_improvement_pct": 28.473399573999313,
+      "cohen_dz": -12.659524954271658,
+      "p_ref_better": 0.0010367202211314433
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -22.425348378902545,
+      "relative_improvement_pct": 28.771891789329846,
+      "cohen_dz": -3.2418896044274264,
+      "p_ref_better": 0.015141486218363035
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.010766013041169828,
+      "relative_improvement_pct": 1.6865988114532364,
+      "cohen_dz": -0.6191423321009301,
+      "p_ref_better": 0.19789003667575983
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11976279803806363,
+      "relative_improvement_pct": 5.440894081664277,
+      "cohen_dz": -1.516294911265855,
+      "p_ref_better": 0.059768096861846046
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -10.874980357503546,
+      "relative_improvement_pct": 72.11628376318944,
+      "cohen_dz": -3.6757702743308065,
+      "p_ref_better": 0.011896875615681906
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.5005711130693022,
+      "relative_improvement_pct": 88.40816916467246,
+      "cohen_dz": -1.1432779658590775,
+      "p_ref_better": 0.09311129224555961
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.7516414393473716,
+      "relative_improvement_pct": 70.51150462235613,
+      "cohen_dz": -0.9549297136762819,
+      "p_ref_better": 0.11997583031218698
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4361776663226718,
+      "relative_improvement_pct": 5.983879761070618,
+      "cohen_dz": -3.109366035502427,
+      "p_ref_better": 0.01639551919787176
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.9125505833386143,
+      "relative_improvement_pct": 7.061258281564328,
+      "cohen_dz": -10.096695137889242,
+      "p_ref_better": 0.0016269212869190837
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.016381096109386244,
+      "relative_improvement_pct": 1.6834448524103578,
+      "cohen_dz": -3.119418235359698,
+      "p_ref_better": 0.01629512273814246
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5134925162452593,
+      "relative_improvement_pct": 8.853333177569711,
+      "cohen_dz": -2.8203173753409487,
+      "p_ref_better": 0.019721912399170916
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.2538037152406787,
+      "relative_improvement_pct": 9.966374607034236,
+      "cohen_dz": -3.3435844437526123,
+      "p_ref_better": 0.014272896809869403
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "bkmr",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.45882167427942316,
+      "relative_improvement_pct": 8.696320426932653,
+      "cohen_dz": -2.303543961132502,
+      "p_ref_better": 0.028728771820347204
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5966294047398297,
+      "relative_improvement_pct": 37.1375155478687,
+      "cohen_dz": -2.0658484107652924,
+      "p_ref_better": 0.03500161928332936
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5968290629186125,
+      "relative_improvement_pct": 37.02976553471831,
+      "cohen_dz": -7.930980641373618,
+      "p_ref_better": 0.002628811169886162
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5745740904520259,
+      "relative_improvement_pct": 33.852284257478225,
+      "cohen_dz": -3.0928075682155214,
+      "p_ref_better": 0.016562897333149855
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.483410500683546,
+      "relative_improvement_pct": 32.569480633671,
+      "cohen_dz": -5.242615112180728,
+      "p_ref_better": 0.005955781142513539
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7472688251412727,
+      "relative_improvement_pct": 40.77691930447983,
+      "cohen_dz": -2.8428619743940917,
+      "p_ref_better": 0.019428275578112553
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5195939865442153,
+      "relative_improvement_pct": 30.975404132107798,
+      "cohen_dz": -2.067922966000979,
+      "p_ref_better": 0.03493861252100002
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2776753872839728,
+      "relative_improvement_pct": 11.958634651658864,
+      "cohen_dz": -5.28400381369484,
+      "p_ref_better": 0.005864473928136469
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.48280753704134427,
+      "relative_improvement_pct": 54.247624669254094,
+      "cohen_dz": -62.96932366656235,
+      "p_ref_better": 4.202772987781223e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -106.20844081360174,
+      "relative_improvement_pct": 65.67226484066391,
+      "cohen_dz": -17.266327026471068,
+      "p_ref_better": 0.0005581117895672876
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09908088568390994,
+      "relative_improvement_pct": 13.635452354502364,
+      "cohen_dz": -6.427087430321209,
+      "p_ref_better": 0.003986593652094567
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6949656485579085,
+      "relative_improvement_pct": 25.03151144731131,
+      "cohen_dz": -5.188859310685605,
+      "p_ref_better": 0.006077569812362552
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -21.361107041053035,
+      "relative_improvement_pct": 83.55308239584357,
+      "cohen_dz": -43.08178002450589,
+      "p_ref_better": 8.977274319461737e-05
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -8.532560268617447,
+      "relative_improvement_pct": 94.89537074936682,
+      "cohen_dz": -9.207861961490604,
+      "p_ref_better": 0.0019542457395536625
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -108.01236148953298,
+      "relative_improvement_pct": 98.9458351521581,
+      "cohen_dz": -458.1863791507045,
+      "p_ref_better": 7.938955477198817e-07
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -11.085574099501807,
+      "relative_improvement_pct": 61.79729212924848,
+      "cohen_dz": -103.2240342507187,
+      "p_ref_better": 1.564107915980334e-05
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -138.9896514887778,
+      "relative_improvement_pct": 78.38174521308284,
+      "cohen_dz": -238.2863459355321,
+      "p_ref_better": 2.9352602295410246e-06
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2085407586968926,
+      "relative_improvement_pct": 17.896966838736777,
+      "cohen_dz": -7.816146859239985,
+      "p_ref_better": 0.0027059923335799366
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -72.000137850278,
+      "relative_improvement_pct": 82.20900206330518,
+      "cohen_dz": -154.39285910395552,
+      "p_ref_better": 6.991739207496728e-06
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -51.3607214074269,
+      "relative_improvement_pct": 71.61183555688017,
+      "cohen_dz": -152.1221784464958,
+      "p_ref_better": 7.202019518859148e-06
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "wqs",
+      "n_seeds": 3,
+      "mean_delta_rmse": -15.838734716010777,
+      "relative_improvement_pct": 76.67877523755024,
+      "cohen_dz": -224.9145516958247,
+      "p_ref_better": 3.2946504754731064e-06
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4654739627821421,
+      "relative_improvement_pct": 31.549310471488223,
+      "cohen_dz": -1.931092644998667,
+      "p_ref_better": 0.03947324157406771
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4806206134032218,
+      "relative_improvement_pct": 32.13678927307837,
+      "cohen_dz": -6.502501298915592,
+      "p_ref_better": 0.003895731101646285
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5684577402469877,
+      "relative_improvement_pct": 33.61305352055963,
+      "cohen_dz": -2.904548570984411,
+      "p_ref_better": 0.018656924294841934
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4024189480667924,
+      "relative_improvement_pct": 28.67759132911416,
+      "cohen_dz": -5.279234645593714,
+      "p_ref_better": 0.0058748883407840945
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6896315665627256,
+      "relative_improvement_pct": 38.85378121650553,
+      "cohen_dz": -2.2426434356833624,
+      "p_ref_better": 0.03016992697527511
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.445775821731847,
+      "relative_improvement_pct": 27.798054482567913,
+      "cohen_dz": -1.437958447902933,
+      "p_ref_better": 0.06520351959534974
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.24121602913238846,
+      "relative_improvement_pct": 10.554161734264527,
+      "cohen_dz": -4.254533203877816,
+      "p_ref_better": 0.008960792286781472
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38570559039714514,
+      "relative_improvement_pct": 48.64462601604346,
+      "cohen_dz": -55.68815082089824,
+      "p_ref_better": 5.3734491266197885e-05
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.969261049869201,
+      "relative_improvement_pct": 5.07689439664797,
+      "cohen_dz": -2.7607092137639477,
+      "p_ref_better": 0.020530452954269196
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.03489473144524383,
+      "relative_improvement_pct": 5.2674825580574,
+      "cohen_dz": -2.0733981707759503,
+      "p_ref_better": 0.03477310927760671
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4510789272648221,
+      "relative_improvement_pct": 17.811772306663627,
+      "cohen_dz": -7.627740347464768,
+      "p_ref_better": 0.002840169286588819
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.4874989889050947,
+      "relative_improvement_pct": 45.33751229382854,
+      "cohen_dz": -5.766656715279691,
+      "p_ref_better": 0.004937759156498108
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.734386576202357,
+      "relative_improvement_pct": 92.58909233837215,
+      "cohen_dz": -8.228703774894484,
+      "p_ref_better": 0.002443393024934089
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.672013879101988,
+      "relative_improvement_pct": 80.2369211206997,
+      "cohen_dz": -45.789076913810774,
+      "p_ref_better": 7.947333145169465e-05
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.34354893911900913,
+      "relative_improvement_pct": 4.7737785875847205,
+      "cohen_dz": -8.589652196628382,
+      "p_ref_better": 0.002243709477999314
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.650046278209101,
+      "relative_improvement_pct": 4.126724917779907,
+      "cohen_dz": -17.801562797512783,
+      "p_ref_better": 0.0005251071302666015
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.022579048057152013,
+      "relative_improvement_pct": 2.305706930656858,
+      "cohen_dz": -4.114806927349443,
+      "p_ref_better": 0.009562042948397553
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.016522661819166,
+      "relative_improvement_pct": 6.1242938571843,
+      "cohen_dz": -16.889945635407315,
+      "p_ref_better": 0.0005832192660992186
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.639707061350144,
+      "relative_improvement_pct": 7.453220276200229,
+      "cohen_dz": -8.576591092754956,
+      "p_ref_better": 0.002250502369798915
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "qgcomp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3843436217980229,
+      "relative_improvement_pct": 7.3889986366131675,
+      "cohen_dz": -7.647662290495681,
+      "p_ref_better": 0.002825516467582283
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5098337470412282,
+      "relative_improvement_pct": 33.547314862968406,
+      "cohen_dz": -2.060054084444038,
+      "p_ref_better": 0.0351784725167224
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5517874368497369,
+      "relative_improvement_pct": 35.21942678962087,
+      "cohen_dz": -17.242327080965772,
+      "p_ref_better": 0.0005596639556801288
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7657708598345457,
+      "relative_improvement_pct": 40.549274267506945,
+      "cohen_dz": -2.2837484726447843,
+      "p_ref_better": 0.02918602022610588
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5340596260704943,
+      "relative_improvement_pct": 34.794584905520075,
+      "cohen_dz": -11.008127195556309,
+      "p_ref_better": 0.0013697282652464793
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7723395449799915,
+      "relative_improvement_pct": 41.576190609859566,
+      "cohen_dz": -2.180420494601892,
+      "p_ref_better": 0.031753484879146955
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5928001688402692,
+      "relative_improvement_pct": 33.86178153867769,
+      "cohen_dz": -3.542096984737613,
+      "p_ref_better": 0.012776978713206797
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3142484910528087,
+      "relative_improvement_pct": 13.323863865396026,
+      "cohen_dz": -3.4001324440369296,
+      "p_ref_better": 0.013821434782042048
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.30152567758896637,
+      "relative_improvement_pct": 42.54481100385607,
+      "cohen_dz": -136.6991751059694,
+      "p_ref_better": 8.918777747474372e-06
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.17544262971192617,
+      "relative_improvement_pct": 0.31502328072095015,
+      "cohen_dz": -0.19710489798896455,
+      "p_ref_better": 0.3826687555180123
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.02781295717071819,
+      "relative_improvement_pct": 4.243831151097839,
+      "cohen_dz": -1.941936362274377,
+      "p_ref_better": 0.03908383198269707
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20695040623766747,
+      "relative_improvement_pct": 9.043660256935304,
+      "cohen_dz": -2.0232375385004278,
+      "p_ref_better": 0.03633293432601427
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.920785205742093,
+      "relative_improvement_pct": 58.4734859267815,
+      "cohen_dz": -10.927246407547107,
+      "p_ref_better": 0.0013899953012534525
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -5.436187550966555,
+      "relative_improvement_pct": 92.21422198436548,
+      "cohen_dz": -9.523834791483074,
+      "p_ref_better": 0.001827422782723328
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.8710595180854095,
+      "relative_improvement_pct": 77.0848113054337,
+      "cohen_dz": -19.309288239103925,
+      "p_ref_better": 0.0004464103907286724
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4448395178082028,
+      "relative_improvement_pct": 6.095467562646101,
+      "cohen_dz": -12.771943048239153,
+      "p_ref_better": 0.001018605692970025
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.093251705449864,
+      "relative_improvement_pct": 5.177777864213067,
+      "cohen_dz": -8.540884802459974,
+      "p_ref_better": 0.002269230569639893
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12588539886265204,
+      "relative_improvement_pct": 11.628338441803479,
+      "cohen_dz": -13.801068489104379,
+      "p_ref_better": 0.0008727404176758914
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.9559749342067974,
+      "relative_improvement_pct": 11.153002052102511,
+      "cohen_dz": -37.770261510154555,
+      "p_ref_better": 0.00011678755994525029
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.4324318314864093,
+      "relative_improvement_pct": 10.671974762927547,
+      "cohen_dz": -8.28878146215734,
+      "p_ref_better": 0.0024083561794479547
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "dml",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5105801160345358,
+      "relative_improvement_pct": 9.583315846657344,
+      "cohen_dz": -19.542409148476626,
+      "p_ref_better": 0.0004358373168238903
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11881440438681763,
+      "relative_improvement_pct": 10.526417124417184,
+      "cohen_dz": -1.1526919920061105,
+      "p_ref_better": 0.09198883129868322
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14556788804488838,
+      "relative_improvement_pct": 12.543616915953256,
+      "cohen_dz": -17.00688210372154,
+      "p_ref_better": 0.0005752403911091856
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2439472191620066,
+      "relative_improvement_pct": 17.849740298976858,
+      "cohen_dz": -2.7060511034310974,
+      "p_ref_better": 0.021315373473833766
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1214967804495859,
+      "relative_improvement_pct": 10.825405236375467,
+      "cohen_dz": -11.209780564512739,
+      "p_ref_better": 0.001321084660875165
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.285736823773104,
+      "relative_improvement_pct": 20.84079147703003,
+      "cohen_dz": -3.1662963996856184,
+      "p_ref_better": 0.015838697753138096
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1893201584348995,
+      "relative_improvement_pct": 14.05320935201222,
+      "cohen_dz": -1.8014970165757973,
+      "p_ref_better": 0.04459174379414754
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08539147016421333,
+      "relative_improvement_pct": 4.009588351209259,
+      "cohen_dz": -1.80936111459842,
+      "p_ref_better": 0.04425479417957225
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.04826195432505457,
+      "relative_improvement_pct": 10.59628234223279,
+      "cohen_dz": -16.936584667531807,
+      "p_ref_better": 0.0005800171939760823
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2058924658389003,
+      "relative_improvement_pct": 0.3694967211810485,
+      "cohen_dz": -0.23871567745149397,
+      "p_ref_better": 0.3596908122668623
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.03532545673366042,
+      "relative_improvement_pct": -5.964766374734495,
+      "cohen_dz": 3.291259706570243,
+      "p_ref_better": 0.9852896640443612
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08108626184166641,
+      "relative_improvement_pct": 3.7496819578094325,
+      "cohen_dz": -7.449351386519219,
+      "p_ref_better": 0.0029765977120117517
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.27952717525212023,
+      "relative_improvement_pct": 6.233418991159565,
+      "cohen_dz": -0.7054898257868227,
+      "p_ref_better": 0.173101511041026
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.17963973154769577,
+      "relative_improvement_pct": 28.129151267128577,
+      "cohen_dz": -1.5908335678960739,
+      "p_ref_better": 0.05516900991269735
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6623980980549552,
+      "relative_improvement_pct": 36.53285250582889,
+      "cohen_dz": -5.356280459490579,
+      "p_ref_better": 0.005709955955260424
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08224304793763704,
+      "relative_improvement_pct": 1.1858653438312015,
+      "cohen_dz": -0.9843287831320315,
+      "p_ref_better": 0.11516404168301549
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4450708219265375,
+      "relative_improvement_pct": 1.1476983087370076,
+      "cohen_dz": -3.913601135002171,
+      "p_ref_better": 0.010538852368884386
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.006523854597884664,
+      "relative_improvement_pct": 0.6773015440717313,
+      "cohen_dz": -3.7766149107548443,
+      "p_ref_better": 0.011291078216466388
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1864882905333,
+      "relative_improvement_pct": 1.1826884114448994,
+      "cohen_dz": -2.514282924309261,
+      "p_ref_better": 0.024447097113904793
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.18793810288976331,
+      "relative_improvement_pct": 0.9146202134801282,
+      "cohen_dz": -0.7929562799810743,
+      "p_ref_better": 0.1516550370679704
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "super_learner",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.05231125058929257,
+      "relative_improvement_pct": 1.0742559214684353,
+      "cohen_dz": -6.61594895176364,
+      "p_ref_better": 0.0037647639330198545
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2657313169387414,
+      "relative_improvement_pct": 20.831168299520158,
+      "cohen_dz": -3.2060271202288004,
+      "p_ref_better": 0.015466480674814842
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.29310864543207765,
+      "relative_improvement_pct": 22.408326987195395,
+      "cohen_dz": -7.195977238642352,
+      "p_ref_better": 0.003187867410675174
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6184357340507475,
+      "relative_improvement_pct": 35.51861497294485,
+      "cohen_dz": -10.426644159355426,
+      "p_ref_better": 0.001526046743971146
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.32501539229868553,
+      "relative_improvement_pct": 24.513761757262408,
+      "cohen_dz": -12.420216006007252,
+      "p_ref_better": 0.0010769252953721684
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.743943335750099,
+      "relative_improvement_pct": 40.66925470783098,
+      "cohen_dz": -4.167051056252891,
+      "p_ref_better": 0.00933040630713895
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4906505310247991,
+      "relative_improvement_pct": 29.763506132250733,
+      "cohen_dz": -1.9170174594520546,
+      "p_ref_better": 0.039987071379026004
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.262546143808193,
+      "relative_improvement_pct": 11.381220815139265,
+      "cohen_dz": -8.041698313003277,
+      "p_ref_better": 0.002557473419135918
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.20758463797592586,
+      "relative_improvement_pct": 33.765465349229224,
+      "cohen_dz": -155.56788527417936,
+      "p_ref_better": 6.886521075655685e-06
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.714033394658794,
+      "relative_improvement_pct": 4.660841265747676,
+      "cohen_dz": -2.015765365226878,
+      "p_ref_better": 0.03657390612201711
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.022962715281953077,
+      "relative_improvement_pct": 3.5298822392103304,
+      "cohen_dz": -2.6629045162106526,
+      "p_ref_better": 0.02196648212619226
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08883210466615443,
+      "relative_improvement_pct": 4.093212360569615,
+      "cohen_dz": -2.2136989955422255,
+      "p_ref_better": 0.03089194041504577
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.5068524909128638,
+      "relative_improvement_pct": 26.382055557954832,
+      "cohen_dz": -7.081900688621772,
+      "p_ref_better": 0.003290376341136218
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.865082597084724,
+      "relative_improvement_pct": 80.25078776770287,
+      "cohen_dz": -18.418239201076346,
+      "p_ref_better": 0.00049058356230276
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.6160394165190524,
+      "relative_improvement_pct": 75.85886614547881,
+      "cohen_dz": -42.91851795699019,
+      "p_ref_better": 9.045684769459185e-05
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.16396513906355903,
+      "relative_improvement_pct": 2.3366845853414366,
+      "cohen_dz": -2.2886712949728767,
+      "p_ref_better": 0.02907132579526327
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6979688832197226,
+      "relative_improvement_pct": 1.7881816963279258,
+      "cohen_dz": -10.543382419265175,
+      "p_ref_better": 0.001492590819001479
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.014084793655972483,
+      "relative_improvement_pct": 1.4508833839054693,
+      "cohen_dz": -4.076272927816406,
+      "p_ref_better": 0.00973840959609128
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3361362034178228,
+      "relative_improvement_pct": 2.1116980769426825,
+      "cohen_dz": -4.918469114057271,
+      "p_ref_better": 0.006750315023984758
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3135387575024791,
+      "relative_improvement_pct": 1.516598600910684,
+      "cohen_dz": -3.080053146385909,
+      "p_ref_better": 0.016693546795164396
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "gam",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07389344945664196,
+      "relative_improvement_pct": 1.510768829651754,
+      "cohen_dz": -3.4440462268049323,
+      "p_ref_better": 0.013485257001809796
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08142215415463235,
+      "relative_improvement_pct": 7.460793363157525,
+      "cohen_dz": -1.7701032140223982,
+      "p_ref_better": 0.04597404629181151
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12381600331423126,
+      "relative_improvement_pct": 10.873052890597688,
+      "cohen_dz": -22.81146372936691,
+      "p_ref_better": 0.000319981881881132
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2898493185420161,
+      "relative_improvement_pct": 20.51924424359392,
+      "cohen_dz": -12.151787301967166,
+      "p_ref_better": 0.0011248663750221444
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14402002910081824,
+      "relative_improvement_pct": 12.57977979381804,
+      "cohen_dz": -8.876698692423194,
+      "p_ref_better": 0.0021018445772287477
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.45411379615323155,
+      "relative_improvement_pct": 29.498963203529847,
+      "cohen_dz": -1.962380631163508,
+      "p_ref_better": 0.038364547950417244
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.119613007220293,
+      "relative_improvement_pct": 9.363349795237653,
+      "cohen_dz": -14.715547337150536,
+      "p_ref_better": 0.0007678821129967459
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.27188200952747305,
+      "relative_improvement_pct": 11.738419214058265,
+      "cohen_dz": -3.877616296567381,
+      "p_ref_better": 0.010729083793726881
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09569343302475182,
+      "relative_improvement_pct": 19.028599494793205,
+      "cohen_dz": -29.479667534248772,
+      "p_ref_better": 0.0001916698520517907
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.113673592779653,
+      "relative_improvement_pct": 3.6676500134676284,
+      "cohen_dz": -4.168261293300714,
+      "p_ref_better": 0.009325139614487346
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.013194494751121555,
+      "relative_improvement_pct": 2.05920951845303,
+      "cohen_dz": -0.506414185254175,
+      "p_ref_better": 0.23646013601345472
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0728856212471487,
+      "relative_improvement_pct": 3.3832889459605386,
+      "cohen_dz": -2.4238803744133484,
+      "p_ref_better": 0.026161360166952998
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.9943560269015626,
+      "relative_improvement_pct": 32.17138924659342,
+      "cohen_dz": -19.18733826117453,
+      "p_ref_better": 0.0004520952534242751
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.7123353151369987,
+      "relative_improvement_pct": 85.52700454911198,
+      "cohen_dz": -5.507461678624805,
+      "p_ref_better": 0.005405774468047441
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.112726457411667,
+      "relative_improvement_pct": 78.13693604336812,
+      "cohen_dz": -20.952081959454567,
+      "p_ref_better": 0.0003792277181213123
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.13568845637401297,
+      "relative_improvement_pct": 1.9415344607337497,
+      "cohen_dz": -8.734305803698328,
+      "p_ref_better": 0.0021704855070007823
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.26537486659138193,
+      "relative_improvement_pct": 0.6875044538854611,
+      "cohen_dz": -3.0440139429094883,
+      "p_ref_better": 0.017071034581436984
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.011578169108953928,
+      "relative_improvement_pct": 1.1957619896791036,
+      "cohen_dz": -0.8847648234942987,
+      "p_ref_better": 0.13255493536561966
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.4467641031122748,
+      "relative_improvement_pct": 2.787320593037483,
+      "cohen_dz": -3.466228369623896,
+      "p_ref_better": 0.013320024884583627
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.632270097460418,
+      "relative_improvement_pct": 3.011879311174035,
+      "cohen_dz": -2.635773479714485,
+      "p_ref_better": 0.022390946846690424
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "mlp",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.13882942451423416,
+      "relative_improvement_pct": 2.801210262783063,
+      "cohen_dz": -6.868078863144199,
+      "p_ref_better": 0.0034962646858461965
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.27062825299278037,
+      "relative_improvement_pct": 21.133919294820526,
+      "cohen_dz": -26.79739997140646,
+      "p_ref_better": 0.00023193226549553565
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3666640433397544,
+      "relative_improvement_pct": 26.539282516241457,
+      "cohen_dz": -8.488188047909482,
+      "p_ref_better": 0.0022972994200252395
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5968327903721393,
+      "relative_improvement_pct": 34.708529526828904,
+      "cohen_dz": -7.494945060380261,
+      "p_ref_better": 0.0029408109514528677
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3919969184058503,
+      "relative_improvement_pct": 28.143912318449534,
+      "cohen_dz": -5.728373508642118,
+      "p_ref_better": 0.005002988030015595
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7272542211506249,
+      "relative_improvement_pct": 40.12296890841958,
+      "cohen_dz": -4.3568320605842015,
+      "p_ref_better": 0.008555543304545058
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.44669841381240794,
+      "relative_improvement_pct": 27.839569643854805,
+      "cohen_dz": -4.411388485750905,
+      "p_ref_better": 0.008350474809406717
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.7135704583718283,
+      "relative_improvement_pct": 25.874057244445126,
+      "cohen_dz": -10.64421812631694,
+      "p_ref_better": 0.0014645688349685887
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08546772116241258,
+      "relative_improvement_pct": 17.347970850055884,
+      "cohen_dz": -13.883166202398986,
+      "p_ref_better": 0.0008624756974570561
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -74.85888363693887,
+      "relative_improvement_pct": 57.41795219096764,
+      "cohen_dz": -14.096504891408989,
+      "p_ref_better": 0.0008366325494589551
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.06936948663746582,
+      "relative_improvement_pct": 9.953575620276348,
+      "cohen_dz": -1.6158342657167177,
+      "p_ref_better": 0.053738212098271336
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.09632644930401613,
+      "relative_improvement_pct": 4.423262702413873,
+      "cohen_dz": -3.376853281940492,
+      "p_ref_better": 0.014004695090858978
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.1831416211901673,
+      "relative_improvement_pct": 34.17595606253996,
+      "cohen_dz": -5.724915510675152,
+      "p_ref_better": 0.0050089431808562415
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2928672584697944,
+      "relative_improvement_pct": 38.952764283356935,
+      "cohen_dz": -3.242141830799663,
+      "p_ref_better": 0.015139236324766386
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.524427460215686,
+      "relative_improvement_pct": 56.98396515291498,
+      "cohen_dz": -8.751974484863148,
+      "p_ref_better": 0.0021617874001610203
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.25416086891822864,
+      "relative_improvement_pct": 3.576106618841605,
+      "cohen_dz": -4.17662238981565,
+      "p_ref_better": 0.009288874292870506
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.304896742064436,
+      "relative_improvement_pct": 3.291930757597051,
+      "cohen_dz": -9.357119590088425,
+      "p_ref_better": 0.0018927484472158495
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.05587501092269779,
+      "relative_improvement_pct": 5.518171490424745,
+      "cohen_dz": -2.271370293023701,
+      "p_ref_better": 0.029477338427983807
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.5746492793166981,
+      "relative_improvement_pct": 3.556806097801815,
+      "cohen_dz": -5.8064600978061724,
+      "p_ref_better": 0.004871277038112221
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.6123765543202436,
+      "relative_improvement_pct": 2.919881528488272,
+      "cohen_dz": -1.6788767550024757,
+      "p_ref_better": 0.050355669316015254
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "ft_transformer",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.19732314310541396,
+      "relative_improvement_pct": 3.9350156938147007,
+      "cohen_dz": -2.682188376258341,
+      "p_ref_better": 0.021671921605092424
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0027675433284958992,
+      "relative_improvement_pct": -0.27479121672566464,
+      "cohen_dz": 2.9210719491338417,
+      "p_ref_better": 0.9815420382690815
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.006189407343952087,
+      "relative_improvement_pct": 0.606141896085508,
+      "cohen_dz": -1.2089624097679168,
+      "p_ref_better": 0.08564671181925558
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.01661814524304887,
+      "relative_improvement_pct": -1.5024013200730457,
+      "cohen_dz": 1.5147696148370742,
+      "p_ref_better": 0.9401322422646852
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.001359770275297249,
+      "relative_improvement_pct": -0.13604865165405153,
+      "cohen_dz": 0.2515912989222229,
+      "p_ref_better": 0.6472362162224973
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0123237505069409,
+      "relative_improvement_pct": -1.1485478731450223,
+      "cohen_dz": 0.4630726292198471,
+      "p_ref_better": 0.746664013917193
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.062263562574552456,
+      "relative_improvement_pct": -5.68314432183288,
+      "cohen_dz": 1.1765102532737,
+      "p_ref_better": 0.9107707480129601
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.003910349511635862,
+      "relative_improvement_pct": -0.19164810979340102,
+      "cohen_dz": 0.19407028707139706,
+      "p_ref_better": 0.6156221329221124
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.006345074862449636,
+      "relative_improvement_pct": 1.5343155747212047,
+      "cohen_dz": -2.70691664210851,
+      "p_ref_better": 0.021302603067330422
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.38833319320770227,
+      "relative_improvement_pct": -0.7044186578402272,
+      "cohen_dz": 7.3492127391810484,
+      "p_ref_better": 0.9969424804166707
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.016938136967245037,
+      "relative_improvement_pct": -2.7739121076146147,
+      "cohen_dz": 1.673170136672078,
+      "p_ref_better": 0.9493507741786327
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.009345467456446451,
+      "relative_improvement_pct": -0.4510247572998042,
+      "cohen_dz": 1.339468437936285,
+      "p_ref_better": 0.9269338520261343
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.46570859635222145,
+      "relative_improvement_pct": -12.455112743268787,
+      "cohen_dz": 3.327484892566144,
+      "p_ref_better": 0.9855945804422709
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.013957087337211646,
+      "relative_improvement_pct": -3.1362270302712205,
+      "cohen_dz": 1.712295320011037,
+      "p_ref_better": 0.9513158260224731
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.13754334417220693,
+      "relative_improvement_pct": -13.574929487269124,
+      "cohen_dz": 2.1984943920027264,
+      "p_ref_better": 0.9687186933999734
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.004371186094477804,
+      "relative_improvement_pct": -0.06382539428988136,
+      "cohen_dz": 0.37158227441786484,
+      "p_ref_better": 0.7071081475884007
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.024105562942942527,
+      "relative_improvement_pct": 0.06284288308594267,
+      "cohen_dz": -0.48112090901356924,
+      "p_ref_better": 0.24616514865313094
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0002362710321385982,
+      "relative_improvement_pct": -0.024702848267409355,
+      "cohen_dz": 0.21356819326104654,
+      "p_ref_better": 0.6265265891116851
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0074548603381957195,
+      "relative_improvement_pct": -0.047866655431118066,
+      "cohen_dz": 0.2422040751042728,
+      "p_ref_better": 0.642194823168662
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.015111294730425348,
+      "relative_improvement_pct": -0.0742746314123869,
+      "cohen_dz": 0.6280867439703122,
+      "p_ref_better": 0.8048591772003917
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "tabpfn",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.0087426803336322,
+      "relative_improvement_pct": -0.18181798304434324,
+      "cohen_dz": 0.7155423828255637,
+      "p_ref_better": 0.8295411859443849
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.11811401756754214,
+      "relative_improvement_pct": 10.470863315407154,
+      "cohen_dz": -1.28243628208954,
+      "p_ref_better": 0.07822896632804044
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.14020508573305315,
+      "relative_improvement_pct": 12.137592558511544,
+      "cohen_dz": -4.4225222850630725,
+      "p_ref_better": 0.008309523707382695
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.2543842146076018,
+      "relative_improvement_pct": 18.472350803677298,
+      "cohen_dz": -3.1676633827155443,
+      "p_ref_better": 0.01582567257333889
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0964353613349594,
+      "relative_improvement_pct": 8.788673530787076,
+      "cohen_dz": -7.345931768685029,
+      "p_ref_better": 0.0030602263718494797
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.32657638439055825,
+      "relative_improvement_pct": 23.13051490819385,
+      "cohen_dz": -4.046855876278533,
+      "p_ref_better": 0.009876320803448451
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.23709872133578255,
+      "relative_improvement_pct": 16.996990886226477,
+      "cohen_dz": -4.0421885046947965,
+      "p_ref_better": 0.00989846843798257
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1172307582942514,
+      "relative_improvement_pct": 5.423530830910817,
+      "cohen_dz": -3.1128957806993807,
+      "p_ref_better": 0.016360162142746614
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.10062255771315698,
+      "relative_improvement_pct": 19.81454080232886,
+      "cohen_dz": -16.322070847736796,
+      "p_ref_better": 0.0006244304586448768
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -4.798444731733707,
+      "relative_improvement_pct": 7.955646180377854,
+      "cohen_dz": -2.8796339927158194,
+      "p_ref_better": 0.018962946025410585
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.012493081599908695,
+      "relative_improvement_pct": 1.9518795628891232,
+      "cohen_dz": -1.2611363731011638,
+      "p_ref_better": 0.0802858474110012
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.119599541029683,
+      "relative_improvement_pct": 5.433880243498197,
+      "cohen_dz": -2.3630297654778754,
+      "p_ref_better": 0.027415835904488893
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.9667423747896096,
+      "relative_improvement_pct": 41.368235795887266,
+      "cohen_dz": -7.372698574239687,
+      "p_ref_better": 0.0030382479742493912
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.2414299962172028,
+      "relative_improvement_pct": 73.00746938922836,
+      "cohen_dz": -5.2272033628021735,
+      "p_ref_better": 0.005990323104347808
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.2426559802590424,
+      "relative_improvement_pct": 73.80718219337575,
+      "cohen_dz": -10.019946665053387,
+      "p_ref_better": 0.0016518159261801457
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08329499462785102,
+      "relative_improvement_pct": 1.2008512536411937,
+      "cohen_dz": -4.643577939263628,
+      "p_ref_better": 0.007554622698131171
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.3221623735809184,
+      "relative_improvement_pct": 0.8333972895870081,
+      "cohen_dz": -10.332397284382747,
+      "p_ref_better": 0.0015538831219017654
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.015363373922963422,
+      "relative_improvement_pct": 1.5805090884314297,
+      "cohen_dz": -1.8803660760367933,
+      "p_ref_better": 0.041371030966408866
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.24696239780615592,
+      "relative_improvement_pct": 1.56022483078644,
+      "cohen_dz": -2.9678991180997443,
+      "p_ref_better": 0.017910774871796407
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.38344370792009147,
+      "relative_improvement_pct": 1.8484811175696996,
+      "cohen_dz": -10.348466793978016,
+      "p_ref_better": 0.0015490833925382445
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "deepmix_v3",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12903747166208449,
+      "relative_improvement_pct": 2.6087889091087515,
+      "cohen_dz": -10.197282341733539,
+      "p_ref_better": 0.0015951359703695043
+    },
+    {
+      "dataset": "nhanes_like/easy",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08585905297664183,
+      "relative_improvement_pct": 7.83549504600995,
+      "cohen_dz": -1.1371022370915451,
+      "p_ref_better": 0.09385767597716156
+    },
+    {
+      "dataset": "nhanes_like/hard",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.12340875510542437,
+      "relative_improvement_pct": 10.841167020129951,
+      "cohen_dz": -16.032562635574433,
+      "p_ref_better": 0.0006471412333629793
+    },
+    {
+      "dataset": "nhanes_like/highdim",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.1659919205528202,
+      "relative_improvement_pct": 12.880414511827674,
+      "cohen_dz": -3.2777186158081633,
+      "p_ref_better": 0.014826767157733742
+    },
+    {
+      "dataset": "nhanes_like/sparse",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0975557561022428,
+      "relative_improvement_pct": 8.88171223263498,
+      "cohen_dz": -3.229123229550514,
+      "p_ref_better": 0.015256012218302396
+    },
+    {
+      "dataset": "nhanes_like/very_highdim",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.25223082744277203,
+      "relative_improvement_pct": 18.857816554742758,
+      "cohen_dz": -2.4520240841403806,
+      "p_ref_better": 0.025609342132192656
+    },
+    {
+      "dataset": "nhanes_like/small_n",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.16659800598099372,
+      "relative_improvement_pct": 12.578707406917811,
+      "cohen_dz": -4.269591650305071,
+      "p_ref_better": 0.008899370537317345
+    },
+    {
+      "dataset": "nhanes_like/noisy",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.08252056645882162,
+      "relative_improvement_pct": 3.8800144246667085,
+      "cohen_dz": -1.9531952310538787,
+      "p_ref_better": 0.0386853367845744
+    },
+    {
+      "dataset": "tabular/california_housing",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.0976251350363137,
+      "relative_improvement_pct": 19.338435200715278,
+      "cohen_dz": -15.013841223101801,
+      "p_ref_better": 0.0007377395989199414
+    },
+    {
+      "dataset": "tabular/diabetes",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.2274410170693293,
+      "relative_improvement_pct": 5.49408190424658,
+      "cohen_dz": -2.1862562611105605,
+      "p_ref_better": 0.031599902166002135
+    },
+    {
+      "dataset": "tabular/wine_quality_red",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": 0.00044782649229687294,
+      "relative_improvement_pct": -0.0714108120615888,
+      "cohen_dz": 0.036227160103503006,
+      "p_ref_better": 0.5221627101225427
+    },
+    {
+      "dataset": "tabular/abalone",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07842149250674257,
+      "relative_improvement_pct": 3.630928996563453,
+      "cohen_dz": -2.8309535307011053,
+      "p_ref_better": 0.01958257253820798
+    },
+    {
+      "dataset": "tabular/concrete",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -2.633796351908227,
+      "relative_improvement_pct": 38.51367337142707,
+      "cohen_dz": -34.94898836685204,
+      "p_ref_better": 0.00013639605043646254
+    },
+    {
+      "dataset": "tabular/energy_efficiency",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -1.0740471998023615,
+      "relative_improvement_pct": 70.06031335319793,
+      "cohen_dz": -20.475612666496456,
+      "p_ref_better": 0.00039706113025505385
+    },
+    {
+      "dataset": "tabular/airfoil_self_noise",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -3.08003005826081,
+      "relative_improvement_pct": 72.80036506314194,
+      "cohen_dz": -8.438888999021689,
+      "p_ref_better": 0.002324031559334323
+    },
+    {
+      "dataset": "nhanes_real/bmi",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07301731762275428,
+      "relative_improvement_pct": 1.0542416371135666,
+      "cohen_dz": -6.581183699545781,
+      "p_ref_better": 0.003804189906221048
+    },
+    {
+      "dataset": "nhanes_real/cholesterol",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.13666942392318995,
+      "relative_improvement_pct": 0.355252878257994,
+      "cohen_dz": -4.098481711444834,
+      "p_ref_better": 0.009636177996034492
+    },
+    {
+      "dataset": "nhanes_real/hba1c",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.00724467763660112,
+      "relative_improvement_pct": 0.7515743921655796,
+      "cohen_dz": -2.3407828520768716,
+      "p_ref_better": 0.02789642343847178
+    },
+    {
+      "dataset": "nhanes_real/waist",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.19636076185176066,
+      "relative_improvement_pct": 1.2445193531807097,
+      "cohen_dz": -3.961687814536331,
+      "p_ref_better": 0.010292362519306961
+    },
+    {
+      "dataset": "nhanes_real/weight",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.18923236656426923,
+      "relative_improvement_pct": 0.9208608795296885,
+      "cohen_dz": -2.2827750629367616,
+      "p_ref_better": 0.029208777167538454
+    },
+    {
+      "dataset": "nhanes_real/arm_circumference",
+      "method": "deepmix_ens",
+      "n_seeds": 3,
+      "mean_delta_rmse": -0.07405087287366936,
+      "relative_improvement_pct": 1.5139386611723873,
+      "cohen_dz": -4.842868448349539,
+      "p_ref_better": 0.006958301041335177
+    }
+  ],
+  "selection_variance": {
+    "levene_icl_vs_bkmr": {
+      "W": 2.1110393079653185,
+      "p_value": 0.15404047164188212,
+      "icl_std": 0.15560731510888812,
+      "bkmr_std": 0.38404530577416973,
+      "ratio": 2.468041463895379,
+      "n_icl": 21,
+      "n_bkmr": 21,
+      "interpretation": "Cannot reject H0: variances statistically equivalent"
+    }
+  }
+}

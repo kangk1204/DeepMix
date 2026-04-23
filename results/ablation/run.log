@@ -1,0 +1,6 @@
+
+>>> scenario=hard seed=0 n=960 p=20
+  A0_plain_tabpfn        RMSE=1.057 cov=nan width=nan n_sel=20 ψ̂=-0.100 ψ_CI_w=0.571
+  A1_conformal_only      RMSE=1.066 cov=0.95 width=5.41 n_sel=0 ψ̂=-0.102 ψ_CI_w=0.097
+  A2_gate_mean           RMSE=1.066 cov=0.95 width=5.41 n_sel=6 ψ̂=-0.102 ψ_CI_w=0.097
+  A3_stability           RMSE=1.066 cov=0.95 width=5.41 n_sel=6 ψ̂=-0.102 ψ_CI_w=0.097
