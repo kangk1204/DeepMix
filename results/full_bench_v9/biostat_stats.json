@@ -1,93 +1,142 @@
 {
   "nemenyi": {
-    "critical_difference": 11.121331251248657,
-    "n_methods": 32,
+    "critical_difference": 10.048717530112985,
+    "n_methods": 29,
+    "n_methods_input": 32,
     "n_datasets": 20,
+    "rank_policy": "complete_method_case_dataset_mean_rmse",
+    "excluded_methods_missing_dataset_cells": {
+      "bkmr_r": [
+        "tabular/abalone",
+        "tabular/airfoil_self_noise",
+        "tabular/california_housing",
+        "tabular/concrete",
+        "tabular/diabetes",
+        "tabular/energy_efficiency",
+        "tabular/wine_quality_red"
+      ],
+      "qgcomp_r": [
+        "tabular/diabetes",
+        "tabular/energy_efficiency"
+      ],
+      "wqs_r": [
+        "nhanes_real/arm_circumference",
+        "nhanes_real/bmi",
+        "nhanes_real/waist",
+        "nhanes_real/weight",
+        "tabular/abalone",
+        "tabular/airfoil_self_noise",
+        "tabular/california_housing",
+        "tabular/concrete",
+        "tabular/diabetes",
+        "tabular/energy_efficiency",
+        "tabular/wine_quality_red"
+      ]
+    },
+    "datasets": [
+      "nhanes_like/easy",
+      "nhanes_like/hard",
+      "nhanes_like/highdim",
+      "nhanes_like/noisy",
+      "nhanes_like/small_n",
+      "nhanes_like/sparse",
+      "nhanes_like/very_highdim",
+      "nhanes_real/arm_circumference",
+      "nhanes_real/bmi",
+      "nhanes_real/cholesterol",
+      "nhanes_real/hba1c",
+      "nhanes_real/waist",
+      "nhanes_real/weight",
+      "tabular/abalone",
+      "tabular/airfoil_self_noise",
+      "tabular/california_housing",
+      "tabular/concrete",
+      "tabular/diabetes",
+      "tabular/energy_efficiency",
+      "tabular/wine_quality_red"
+    ],
     "mean_ranks": {
-      "adaptive_lasso": 18.0,
-      "bart": 6.75,
-      "bkmr": 17.35,
-      "bkmr_r": 20.8,
-      "catboost": 5.85,
-      "decision_tree": 19.45,
-      "deepmix_ens": 8.55,
-      "deepmix_icl": 2.45,
-      "deepmix_v3": 11.1,
-      "dml": 24.4,
-      "elastic_net": 18.65,
-      "ers": 24.05,
-      "ft_transformer": 17.0,
-      "gam": 13.95,
-      "group_lasso": 28.5,
-      "krr_bkmr": 17.6,
-      "lasso": 18.25,
-      "lightgbm": 9.95,
-      "mlp": 10.7,
-      "ols": 18.1,
-      "pcr": 22.25,
-      "pls": 18.65,
-      "qgcomp": 22.15,
-      "qgcomp_r": 23.05,
-      "random_forest": 9.35,
-      "sparse_group_lasso": 28.9,
-      "super_learner": 6.85,
-      "svr": 14.75,
-      "tabpfn": 1.6,
-      "wqs": 28.8,
-      "wqs_r": 31.0,
-      "xgboost": 9.2
+      "adaptive_lasso": 17.6,
+      "bart": 6.5,
+      "bkmr": 16.3,
+      "catboost": 5.6,
+      "decision_tree": 18.8,
+      "deepmix_ens": 8.3,
+      "deepmix_icl": 2.35,
+      "deepmix_v3": 10.85,
+      "dml": 22.95,
+      "elastic_net": 18.25,
+      "ers": 22.95,
+      "ft_transformer": 16.3,
+      "gam": 13.45,
+      "group_lasso": 26.65,
+      "krr_bkmr": 17.0,
+      "lasso": 17.85,
+      "lightgbm": 9.6,
+      "mlp": 10.35,
+      "ols": 17.7,
+      "pcr": 21.4,
+      "pls": 18.25,
+      "qgcomp": 21.25,
+      "random_forest": 9.1,
+      "sparse_group_lasso": 27.15,
+      "super_learner": 6.6,
+      "svr": 14.35,
+      "tabpfn": 1.5,
+      "wqs": 27.2,
+      "xgboost": 8.85
     }
   },
   "bootstrap_rank_ci": {
     "tabpfn": {
-      "mean_rank": 2.0,
-      "ci_low": 1.4833333333333334,
-      "ci_high": 2.6
+      "mean_rank": 1.8666666666666667,
+      "ci_low": 1.4,
+      "ci_high": 2.4504166666666665
     },
     "deepmix_icl": {
-      "mean_rank": 2.716666666666667,
-      "ci_low": 1.9833333333333334,
-      "ci_high": 3.650416666666666
+      "mean_rank": 2.566666666666667,
+      "ci_low": 1.85,
+      "ci_high": 3.5004166666666663
     },
     "catboost": {
-      "mean_rank": 5.966666666666667,
-      "ci_low": 4.816666666666666,
-      "ci_high": 7.467083333333333
+      "mean_rank": 5.7,
+      "ci_low": 4.55,
+      "ci_high": 7.2004166666666665
     },
     "bart": {
-      "mean_rank": 7.05,
-      "ci_low": 5.7995833333333335,
-      "ci_high": 8.317083333333333
+      "mean_rank": 6.8,
+      "ci_low": 5.599166666666666,
+      "ci_high": 8.08375
     },
     "super_learner": {
-      "mean_rank": 6.8,
-      "ci_low": 5.816666666666666,
-      "ci_high": 7.833333333333333
+      "mean_rank": 6.55,
+      "ci_low": 5.7162500000000005,
+      "ci_high": 7.417083333333333
     },
     "deepmix_ens": {
-      "mean_rank": 8.666666666666666,
-      "ci_low": 7.4,
-      "ci_high": 9.983749999999999
+      "mean_rank": 8.416666666666666,
+      "ci_low": 7.1,
+      "ci_high": 9.816666666666666
     },
     "xgboost": {
-      "mean_rank": 9.616666666666667,
-      "ci_low": 7.533333333333333,
-      "ci_high": 12.250833333333333
+      "mean_rank": 9.216666666666667,
+      "ci_low": 7.233333333333333,
+      "ci_high": 11.683333333333334
     },
     "random_forest": {
-      "mean_rank": 9.416666666666666,
-      "ci_low": 8.083333333333334,
-      "ci_high": 10.95
+      "mean_rank": 9.166666666666666,
+      "ci_low": 7.9,
+      "ci_high": 10.617083333333333
     },
     "lightgbm": {
-      "mean_rank": 10.25,
-      "ci_low": 7.81625,
-      "ci_high": 13.03375
+      "mean_rank": 9.85,
+      "ci_low": 7.482083333333334,
+      "ci_high": 12.417083333333332
     },
     "mlp": {
-      "mean_rank": 11.283333333333333,
-      "ci_low": 9.4,
-      "ci_high": 13.717083333333333
+      "mean_rank": 10.916666666666666,
+      "ci_low": 9.032916666666667,
+      "ci_high": 13.302083333333332
     }
   },
   "per_dataset_paired": [
@@ -5483,7 +5532,7 @@
       "ratio": 2.468041463895379,
       "n_icl": 21,
       "n_bkmr": 21,
-      "interpretation": "Cannot reject H0: variances statistically equivalent"
+      "interpretation": "Cannot reject H0: no variance difference detected"
     }
   }
 }

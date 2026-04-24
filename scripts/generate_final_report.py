@@ -1,10 +1,10 @@
 """
-Auto-generate SOTA_REPORT_V9_FINAL.md from canonical benchmark artifacts.
+Auto-generate a DeepMix benchmark report from canonical benchmark artifacts.
 
 Run after:
-    python scripts/summarize_full_bench.py --in results/full_bench_v9
-    python scripts/paired_stats.py --in results/full_bench_v9
-    python scripts/biostat_stats.py --in results/full_bench_v9
+    python scripts/summarize_full_bench.py --in results/full_bench_v10_precision
+    python scripts/paired_stats.py --in results/full_bench_v10_precision
+    python scripts/biostat_stats.py --in results/full_bench_v10_precision
 """
 from __future__ import annotations
 
@@ -96,6 +96,8 @@ def make_report(
     n_seeds: int | None = None,
     input_dir: str = "results/full_bench_v9",
     report_date: str | None = None,
+    benchmark_epochs: int = 250,
+    report_out: str | None = None,
 ) -> str:
     biostat = biostat or {}
     n_evals = len(rows)
@@ -103,6 +105,9 @@ def make_report(
     ds_set = {(r["suite"], r["dataset"]) for r in rows}
     method_set = {r["name"] for r in rows}
     seed_set = {int(r["seed"]) for r in rows}
+    seed_arg = ",".join(str(seed) for seed in sorted(seed_set))
+    bench_label = Path(input_dir).name or input_dir
+    report_out = report_out or f"results/SOTA_REPORT_{bench_label.upper()}.md"
     n_datasets = n_datasets or len(ds_set)
     n_methods = n_methods or len(method_set)
     n_seeds = n_seeds or len(seed_set)
@@ -140,7 +145,7 @@ def make_report(
 
     # === Compose report ===
     lines: list[str] = []
-    lines.append("# DeepMix-ICL: Benchmark Report Synchronized to `full_bench_v9`\n")
+    lines.append(f"# DeepMix-ICL: Benchmark Report Synchronized to `{bench_label}`\n")
     lines.append(f"**Date:** {report_date or date.today().isoformat()}")
     lines.append(f"**Scope:** {n_methods} methods × {n_datasets} datasets × "
                  f"{n_seeds} seeds = **{n_evals} evaluations**")
@@ -209,7 +214,7 @@ def make_report(
             f"⚠️ These {len(wilcox)} independent Wilcoxon tests are a post-hoc approximation; "
             "the Nemenyi pairwise comparison (proper Friedman post-hoc) is more "
             "conservative. See `biostat_stats.json` → `nemenyi` for the rigorous answer. "
-            f"On the canonical v9 artifact set, the Nemenyi analysis uses **N={nemenyi['n_datasets']} "
+            f"On `{input_dir}`, the Nemenyi analysis uses **N={nemenyi['n_datasets']} "
             f"datasets** with **critical difference = {nemenyi['critical_difference']:.2f}** and "
             f"shows DeepMix-ICL significantly outperforming {len(nemenyi['significantly_worse'])} "
             f"lower-ranked methods ({_format_method_list(nemenyi['significantly_worse'])}), while "
@@ -220,14 +225,32 @@ def make_report(
     # Axis 1 — predictor (TabPFN comparison)
     if "tabpfn" in wilcox:
         tab_c = wilcox["tabpfn"]
+        tab_delta = float(tab_c["mean_delta"])
+        tab_two_sided = float(tab_c.get("p_two_sided", float("nan")))
+        if np.isfinite(tab_two_sided) and tab_two_sided < 0.05 and tab_delta > 0:
+            tab_interp = (
+                "The paired task-seed test detects a small TabPFN edge; the "
+                "dataset-level Nemenyi analysis is more conservative and should "
+                "be used for rank-separation claims."
+            )
+        elif np.isfinite(tab_two_sided) and tab_two_sided < 0.05 and tab_delta < 0:
+            tab_interp = (
+                "The paired task-seed test detects a small DeepMix-ICL edge; "
+                "the dataset-level Nemenyi analysis is more conservative and "
+                "should be used for rank-separation claims."
+            )
+        else:
+            tab_interp = (
+                "The paired task-seed test does not separate DeepMix-ICL from "
+                "TabPFN at alpha=0.05; use the dataset-level Nemenyi result for "
+                "rank-separation claims."
+            )
         lines.append("## 3. Axis 1 — Predictor (shared TabPFN backbone)\n")
         lines.append(f"- Δ RMSE mean (ICL − TabPFN): {tab_c['mean_delta']:+.4f}")
         lines.append(f"- Paired Wilcoxon p (ICL better): {fmt(tab_c['p_ref_better'], 4)} → **{sig_stars(tab_c['p_ref_better'])}**")
-        lines.append(f"- Interpretation: DeepMix-ICL uses TabPFN as backbone; "
-                     f"bagging adds modest variance, so they are statistically "
-                     f"equivalent by design.")
+        lines.append(f"- Interpretation: {tab_interp}")
         lines.append("")
-        lines.append("Within this repository's canonical benchmark, TabPFN remains "
+        lines.append("Within this benchmark artifact, TabPFN remains "
                      "the strongest pure predictor by average rank, while DeepMix-ICL "
                      "stays close in predictive error and adds mixture-analysis outputs "
                      "that TabPFN alone does not provide. The supported claim here is "
@@ -352,9 +375,10 @@ def make_report(
 
     # Limitations
     lines.append("## 7. What this benchmark does NOT claim\n")
-    lines.append("1. **Not a universal TabPFN-beater.** ICL and TabPFN are "
-                 "statistically equivalent predictors (Wilcoxon p > 0.05); "
-                 "wins differ only due to random seed noise.")
+    lines.append("1. **Not a universal TabPFN-beater.** Use the paired Wilcoxon "
+                 "and Nemenyi outputs directly: the supported claim is "
+                 "TabPFN-class prediction unless both tests justify stronger "
+                 "directional language.")
     lines.append("2. **Not peer-reviewed.** Single lab, single replication.")
     lines.append("3. **Not validated on real exposome cohorts** (ECHO, ISGLOBAL, "
                  "PFAS-HOME). Synthetic NHANES-like + real NHANES metals only.")
@@ -400,10 +424,10 @@ def make_report(
     lines.append("```bash")
     lines.append("pip install -e .")
     lines.append("")
-    lines.append("# Main 3-seed benchmark")
+    lines.append("# Benchmark used for this report")
     lines.append("SCIPY_ARRAY_API=1 python scripts/run_full_benchmark.py \\")
-    lines.append("    --seeds 0,1,2 --epochs 200 --device cuda \\")
-    lines.append(f"    --out {input_dir}")
+    lines.append(f"    --seeds {seed_arg} --epochs {benchmark_epochs} --device cuda \\")
+    lines.append(f"    --out {input_dir} --resume --checkpoint-every 1")
     lines.append("")
     lines.append("# Summaries + stats")
     lines.append(f"python scripts/summarize_full_bench.py --in {input_dir}")
@@ -413,10 +437,9 @@ def make_report(
     lines.append("    --reference deepmix_icl")
     lines.append(f"python scripts/publication_tables.py --in {input_dir}")
     lines.append("")
-    lines.append("# Report narrative note")
-    lines.append("# `scripts/generate_final_report.py` still needs repair before it can be treated")
-    lines.append("# as a canonical regeneration surface; verify this markdown directly against")
-    lines.append("# paired_stats.json and biostat_stats.json until that generator is fixed.")
+    lines.append("# Regenerate this report")
+    lines.append(f"python scripts/generate_final_report.py --in {input_dir} \\")
+    lines.append(f"    --out {report_out}")
     lines.append("```\n")
 
     return "\n".join(lines)
@@ -429,10 +452,16 @@ def main() -> None:
     ap.add_argument("--biostat", default=None)
     ap.add_argument("--reference", default="deepmix_icl")
     ap.add_argument("--date", dest="report_date", default=None)
+    ap.add_argument("--benchmark-epochs", type=int, default=250)
     ap.add_argument(
         "--display-in",
         default=None,
         help="Path string to embed in reproduction commands; defaults to --in.",
+    )
+    ap.add_argument(
+        "--display-out",
+        default=None,
+        help="Path string to embed for this report's regeneration command; defaults to --out.",
     )
     args = ap.parse_args()
 
@@ -449,6 +478,8 @@ def main() -> None:
         reference=args.reference,
         input_dir=args.display_in or inp.as_posix(),
         report_date=args.report_date,
+        benchmark_epochs=args.benchmark_epochs,
+        report_out=args.display_out or args.out,
     )
     Path(args.out).write_text(md)
     print(f"Saved: {args.out}")

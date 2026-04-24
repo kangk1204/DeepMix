@@ -68,12 +68,18 @@ def nemenyi_critical_difference(n_methods: int, n_datasets: int, alpha: float = 
 
 
 def bootstrap_mean_rank_ci(
-    rows: list[dict], method: str, n_bootstrap: int = 1000, seed: int = 0
+    rows: list[dict],
+    method: str,
+    n_bootstrap: int = 1000,
+    seed: int = 0,
+    eligible_methods: set[str] | None = None,
 ) -> tuple[float, float, float]:
     """Return (mean_rank, ci_low, ci_high) by resampling datasets."""
     # Per (suite, dataset, seed): rank of `method` among all methods
     by_task: dict[tuple[str, str, int], list[tuple[str, float]]] = defaultdict(list)
     for r in rows:
+        if eligible_methods is not None and r["name"] not in eligible_methods:
+            continue
         by_task[(r["suite"], r["dataset"], int(r["seed"]))].append(
             (r["name"], float(r["prediction"]["rmse"]))
         )
@@ -103,6 +109,44 @@ def bootstrap_mean_rank_ci(
         boot.append(np.mean(vals))
     boot = np.array(boot)
     return float(np.mean([r for _, r in ranks])), float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))
+
+
+def complete_method_case_matrix(
+    methods: list[str],
+    datasets: list[tuple[str, str]],
+    matrix: np.ndarray,
+    *,
+    reference: str,
+) -> tuple[list[str], np.ndarray, dict[str, list[str]]]:
+    """Drop methods with missing dataset means before Friedman/Nemenyi ranks.
+
+    Nemenyi compares average ranks on a common block design. If a method has
+    missing dataset cells, ranking it via NaN placement can inflate or deflate
+    comparisons. The conservative policy here keeps all datasets and removes
+    methods that are incomplete across dataset-level means.
+    """
+    excluded: dict[str, list[str]] = {}
+    keep_indices: list[int] = []
+    for i, method in enumerate(methods):
+        missing = [
+            f"{suite}/{dataset}"
+            for j, (suite, dataset) in enumerate(datasets)
+            if not np.isfinite(matrix[i, j])
+        ]
+        if missing:
+            excluded[method] = missing
+        else:
+            keep_indices.append(i)
+
+    kept_methods = [methods[i] for i in keep_indices]
+    if reference not in kept_methods:
+        raise ValueError(
+            f"reference {reference!r} has missing dataset cells and cannot be used "
+            "for complete-case Nemenyi analysis"
+        )
+    if len(kept_methods) < 2:
+        raise ValueError("need at least two complete methods for Nemenyi analysis")
+    return kept_methods, matrix[keep_indices, :], excluded
 
 
 def per_dataset_paired_inference(
@@ -181,7 +225,7 @@ def selection_variance_test(rows: list[dict]) -> dict[str, Any]:
                 "n_bkmr": int(len(bkmr)),
                 "interpretation": (
                     "Reject H0: variances differ" if p_lev < 0.05
-                    else "Cannot reject H0: variances statistically equivalent"
+                    else "Cannot reject H0: no variance difference detected"
                 ),
             }
     return out
@@ -207,14 +251,29 @@ def main() -> None:
     rows = load_rows(inp)
     print(f"Loaded {len(rows)} evaluations")
 
-    methods, datasets, M = per_method_rmse_matrix(rows)
-    print(f"Methods: {len(methods)}, Datasets: {len(datasets)}")
+    all_methods, datasets, M_all = per_method_rmse_matrix(rows)
+    print(f"Methods: {len(all_methods)}, Datasets: {len(datasets)}")
+    methods, M, excluded = complete_method_case_matrix(
+        all_methods,
+        datasets,
+        M_all,
+        reference=args.reference,
+    )
+    if excluded:
+        print(
+            "Complete-case Nemenyi excludes methods with missing dataset cells: "
+            + ", ".join(sorted(excluded))
+        )
+    print(f"Complete-case methods for Nemenyi: {len(methods)}")
 
     # --- 1. Nemenyi post-hoc CD ---
     n_methods = len(methods)
     n_datasets = len(datasets)
     # Compute mean ranks across datasets
-    ranks = np.argsort(np.argsort(M, axis=0), axis=0) + 1  # rank within each dataset column
+    ranks = np.vstack([
+        stats.rankdata(M[:, j], method="average")
+        for j in range(M.shape[1])
+    ]).T
     mean_ranks = ranks.mean(axis=1)
     order = np.argsort(mean_ranks)
     cd = nemenyi_critical_difference(n_methods, n_datasets, alpha=0.05)
@@ -234,7 +293,13 @@ def main() -> None:
     print(f"\n=== Bootstrap 95% CI on mean rank (cluster-bootstrap by dataset) ===")
     for idx in order[:10]:
         m = methods[idx]
-        mr, lo, hi = bootstrap_mean_rank_ci(rows, m, n_bootstrap=1000, seed=0)
+        mr, lo, hi = bootstrap_mean_rank_ci(
+            rows,
+            m,
+            n_bootstrap=1000,
+            seed=0,
+            eligible_methods=set(methods),
+        )
         print(f"  {m:<22} mean_rank = {mr:.2f} (95% CI [{lo:.2f}, {hi:.2f}])")
 
     # --- 3. Per-dataset paired inference with Cohen's d_z ---
@@ -270,13 +335,23 @@ def main() -> None:
         "nemenyi": {
             "critical_difference": cd,
             "n_methods": n_methods,
+            "n_methods_input": len(all_methods),
             "n_datasets": n_datasets,
+            "rank_policy": "complete_method_case_dataset_mean_rmse",
+            "excluded_methods_missing_dataset_cells": excluded,
+            "datasets": [f"{suite}/{dataset}" for suite, dataset in datasets],
             "mean_ranks": {m: float(mr) for m, mr in zip(methods, mean_ranks)},
         },
         "bootstrap_rank_ci": {
             methods[idx]: dict(
                 zip(["mean_rank", "ci_low", "ci_high"],
-                    bootstrap_mean_rank_ci(rows, methods[idx], n_bootstrap=1000, seed=0))
+                    bootstrap_mean_rank_ci(
+                        rows,
+                        methods[idx],
+                        n_bootstrap=1000,
+                        seed=0,
+                        eligible_methods=set(methods),
+                    ))
             )
             for idx in order[:10]
         },

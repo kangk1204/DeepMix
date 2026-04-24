@@ -16,6 +16,7 @@ import argparse
 import json
 import time
 import warnings
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -78,6 +79,80 @@ DEFAULT_METHODS = [
 
 # Global: prior checkpoint path for deepmix_v4 (override via env or CLI)
 PRIOR_CHECKPOINT = "checkpoints/deepmix_prior_v4.pt"
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def result_key(row: dict) -> tuple[str, str, int, str]:
+    return (
+        str(row["suite"]),
+        str(row["dataset"]),
+        int(row["seed"]),
+        str(row["name"]),
+    )
+
+
+def deduplicate_rows(rows: list[dict]) -> list[dict]:
+    """Keep the first completed row for each benchmark cell."""
+    seen: set[tuple[str, str, int, str]] = set()
+    deduped: list[dict] = []
+    for row in rows:
+        key = result_key(row)
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(row)
+    return deduped
+
+
+def load_existing_rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = json.loads(path.read_text())
+    if not isinstance(rows, list):
+        raise ValueError(f"{path} must contain a JSON list")
+    return deduplicate_rows(rows)
+
+
+def write_results_atomic(path: Path, rows: list[dict]) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(rows, indent=2))
+    tmp.replace(path)
+
+
+def append_failure(path: Path, failure: dict) -> None:
+    with path.open("a") as fh:
+        fh.write(json.dumps(failure) + "\n")
+
+
+def write_metadata(
+    path: Path,
+    *,
+    args: argparse.Namespace,
+    started_at: str,
+    finished_at: str | None,
+    total_evaluations: int,
+    processed_evaluations: int,
+    successful_rows: int,
+    failed_evaluations: int,
+    skipped_existing: int,
+) -> None:
+    payload = {
+        "started_at": started_at,
+        "updated_at": utc_now_iso(),
+        "finished_at": finished_at,
+        "args": vars(args),
+        "total_evaluations": total_evaluations,
+        "processed_evaluations": processed_evaluations,
+        "successful_rows": successful_rows,
+        "failed_evaluations": failed_evaluations,
+        "skipped_existing": skipped_existing,
+    }
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2))
+    tmp.replace(path)
 
 
 def make_factory(p, q, task, **overrides):
@@ -406,10 +481,25 @@ def main():
     p.add_argument("--n-members", type=int, default=5)
     p.add_argument("--device", default="cuda")
     p.add_argument("--out", default="results/full_bench")
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="Load existing results.json and skip completed suite/dataset/seed/method cells.",
+    )
+    p.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=1,
+        help="Write results.json after this many processed evaluations; <=0 writes only at end.",
+    )
     args = p.parse_args()
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "results.json"
+    failure_path = out_dir / "failures.jsonl"
+    metadata_path = out_dir / "run_metadata.json"
+    started_at = utc_now_iso()
 
     suites = [s.strip() for s in args.suite.split(",") if s.strip()]
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
@@ -434,9 +524,16 @@ def main():
             for sd in seeds:
                 tasks.append(("nhanes_real", oc, sd))
 
-    all_rows: list[dict] = []
+    all_rows: list[dict] = load_existing_rows(out_path) if args.resume else []
+    completed = {result_key(row) for row in all_rows}
+    if args.resume and all_rows:
+        print(f"Resuming from {len(all_rows)} completed rows in {out_path}")
+    if not args.resume and failure_path.exists():
+        failure_path.write_text("")
     total = len(tasks) * len(methods)
     done = 0
+    failed = 0
+    skipped = 0
     print(f"Running {total} evaluations ({len(tasks)} task-seeds × {len(methods)} methods) on {args.device}")
     print("=" * 80)
 
@@ -449,6 +546,12 @@ def main():
         else:
             data = build_nhanes_real(name, seed)
         for method in methods:
+            key = (suite, name, seed, method)
+            if args.resume and key in completed:
+                done += 1
+                skipped += 1
+                print(f"[{done:4d}/{total}] {method:<18} SKIP existing row")
+                continue
             t0 = time.time()
             try:
                 r = eval_method(method, data, epochs=args.epochs, device=args.device,
@@ -457,16 +560,53 @@ def main():
                 r["dataset"] = name
                 r["seed"] = seed
                 all_rows.append(r)
+                completed.add(result_key(r))
                 done += 1
                 print(f"[{done:4d}/{total}] {method:<18} RMSE={r['prediction']['rmse']:.3f} "
                       f"R2={r['prediction']['r2']:+.3f} t={time.time()-t0:.1f}s")
             except Exception as e:
-                print(f"[{done+1:4d}/{total}] {method:<18} FAIL: {type(e).__name__}: {str(e)[:100]}")
                 done += 1
+                failed += 1
+                failure = {
+                    "time": utc_now_iso(),
+                    "suite": suite,
+                    "dataset": name,
+                    "seed": seed,
+                    "method": method,
+                    "error_type": type(e).__name__,
+                    "error": str(e),
+                }
+                append_failure(failure_path, failure)
+                print(f"[{done:4d}/{total}] {method:<18} FAIL: {type(e).__name__}: {str(e)[:100]}")
+            if args.checkpoint_every > 0 and done % args.checkpoint_every == 0:
+                write_results_atomic(out_path, all_rows)
+                write_metadata(
+                    metadata_path,
+                    args=args,
+                    started_at=started_at,
+                    finished_at=None,
+                    total_evaluations=total,
+                    processed_evaluations=done,
+                    successful_rows=len(all_rows),
+                    failed_evaluations=failed,
+                    skipped_existing=skipped,
+                )
 
-    out_path = out_dir / "results.json"
-    out_path.write_text(json.dumps(all_rows, indent=2))
+    write_results_atomic(out_path, all_rows)
+    write_metadata(
+        metadata_path,
+        args=args,
+        started_at=started_at,
+        finished_at=utc_now_iso(),
+        total_evaluations=total,
+        processed_evaluations=done,
+        successful_rows=len(all_rows),
+        failed_evaluations=failed,
+        skipped_existing=skipped,
+    )
     print(f"\nSaved {len(all_rows)} rows to {out_path}")
+    if failed:
+        print(f"Recorded {failed} failures in {failure_path}")
 
 
 if __name__ == "__main__":
