@@ -52,35 +52,42 @@ integration logic**, not any individual estimand.
 - 153 regression tests
 - No additional infrastructure (no MCMC, no R bridge required for base use)
 
-### 3. Axis 1 — Prediction benchmark (v8)
+### 3. Axis 1 — Prediction benchmark (v9)
 
-**Data**: 29 methods × 20 datasets × 3 seeds = **1740 evaluations**.
+**Data**: 32 methods × 20 datasets × 3 seeds = **1854 evaluations**.
 - Synthetic: 7 NHANES-like scenarios (easy/hard/highdim/sparse/very_highdim/small_n/noisy)
 - Tabular public: california_housing, diabetes, wine_quality_red, abalone,
   concrete, energy_efficiency, airfoil_self_noise
 - Real NHANES (2015-2018): bmi, cholesterol, hba1c, waist, weight, arm_circumference
 
-**Method families** (29 total): linear (OLS, Ridge, Lasso, Elastic Net,
+**Method families** (32 total): linear (OLS, Ridge, Lasso, Elastic Net,
 Adaptive Lasso, Group Lasso, Sparse Group Lasso, PLS, PCR, ERS), trees
 (RF, XGBoost, CatBoost, LightGBM, BART, Decision Tree), kernel (BKMR-surrogate,
-KRR, SVR), env-tox-specific (WQS, qgcomp), causal/semi-parametric (DML,
+BKMR-R surrogate label, KRR, SVR), env-tox-specific (WQS, qgcomp, R-bridge
+surrogate labels for WQS/qgcomp), causal/semi-parametric (DML,
 Super Learner, GAM), deep tabular (MLP, FT-Transformer, TabPFN), DeepMix
 family (v3, ensemble, ICL).
 
 **Statistical protocol**:
-- Friedman omnibus (χ² ≈ 1140, p < 10⁻²⁰⁰)
-- Nemenyi pairwise post-hoc (α=0.05, CD=10.05)
+- Friedman omnibus (χ² = 480.41, p < 10⁻²⁰⁰)
+- Nemenyi pairwise post-hoc (α=0.05, CD=11.12)
 - Cluster bootstrap 95% CI on mean rank (1000 resamples by dataset)
 - Per-dataset paired Cohen's d_z + t-test
 
 **Headline result**:
-- TabPFN: mean rank 1.50 [1.42, 2.47], 14 dataset wins
-- **DeepMix-ICL: mean rank 2.35 [1.83, 3.52]**, 3 dataset wins — Nemenyi ns vs TabPFN (shared backbone, bootstrap CI overlap)
-- BKMR-surrogate: rank 16.30 — significantly beaten
-- 17 of 28 competing methods significantly beaten (Nemenyi α=0.05)
+- TabPFN: task-level mean rank 2.00, 31 task wins; dataset-level mean rank 1.55
+- **DeepMix-ICL: task-level mean rank 2.72, 14 task wins; dataset-level mean rank 2.45**
+- DeepMix-ICL remains **not statistically distinguishable from TabPFN** on the current canonical benchmark (paired Wilcoxon `p_ref_better=1.0000`; Nemenyi ns at the dataset level)
+- DeepMix-ICL is significantly better than **21 lower-ranked methods** under the rigorous Nemenyi comparison, including every env-tox-specific or surrogate comparator in this benchmark
 
 **Figure 1**: Benchmark rank-aggregate bar chart with Nemenyi CD annotation.
 **Figure 2**: Per-dataset RMSE heatmap (methods × datasets).
+
+**Canonical artifact map for §3**:
+- `results/full_bench_v9/results.json` — raw benchmark outputs
+- `results/full_bench_v9/paired_stats.json` — task-level ranks, wins, and paired Wilcoxon vs `deepmix_icl`
+- `results/full_bench_v9/biostat_stats.json` — dataset-level Nemenyi, bootstrap rank CI, and per-dataset paired effects
+- `results/SOTA_REPORT_V9_FINAL.md` — narrative summary only; numbers must trace back to the JSON artifacts above
 
 ### 4. Axis 2 — ψ (overall mixture effect) ground-truth recovery
 
@@ -262,13 +269,15 @@ contribution.
 
 ## Status
 
-- §3 (prediction benchmark v9, 32 methods): **data complete**, figures pending
+- §3 (prediction benchmark v9, 32 methods): **data complete**, claim wording now locked to “TabPFN-class / not statistically distinguishable from TabPFN”; figures pending
 - §4 (ψ recovery): **data complete**, figure pending
 - §5 (interaction recovery): **data complete (fair config)**, figure pending
-- §6 (ablation): **partial data** (A0-A3 on one scenario); full sweep pending
-- §7 (NHANES case study): `publication_report()` API exists; narrative pending
+- §6 (ablation): **partial data** (A0-A3 on `hard`, seed 0); minimal next evidence is A4 + A5 on the same split, then one robustness replicate
+- §7 (NHANES case study): `publication_report()` API exists and legacy PNG outputs exist, but provenance-ready `publication_report()` assets / `.source` sidecars are still missing
 - §8.x (extensions T2.1-T3.3): **implemented + smoke-tested**, narrative pending
 
 **Draft-ready to start writing**: §1, §2, §3, §4, §5, §8, §10.
-**Pending before submission**: complete §6 ablation, §7 case study narrative,
-fold T2/T3 extension results into §8.
+**Pending before submission**: finish the minimal §6 ablation evidence (A4, A5,
+plus one robustness replicate), package §7 NHANES outputs with explicit source
+commands, and fold T2/T3 extension results into §8 without overstating ψ or
+interaction superiority.
