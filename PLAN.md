@@ -4,6 +4,7 @@
 - Iter 1: initial plan seeded from the user's request and a bootstrap audit of the current repo, scripts, results, and manuscript-facing files
 - Iter 1 update: canonical benchmark artifact map re-confirmed against `results/full_bench_v9/*.json`; stale copied report text repaired by regenerating `results/SOTA_REPORT_V9_FINAL.md` from current paired/biostat outputs; next loop should focus on remaining manuscript-package gaps rather than benchmark version drift
 - Iter 1 strategy update: final paper angle narrowed to “TabPFN-class predictive performance plus stronger integrated interpretability”; future work should support that claim directly instead of chasing raw predictor-SOTA wording
+- Iter 1 gap-triage update: verified that the remaining blockers are narrower than “redo the paper” — the ablation evidence is still only a stale partial `A0`–`A3` single-scenario log under `results/ablation/run.log`, `outputs/manuscript/` is still empty except `.gitkeep`, and the current NHANES artifact area is not yet a manuscript-ready reproducible package
 
 ## Research question
 Can this repository be upgraded from a partially synchronized analysis pipeline into a publication-ready DeepMix-ICL methods package whose claims are tightly anchored to canonical benchmark, recovery-study, and case-study artifacts, while landing on the more defensible angle of TabPFN-class prediction plus stronger integrated interpretability?
@@ -43,6 +44,23 @@ This iteration may not claim:
 7. Run an adversarial review focused on the two failure modes most likely to get rejected:
    - overclaiming predictor superiority over TabPFN
    - calling interpretability “superior” without direct evidence
+
+## Verified minimal remaining worklist
+
+### must-run ablations
+1. Refresh ablation evidence beyond the stale partial `A0`–`A3` single-scenario output in `results/ablation/run.log`; there is currently no complete reproducible `A0`–`A5` artifact in the repo that can support the manuscript's ablation section.
+2. Minimal acceptable rerun: one explicit `A0`–`A5` sweep with predictive-retention metrics (`RMSE`, coverage, interval width, `n_selected`, ψ CI width) plus exact regeneration command provenance.
+3. If compute is tight, the highest-value ablation question is whether `A4` (BH-FDR) and `A5` (full DeepMix-ICL) add manuscript-relevant interpretability outputs beyond `A3` without materially degrading TabPFN-class prediction.
+
+### NHANES/package tasks
+1. Build the first real manuscript package under `outputs/manuscript/`; the directory is currently empty except `.gitkeep`, so Gate 3 cannot pass yet.
+2. Re-run or re-package the NHANES case-study artifacts with exact source commands; the current repo only exposes legacy `results/nhanes/*.png` files plus an empty `results/nhanes/run.log`, which is insufficient for a publication-ready case-study bundle.
+3. Freeze a claim-to-artifact map that ties every manuscript-facing benchmark / recovery / NHANES statement to current canonical JSON or to a newly regenerated reproducible package.
+
+### claim-narrowing fallback
+1. If the ablation rerun is not worth the cost this iteration, explicitly downgrade the paper package to say that module-by-module ablation completeness is still pending rather than implying that every component contribution has been re-validated.
+2. If NHANES packaging is not regenerated, keep the real-data section as a provisional demonstration and avoid any wording that implies publication-ready epidemiologic packaging.
+3. Keep the predictive claim at “TabPFN-class / not statistically distinguishable from TabPFN,” and reserve any “stronger” interpretability wording for cases with direct artifact evidence rather than API surface area alone.
 
 ## Canonical artifact if this iteration succeeds
 The current canonical evidence map remains:

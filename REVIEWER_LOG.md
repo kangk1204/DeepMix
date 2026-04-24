@@ -27,3 +27,21 @@ The strongest rejection path is overclaiming on prediction while under-proving t
 
 ### What would change my mind
 Keep the predictive claim narrow (“TabPFN-class / not statistically distinguishable from TabPFN”), then show that the additional interpretation stack is genuinely more useful or more complete via direct artifacts, minimal ablations, and case-study packaging.
+
+## Iteration 1 gap-triage review — 2026-04-24
+
+Reviewing as: skeptical methods reviewer after repo-grounded gap audit
+
+### Critiques
+
+**Major** The manuscript still does not have a defendable ablation section. The repo evidence I can currently inspect is only `results/ablation/run.log`, which captures a single `hard` scenario at `seed=0` and stops at `A3`; that is not enough to support a full `A0`–`A5` component-contribution narrative.
+
+**Major** The NHANES case study is not packaged at manuscript standard yet. `outputs/manuscript/` is empty except `.gitkeep`, `results/nhanes/` only has legacy PNGs plus an empty `run.log`, and `results/real_nhanes/` is empty, so I still cannot trace a publication-ready case-study package back to exact regeneration commands.
+
+**Minor** The narrowed claim is now much more credible than the old predictor-SOTA pitch, but “stronger integrated interpretability” should still be treated as provisional wording until the ablation and NHANES packaging gaps are either closed or explicitly narrowed away.
+
+### Strongest single objection
+The current repo can support the benchmark-parity claim, but it still cannot support a fully packaged methods-paper claim that every promised interpretation module has been freshly validated and manuscript-packaged.
+
+### What would change my mind
+Either (a) produce the smallest reproducible `A0`–`A5` ablation artifact plus a provenance-stamped NHANES/manuscript package, or (b) narrow the manuscript so it stops implying those missing pieces are already publication-ready.

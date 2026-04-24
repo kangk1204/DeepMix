@@ -150,3 +150,8 @@ Methods-paper standard with honest preprint readiness first. Candidate venues al
   - The preferred landing claim is no longer “best predictor overall,” but “TabPFN-class predictive performance with a stronger integrated interpretation stack.”
   - The current v9 benchmark supports “not statistically distinguishable from TabPFN at the present benchmark scale” more cleanly than any claim that DeepMix-ICL beats TabPFN overall.
   - To justify “superior” or “stronger” interpretability, the manuscript must point to direct artifact evidence: trained-gate outputs, BH-FDR selection artifacts, dose-response and publication-report assets, psi recovery, interaction recovery, and any minimal ablations that show predictive retention while those interpretation modules are added.
+- Iteration 1 gap-triage update — 2026-04-24:
+  - The ablation evidence is still incomplete in the current repo state: `results/ablation/` contains only `run.log`, and that file shows a single `hard` scenario at `seed=0` with `A0`–`A3` only, not a complete reproducible `A0`–`A5` artifact.
+  - The manuscript package is not started yet in the working tree: `outputs/manuscript/` still contains only `.gitkeep`.
+  - The NHANES case-study package is also incomplete: `results/nhanes/` currently contains legacy PNG outputs plus an empty `run.log`, while `results/real_nhanes/` is empty, so exact manuscript-facing provenance is still missing.
+  - As a result, the next loop should treat the remaining work as a narrow three-way choice: run the smallest defensible ablation refresh, build a provenance-stamped NHANES/manuscript package, or explicitly narrow the manuscript claims so those missing assets are no longer implied.

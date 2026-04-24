@@ -113,3 +113,55 @@ python scripts/generate_final_report.py --in results/full_bench_v9 \
 
 ### Reproduction command
 `Loop-control update only: strategy shift recorded in INSTRUCTIONS.md, CONTEXT.md, PLAN.md, STATE.md, RUBRIC.md, LAB_NOTEBOOK.md, and REVIEWER_LOG.md.`
+
+## Iteration 1 gap-triage addendum — 2026-04-24
+
+### Hypothesis tested
+If the benchmark claim is now stable, then a repo-grounded gap audit should reduce the remaining work to a small explicit list: the minimum ablation rerun, the minimum NHANES/manuscript packaging work, and the exact claim-narrowing fallback if those runs are not worth doing.
+
+### Methods used this iteration
+- Re-read the loop-control files and current task brief
+- Audited the current artifact surfaces for the three open paper pillars:
+  - ablation support under `results/ablation/`
+  - NHANES case-study packaging under `results/nhanes/` and `results/real_nhanes/`
+  - manuscript package readiness under `outputs/manuscript/`
+- Cross-checked the canonical evidence sources still available for the current paper angle:
+  - `results/full_bench_v9/{paired_stats.json,biostat_stats.json}`
+  - `results/truth_recovery/truth_recovery_psi.json`
+  - `results/interaction_recovery/interaction_recovery.json`
+  - `results/semi_synthetic_v2/results.json`
+
+### Key results
+- `results/ablation/` currently contains only `run.log`, and that log documents a single `hard` scenario at `seed=0` with `A0`–`A3`; there is no complete saved `A0`–`A5` artifact to support the current manuscript-outline ablation claims.
+- `outputs/manuscript/` is still empty except `.gitkeep`, so the manuscript-package gate is still structurally failing even before any content review.
+- `results/nhanes/` contains legacy PNG outputs plus an empty `run.log`, while `results/real_nhanes/` is empty; therefore the repo does not yet contain a reproducible manuscript-ready NHANES package with exact source provenance.
+- The canonical evidence for the narrowed paper angle remains intact: v9 benchmark parity with TabPFN is supported by `paired_stats.json` and `biostat_stats.json`, while interpretability-related evidence is still split across truth recovery, interaction recovery, and semi-synthetic NHANES outputs rather than a single packaged manuscript bundle.
+
+### Integrity checklist
+- No peeking: PASS
+- No silent multiple testing: PASS, this was a packaging/gap audit only
+- No cherry-picked baseline: PASS, no benchmark families were changed
+- No unjustified outlier removal: PASS, no data filtered
+- No asymmetric tuning: PASS, no reruns performed
+- No leakage: PASS, read-only audit of existing artifacts
+- No scope creep in claims: PASS, the worklist narrowed claims instead of expanding them
+- No fabricated citations or data: PASS
+- No stale copy-forward numbers from older benchmark versions: PASS in the audited loop-control files; remaining risk now comes from incomplete packaging rather than copied benchmark numbers
+- No surrogate-to-canonical label slippage: PASS, gap triage preserved the distinction between canonical JSON evidence and manuscript-facing packaging
+
+### Reviewer critiques (summary, full text in REVIEWER_LOG.md)
+- The paper still lacks a complete ablation artifact and a manuscript-ready NHANES package, so “stronger integrated interpretability” is still only partially packaged as evidence.
+
+### Decision for next iteration
+- Outcome: continue
+- Rationale: the remaining work is now explicit and small enough to prioritize rather than broad strategy churn
+- Specific change to plan: promote the verified minimal worklist (ablation refresh, NHANES/package build, claim-narrowing fallback) to the main resume target
+
+### Reproduction command
+```bash
+find results/ablation -maxdepth 2 -type f | sort
+sed -n '1,120p' results/ablation/run.log
+find outputs/manuscript -maxdepth 3 -type f | sort
+find results/nhanes -maxdepth 4 -type f | sort
+find results/real_nhanes -maxdepth 3 -type f | sort
+```
