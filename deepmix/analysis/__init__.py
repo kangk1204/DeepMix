@@ -4,6 +4,11 @@ from .conformal import (
     split_conformal_from_ensemble,
 )
 from .dose_response import dose_response_single, interaction_surface
+from .mixture_insights import (
+    mixture_insight_cards,
+    pairwise_synergy_screen,
+    write_insight_cards_markdown,
+)
 from .overall_effect import overall_mixture_effect
 from .permutation import permutation_importance
 from .pvalues import permutation_pvalues
@@ -21,6 +26,9 @@ __all__ = [
     "bootstrap_mixture_weights",
     "dose_response_single",
     "interaction_surface",
+    "mixture_insight_cards",
+    "pairwise_synergy_screen",
+    "write_insight_cards_markdown",
     "overall_mixture_effect",
     "permutation_importance",
     "permutation_pvalues",

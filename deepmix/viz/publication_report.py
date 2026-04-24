@@ -375,6 +375,53 @@ def publication_report(
         out_path=outdir / "interactions.png", device=sota.device,
     )
 
+    # Researcher-facing cards: component evidence + prioritized combinations.
+    from ..analysis.mixture_insights import (
+        mixture_insight_cards,
+        pairwise_synergy_screen,
+        write_insight_cards_markdown,
+    )
+
+    importance = np.asarray(weights.get("importance", weights["gate_mean"]))
+    candidate_count = min(p, max(2, top_k, top_pairs + 2))
+    candidate_indices = np.argsort(-importance)[:candidate_count].tolist()
+    interaction_screen = {"pairs": [], "score_type": "friedman_h2", "grid_size": 8}
+    if top_pairs > 0 and len(candidate_indices) >= 2:
+        try:
+            def _surface_predict(Xq, Cq):
+                if getattr(sota, "backend", None) == "tabpfn_hybrid" and getattr(sota, "_tabpfn_members", []):
+                    return sota._tabpfn_predict(Xq, Cq)[0]
+                from ..training.trainer import ensemble_predict
+                return ensemble_predict(sota.members, Xq, Cq, return_std=False, device=sota.device)
+
+            interaction_screen = pairwise_synergy_screen(
+                _surface_predict,
+                X,
+                C,
+                candidate_indices=candidate_indices,
+                names=names,
+                grid_size=8,
+                max_pairs=top_pairs,
+            )
+        except Exception as e:
+            interaction_screen = {
+                "pairs": [],
+                "score_type": "friedman_h2",
+                "grid_size": 8,
+                "error": f"{type(e).__name__}: {e}",
+            }
+
+    insights = mixture_insight_cards(
+        weights,
+        pvalues=rep.get("pvalues"),
+        interaction_screen=interaction_screen,
+        names=names,
+        top_k=top_k,
+        top_pairs=top_pairs,
+    )
+    rep["insight_cards"] = insights
+    write_insight_cards_markdown(insights, outdir / "insight_cards.md")
+
     # Exposure network using empirical correlation of X
     try:
         corr = np.corrcoef(X.T)
@@ -401,5 +448,7 @@ def publication_report(
 
     with (outdir / "report.json").open("w") as f:
         json.dump(_to_list(rep), f, indent=2, default=str)
+    with (outdir / "insight_cards.json").open("w") as f:
+        json.dump(_to_list(insights), f, indent=2, default=str)
 
     return {"report": rep, "outdir": str(outdir)}

@@ -13,10 +13,11 @@ Environmental Health Perspectives (applied-methods track).
 DeepMix-ICL is not a new predictor. It is a **methodological pipeline** that
 layers env-tox interpretability (Hard-Concrete gates + split-conformal
 intervals + BH-FDR permutation-based importance + multi-estimator ψ + dose-
-response + interaction surfaces) on top of a bagged TabPFN predictor, with
-classical estimators (BKMR-surrogate, qgcomp) exposed as alternative
-backends where they dominate. The contribution is the **selection and
-integration logic**, not any individual estimand.
+response + interaction surfaces + beginner-facing mixture insight cards) on
+top of a bagged TabPFN predictor, with classical estimators (BKMR-surrogate,
+qgcomp) exposed as alternative backends where they dominate. The contribution
+is the **selection, explanation, and integration logic**, not any individual
+estimand.
 
 ---
 
@@ -45,6 +46,8 @@ integration logic**, not any individual estimand.
 - BH-FDR permutation-based importance for selection-stability signal
 - Multi-estimator ψ: `mixture_effect_psi(estimator={"tabpfn","qgcomp","bkmr_proxy"})`
 - Faithful TabPFN dose-response + interaction surface
+- Mixture Insight Cards: plain-language component and combination cards that
+  label evidence tiers without converting predictive screens into causal claims
 
 #### 2.2 Implementation
 - Python + PyTorch + scikit-learn + TabPFN
@@ -166,7 +169,8 @@ Apply DeepMix-ICL to NHANES blood-metals → HbA1c / cholesterol / waist,
 with and without NHANES survey weights.
 
 **Output**: `publication_report()` → PIP bar, dose-response, interaction
-heatmap, exposure network, LaTeX table.
+heatmap, exposure network, LaTeX table, `insight_cards.md`, and
+`insight_cards.json`.
 
 **Comparison**: Gates vs BKMR-surrogate PIP on same data; ψ point estimates
 for each outcome with 3-way estimator report.
@@ -210,9 +214,9 @@ DeepMix-ICL is the first tool to bundle (i) TabPFN-class prediction,
 (ii) trained-in Hard-Concrete gate selection, (iii) split-conformal
 intervals, (iv) BH-FDR permutation importance, (v) multi-estimator ψ,
 (vi) faithful TabPFN dose-response, (vii) pairwise interaction surface,
-with rigorous statistical benchmarking and transparent ground-truth
-recovery studies. The integration — not any single component — is the
-contribution.
+(viii) beginner-readable mixture insight cards, with rigorous statistical
+benchmarking and transparent ground-truth recovery studies. The integration
+— not any single component — is the contribution.
 
 ---
 
@@ -258,6 +262,11 @@ contribution.
 - **T2.2 faithful TabPFN explainer**: `DeepMixSOTA.distill_gates_from_tabpfn()`
   post-hoc aligns gates with TabPFN permutation importance. Smoke-test
   report: `results/faithful_explainer/REPORT.md`.
+- **T2.4 mixture insight cards**: `deepmix.analysis.mixture_insights` converts
+  gates, BH-adjusted predictive importance, and pairwise H² screens into
+  component / combination evidence cards. These cards are designed for
+  environmental-health users who need to see "which mixture signal should I
+  follow up?" without mistaking predictive support for causality.
 - **T2.3 semi-synthetic NHANES validation**: `scripts/semi_synthetic_nhanes.py`
   uses real NHANES metal-correlation Σ to generate cohorts with closed-form
   ground-truth ψ. Extended report: `results/semi_synthetic_v2/REPORT.md`.

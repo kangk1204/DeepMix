@@ -37,4 +37,6 @@ def test_publication_report_smoke(tmp_path):
     assert (report_dir / "pip_bar.png").exists()
     assert (report_dir / "dose_response.png").exists()
     assert (report_dir / "summary_table.tex").exists()
+    assert (report_dir / "insight_cards.md").exists()
+    assert (report_dir / "insight_cards.json").exists()
     assert (report_dir / "report.json").exists()

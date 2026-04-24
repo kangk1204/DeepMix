@@ -48,6 +48,10 @@ intervals, and permutation-based importance scoring with BH-FDR control.
   exchangeable coverage, bootstrap/ensemble CIs on mixture weights, and
   per-feature permutation-based importance scoring with Benjamini–Hochberg
   FDR control.
+- **Beginner-readable mixture cards**: `publication_report()` now emits
+  `insight_cards.md` and `insight_cards.json`, turning gates, BH-adjusted
+  predictive screens, and pairwise interaction-priority scores into concise
+  component and combination follow-up statements.
 
 ## Benchmark summary (17 datasets × 3 seeds, v7 leakage-free)
 
@@ -194,6 +198,7 @@ For any trained `DeepMixSOTA` model:
 | 90% predictive intervals      | `sota.predict(..., return_interval=True)` |
 | Permutation p-values + BH-FDR | `sota.permutation_pvalues(...)`       |
 | Full diagnostics report       | `sota.report(X_val, Y_val, C_val)`    |
+| Beginner insight cards        | `sota.publication_report(...)`        |
 | Single-feature dose–response  | `analysis.dose_response_single(model, X, idx)` |
 | Bivariate interaction surface | `analysis.interaction_surface(model, X, i, j)` |
 | Overall mixture ΔY            | `analysis.overall_mixture_effect(model, X)`    |
