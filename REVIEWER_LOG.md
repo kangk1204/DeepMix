@@ -45,3 +45,21 @@ The current repo can support the benchmark-parity claim, but it still cannot sup
 
 ### What would change my mind
 Either (a) produce the smallest reproducible `A0`–`A5` ablation artifact plus a provenance-stamped NHANES/manuscript package, or (b) narrow the manuscript so it stops implying those missing pieces are already publication-ready.
+
+## Precision benchmark launch review — 2026-04-24
+
+Reviewing as: skeptical methods reviewer of the new benchmark plan
+
+### Critiques
+
+**Major if ignored** Do not promote partial `results/full_bench_v10_precision/` outputs. The directory is a running artifact until `run_metadata.json` has non-null `finished_at` and postprocessing has regenerated all dependent artifacts.
+
+**Major if ignored** Higher seed count improves precision but does not automatically justify "DeepMix beats TabPFN." The refreshed report must still use paired Wilcoxon and complete-case Nemenyi evidence before changing the TabPFN-class claim.
+
+**Minor** The corrected v9 Nemenyi analysis now excludes incomplete R bridge rows from the complete-case rank matrix. This is more defensible than NaN ranking, but manuscript language should disclose incomplete canonical R bridge coverage rather than hiding it.
+
+### Strongest single objection
+The risk is not launching the benchmark; the risk is treating an automatically generated v10 report as canonical without checking failed rows, missing methods, and the DeepMix-ICL vs TabPFN direction.
+
+### What would change my mind
+After completion, show `run_metadata.json`, `failures.jsonl` if present, `paired_stats.json`, `biostat_stats.json`, and the regenerated report side by side. Promote v10 only if those artifacts agree and claim language remains evidence-bounded.

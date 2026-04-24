@@ -165,3 +165,64 @@ find outputs/manuscript -maxdepth 3 -type f | sort
 find results/nhanes -maxdepth 4 -type f | sort
 find results/real_nhanes -maxdepth 3 -type f | sort
 ```
+
+## Precision full benchmark launch addendum — 2026-04-24
+
+### User request
+Run a more precise full benchmark and update results, even if it takes multiple days.
+
+### Methods used
+- Added benchmark checkpoint/resume support before launching the expensive run.
+- Corrected dataset-level Nemenyi statistics to use a complete-method case matrix rather than ranking incomplete R bridge rows through NaNs.
+- Repaired final-report generation so it is not v9-hardcoded and no longer describes DeepMix-ICL/TabPFN as "statistically equivalent by design" when paired evidence shows a small TabPFN edge.
+- Added `scripts/postprocess_full_benchmark.py` so completed long runs automatically regenerate all downstream artifacts.
+- Smoke-tested the full chain on `outputs/results/bench_smoke_precision_20260424T022137Z`.
+
+### Current long-running command
+The full precision run is active in tmux session `deepmix_v10_precision`:
+
+```bash
+SCIPY_ARRAY_API=1 python scripts/run_full_benchmark.py \
+  --suite nhanes_like,tabular,nhanes_real \
+  --scenarios easy,hard,highdim,sparse,very_highdim,small_n,noisy \
+  --tabular_datasets california_housing,diabetes,wine_quality_red,abalone,airfoil_self_noise,concrete,energy_efficiency \
+  --nhanes_outcomes bmi,cholesterol,hba1c,arm_circumference,waist,weight \
+  --seeds 0,1,2,3,4,5,6,7,8,9 \
+  --epochs 200 --n-members 5 --device cuda \
+  --out results/full_bench_v10_precision \
+  --resume --checkpoint-every 1
+```
+
+This is `20 datasets × 10 seeds × 32 methods = 6400` evaluations. The run writes `results.json` and `run_metadata.json` after each processed evaluation.
+
+### Automatic postprocess command
+The postprocess watcher is active in tmux session `deepmix_v10_postprocess`:
+
+```bash
+python scripts/postprocess_full_benchmark.py \
+  --in results/full_bench_v10_precision \
+  --report-out results/SOTA_REPORT_V10_PRECISION.md \
+  --date 2026-04-24 \
+  --benchmark-epochs 200 \
+  --display-in results/full_bench_v10_precision \
+  --display-out results/SOTA_REPORT_V10_PRECISION.md \
+  --wait --poll-seconds 300
+```
+
+### Verification performed before launch
+```bash
+pytest -q tests/test_benchmark_reporting.py tests/test_run_full_benchmark_resume.py tests/test_mixture_insights.py tests/test_publication_report.py
+python -m py_compile scripts/run_full_benchmark.py scripts/biostat_stats.py scripts/generate_final_report.py tests/test_benchmark_reporting.py tests/test_run_full_benchmark_resume.py
+git diff --check
+SCIPY_ARRAY_API=1 python scripts/run_full_benchmark.py --suite nhanes_like --scenarios small_n --seeds 0,1,2,3,4 --methods ols,tabpfn,deepmix_icl --epochs 3 --n-members 1 --device cuda --out outputs/results/bench_smoke_precision_20260424T022137Z --resume --checkpoint-every 1
+python scripts/postprocess_full_benchmark.py --in outputs/results/bench_smoke_precision_20260424T022137Z --report-out outputs/results/bench_smoke_precision_20260424T022137Z/SOTA_REPORT_SMOKE_AUTO.md --date 2026-04-24 --benchmark-epochs 3 --display-in outputs/results/bench_smoke_precision_20260424T022137Z --display-out outputs/results/bench_smoke_precision_20260424T022137Z/SOTA_REPORT_SMOKE_AUTO.md
+```
+
+### Interim status
+- At launch verification, `run_metadata.json` showed the full run active with successful checkpoint writes and no failures.
+- `results/full_bench_v10_precision/` is not yet promoted as canonical; it remains a running artifact until `finished_at` is non-null and postprocess completes.
+
+### Decision
+- Outcome: continue asynchronously.
+- Rationale: the requested full benchmark is too long for a single interactive turn, but durable tmux execution and postprocess automation are in place.
+- Next review: inspect `results/full_bench_v10_precision/{results.json,paired_stats.json,biostat_stats.json,postprocess_metadata.json}` and `results/SOTA_REPORT_V10_PRECISION.md` after completion before changing manuscript claims.
