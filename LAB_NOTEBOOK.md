@@ -89,3 +89,27 @@ python scripts/publication_tables.py --in results/full_bench_v9
 python scripts/generate_final_report.py --in results/full_bench_v9 \
   --out results/SOTA_REPORT_V9_FINAL.md --date 2026-04-24
 ```
+
+## Iteration 1 strategy addendum — 2026-04-24
+
+### Strategic decision
+- Final paper angle should not be “DeepMix beats TabPFN overall.”
+- Final paper angle should be: DeepMix-ICL preserves TabPFN-class predictive performance while offering a stronger integrated interpretation stack for environmental-mixture analysis.
+
+### Why this angle is more defensible
+- The current canonical benchmark supports top-tier / TabPFN-class performance more clearly than outright predictor superiority.
+- The repository’s distinctive contribution is not a new predictor family; it is the combination of prediction, trained gates, calibrated selection, mixture-effect estimation, dose-response outputs, interaction recovery, and publication-facing reporting.
+- Reviewer risk is highest when those two ideas are blurred; the manuscript should win by narrowing the predictive claim and strengthening the interpretation evidence.
+
+### What the next iteration must prove
+- Predictive claim: “not statistically distinguishable from TabPFN at the current benchmark scale” remains synchronized to `results/full_bench_v9/{results.json,paired_stats.json,biostat_stats.json}`.
+- Interpretability claim: any use of “stronger” or “superior” must be tied to direct artifacts such as gates/FDR outputs, dose-response/reporting assets, psi recovery, interaction recovery, and the minimal missing ablations.
+- Packaging claim: NHANES and manuscript assets must be regenerated with exact `.source` provenance.
+
+### Decision for next iteration
+- Outcome: continue
+- Rationale: the benchmark story is now stable enough; the manuscript now needs a direct interpretability-evidence package rather than more benchmark-rank polishing.
+- Specific change to plan: prioritize claim-to-artifact mapping, minimal ablations, and NHANES package completeness.
+
+### Reproduction command
+`Loop-control update only: strategy shift recorded in INSTRUCTIONS.md, CONTEXT.md, PLAN.md, STATE.md, RUBRIC.md, LAB_NOTEBOOK.md, and REVIEWER_LOG.md.`

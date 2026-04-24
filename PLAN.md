@@ -3,24 +3,46 @@
 ## Change log
 - Iter 1: initial plan seeded from the user's request and a bootstrap audit of the current repo, scripts, results, and manuscript-facing files
 - Iter 1 update: canonical benchmark artifact map re-confirmed against `results/full_bench_v9/*.json`; stale copied report text repaired by regenerating `results/SOTA_REPORT_V9_FINAL.md` from current paired/biostat outputs; next loop should focus on remaining manuscript-package gaps rather than benchmark version drift
+- Iter 1 strategy update: final paper angle narrowed to “TabPFN-class predictive performance plus stronger integrated interpretability”; future work should support that claim directly instead of chasing raw predictor-SOTA wording
 
 ## Research question
-Can this repository be upgraded from a partially synchronized analysis pipeline into a publication-ready DeepMix-ICL methods package whose claims are tightly anchored to canonical benchmark, recovery-study, and case-study artifacts?
+Can this repository be upgraded from a partially synchronized analysis pipeline into a publication-ready DeepMix-ICL methods package whose claims are tightly anchored to canonical benchmark, recovery-study, and case-study artifacts, while landing on the more defensible angle of TabPFN-class prediction plus stronger integrated interpretability?
 
 ## Hypothesis for this iteration
-If the loop first reconciles narrative claims with the current canonical v9 benchmark and auxiliary JSON artifacts, then completes the missing paper-critical gaps (especially stale report text, ablation completeness, NHANES case-study packaging, and manuscript asset reproducibility), the repo can support a defensible manuscript without overclaiming predictor novelty.
+If the loop explicitly reframes the paper around predictive parity with TabPFN and then packages direct evidence for the interpretation stack advantage, the manuscript can become both stronger and easier to defend than a generic “SOTA predictor” pitch.
 
 ## Claim boundary for this iteration
-This iteration may claim only that the repo has an existing multi-axis analysis pipeline with identifiable canonical outputs and identifiable manuscript gaps. It may not claim new performance improvements, completed ablations, or finished case-study evidence until those outputs are regenerated or explicitly verified.
+This iteration may claim:
+
+- DeepMix-ICL is a top-tier or TabPFN-class predictor at the current benchmark scale
+- DeepMix-ICL is not statistically distinguishable from TabPFN on the current canonical benchmark unless stronger evidence emerges
+- the paper's upside should come from the integrated interpretation stack, but only where that advantage is tied to direct supporting artifacts
+
+This iteration may not claim:
+
+- that DeepMix-ICL beats TabPFN overall as a predictor
+- that interpretability is “superior” without direct comparative or recovery-based evidence
+- that missing ablation or NHANES packaging work is complete before those assets are regenerated and reviewed
 
 ## Experiments / analyses / fixes to run this iteration
-1. Audit the current pipeline end-to-end against canonical artifacts and list all stale or contradictory manuscript-facing claims.
-2. Freeze the canonical artifact policy for benchmark, psi recovery, interaction recovery, and semi-synthetic NHANES evidence.
-3. Repair scripts or report-generation paths that still point to old benchmark versions or copied statistics. ✅ Repaired: report-generation defaults and reproduction commands now target `results/full_bench_v9`, and the stale copied Nemenyi sentence was removed from the checked-in report.
-4. Regenerate or verify manuscript-facing benchmark summaries and publication tables from the chosen canonical JSON files. ✅ Verified against `results/full_bench_v9/{results,paired_stats,biostat_stats}.json`.
-5. Determine whether the missing ablation and NHANES case-study pieces require new runs, narrower claims, or both. ⏭️ Next highest-priority unresolved item.
-6. Draft or refresh the manuscript package under `outputs/manuscript/` using only verified artifacts. ⏭️ Still blocked on the remaining ablation/case-study packaging decisions.
-7. Run an adversarial review focused on overclaiming, stale numbers, surrogate labeling, and statistical defensibility. ⏭️ Needed after the manuscript-facing package is refreshed.
+1. Build a claim-to-artifact matrix for the three target paper pillars:
+   - TabPFN-class predictive performance
+   - stronger integrated interpretability / mixture-analysis outputs
+   - publication-ready end-to-end workflow
+2. Freeze benchmark wording to the supported predictive-parity language:
+   - “TabPFN-class” / “not statistically distinguishable from TabPFN”
+   - no raw predictor-superiority language
+3. Package the direct evidence required to justify a stronger interpretability claim:
+   - trained-gate outputs
+   - BH-FDR permutation-selection artifacts
+   - dose-response and publication-report outputs
+   - psi recovery and interaction recovery summaries
+4. Identify the minimal missing ablations needed to show predictive retention while the interpretation stack is added. This is now the top unresolved technical gap.
+5. Decide whether NHANES case-study packaging needs a targeted rerun or a narrower manuscript claim, then capture exact figure/table source commands.
+6. Draft `outputs/manuscript/` around the final strategic angle rather than around benchmark-rank marketing.
+7. Run an adversarial review focused on the two failure modes most likely to get rejected:
+   - overclaiming predictor superiority over TabPFN
+   - calling interpretability “superior” without direct evidence
 
 ## Canonical artifact if this iteration succeeds
 The current canonical evidence map remains:
@@ -33,6 +55,6 @@ The current canonical evidence map remains:
 If regenerated, the replacement canonical artifacts must be explicitly named and reflected in `CONTEXT.md` addenda and `LAB_NOTEBOOK.md`.
 
 ## Outcome criteria
-- Success: canonical artifact map is explicit, stale report paths/numbers are fixed or fenced off, manuscript-facing assets are synchronized to current evidence, and the next manuscript iteration can proceed without claim-boundary ambiguity
-- Mixed evidence: benchmark-facing inconsistencies are resolved, but missing ablation or case-study support still blocks a full paper-ready package
-- Failure: canonical artifacts remain ambiguous, report numbers still contradict JSON evidence, or the pipeline cannot reproduce the current headline claims
+- Success: the manuscript has a stable final angle (“TabPFN-class prediction + stronger integrated interpretability”), every part of that angle maps to named artifacts, and the next iteration can focus only on the minimal missing ablations / case-study packaging
+- Mixed evidence: the benchmark claim is now stable, but the interpretability-advantage package or NHANES packaging still lacks enough direct evidence for manuscript-ready wording
+- Failure: the pipeline still cannot cleanly support the TabPFN-class framing, or the interpretability advantage remains mostly narrative rather than artifact-backed

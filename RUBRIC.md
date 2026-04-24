@@ -42,6 +42,8 @@ Every applicable item must be passed or explicitly marked N/A with a reason. Ite
 - [ ] No hyperparameter tuning on the test set
 - [ ] Compute or runtime fairness is reported for comparison-heavy claims
 - [ ] Surrogate vs canonical implementations are labeled explicitly
+- [ ] Predictive claim language matches the evidence: use “TabPFN-class / not statistically distinguishable” unless stronger superiority evidence exists
+- [ ] Any “stronger” or “superior” interpretability claim is backed by direct artifact-level evidence or recovery/calibration comparisons, not by prose alone
 
 **Statistical items** (core for this project):
 

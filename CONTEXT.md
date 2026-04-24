@@ -9,7 +9,7 @@ Original user seed:
 
 Working paper question:
 
-Can the current DeepMix-ICL codebase support a publication-ready methods narrative in which the contribution is an integrated environmental-mixture analysis pipeline layered on top of TabPFN-class prediction, with all claims synchronized to verified benchmark, recovery-study, and case-study artifacts?
+Can the current DeepMix-ICL codebase support a publication-ready methods narrative in which DeepMix-ICL delivers TabPFN-class predictive performance while providing a stronger integrated environmental-mixture interpretation stack, with all claims synchronized to verified benchmark, recovery-study, and case-study artifacts?
 
 ## Project mode
 Brownfield repo retrofit
@@ -112,6 +112,7 @@ Known bootstrap inconsistency:
 
 ## Hard constraints
 - Preserve the central claim boundary: DeepMix-ICL is an integrated methods pipeline, not a new predictor that supersedes TabPFN.
+- Prefer the final paper framing “TabPFN-class / TabPFN-level prediction plus a stronger integrated interpretation stack”; do not escalate to raw predictor-superiority language without fresh direct evidence.
 - Preserve baseline honesty: Python `bkmr`, `wqs`, `qgcomp`, and `bart` implementations are surrogates/approximations unless canonical R bridges are explicitly used and verified.
 - Do not claim causal effects from NHANES analyses.
 - Do not promote exploratory outputs to canonical evidence without clean regeneration and sanity checks.
@@ -145,3 +146,7 @@ Methods-paper standard with honest preprint readiness first. Candidate venues al
   - Canonical benchmark artifact map is now frozen to `results/full_bench_v9/{results.json,paired_stats.json,biostat_stats.json}` plus the derived publication tables in the same directory.
   - `results/SOTA_REPORT_V9_FINAL.md` has been regenerated from the current v9 paired/biostat outputs; the old copied `full_bench_v6` reproduction commands and `N=17` Nemenyi sentence were confirmed stale and removed.
   - Remaining paper-blocking gaps are now outside the benchmark-version sync path: missing ablation completeness, incomplete NHANES case-study packaging, and the absence of a refreshed manuscript package under `outputs/manuscript/`.
+- Iteration 1 strategic framing update — 2026-04-24:
+  - The preferred landing claim is no longer “best predictor overall,” but “TabPFN-class predictive performance with a stronger integrated interpretation stack.”
+  - The current v9 benchmark supports “not statistically distinguishable from TabPFN at the present benchmark scale” more cleanly than any claim that DeepMix-ICL beats TabPFN overall.
+  - To justify “superior” or “stronger” interpretability, the manuscript must point to direct artifact evidence: trained-gate outputs, BH-FDR selection artifacts, dose-response and publication-report assets, psi recovery, interaction recovery, and any minimal ablations that show predictive retention while those interpretation modules are added.

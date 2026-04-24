@@ -46,10 +46,17 @@ The core paper question is not “did DeepMix invent a better general-purpose pr
 
 Can this repository support a methods paper showing that DeepMix-ICL is an integrated environmental-mixture analysis pipeline that combines competitive TabPFN-class prediction with trained feature gates, conformal intervals, permutation-based FDR control, mixture-effect estimation, dose-response outputs, and publication-ready reporting?
 
+Preferred strategic framing for the final paper:
+
+- Position DeepMix-ICL as a TabPFN-class or top-tier predictor that remains statistically close to TabPFN at the current benchmark scale, not as a blanket predictor-SOTA replacement.
+- Make the positive paper story come from the integrated interpretation stack: trained gates, conformal intervals, BH-FDR permutation importance, multi-estimator mixture-effect outputs, dose-response curves, interaction recovery, and publication-ready reporting.
+- Use language like “superior interpretability” only when it is backed by direct artifact-level evidence or recovery/calibration comparisons, not by feature enumeration alone.
+
 Hard claim boundary:
 
 - Do not claim DeepMix-ICL is a novel predictor.
 - Do not claim DeepMix-ICL beats TabPFN overall unless the current canonical artifacts support that exact statement.
+- Prefer “TabPFN-class prediction” or “not statistically distinguishable from TabPFN at the current benchmark scale” over language that implies raw predictor superiority.
 - Do not present Python surrogate baselines as canonical R implementations.
 - Do not make causal claims from real NHANES analyses.
 
@@ -73,9 +80,9 @@ Current manuscript-facing but non-authoritative artifacts are:
 
 If any markdown or LaTeX narrative disagrees with the canonical JSON evidence, the JSON wins and the narrative must be updated.
 
-Known stale-claim risk discovered at bootstrap:
+Historical stale-claim risk discovered at bootstrap:
 
-- `results/SOTA_REPORT_V9_FINAL.md` advertises the v9 benchmark in its header, but still contains older copied text referencing `full_bench_v6`, `N=17`, and an outdated Nemenyi sentence. Do not trust those specific lines until regenerated or corrected against `results/full_bench_v9/{paired_stats,biostat_stats}.json`.
+- `results/SOTA_REPORT_V9_FINAL.md` previously advertised the v9 benchmark in its header while still containing copied text referencing `full_bench_v6`, `N=17`, and an outdated Nemenyi sentence. Iteration 1 repaired those lines, but future loops must treat any reintroduction of benchmark/report drift as a regression and re-verify against `results/full_bench_v9/{paired_stats,biostat_stats}.json`.
 
 ## The loop
 
@@ -101,6 +108,12 @@ In this repo, early iterations should usually begin by freezing the artifact map
 - incomplete NHANES case-study narrative
 - missing figure/table source commands
 - missing manuscript package in `outputs/manuscript/`
+
+After benchmark-sync drift is repaired, the default strategic order is:
+
+1. lock the predictive claim to “TabPFN-class / statistically indistinguishable from TabPFN”
+2. package direct evidence that the interpretation stack is stronger or more complete than TabPFN-alone and the classical env-tox baselines
+3. run only the minimal new ablations or case-study packaging needed to support that angle
 
 ### Phase 2 — Implement
 
@@ -165,6 +178,7 @@ If native subagents are available, prefer a fresh isolated reviewer role with on
 Look especially for:
 
 - claims that outrun canonical evidence
+- confusion between predictor parity and interpretability superiority
 - copied stale benchmark numbers
 - surrogate baselines mislabeled as canonical implementations
 - missing or weak ablations for method claims
