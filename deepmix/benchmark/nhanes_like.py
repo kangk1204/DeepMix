@@ -116,19 +116,24 @@ def simulate_nhanes_like(cfg: NhanesLikeConfig | None = None, **overrides) -> di
         # Replace with LOD/sqrt(2)
         X_lod = np.where(below, lod_vals / np.sqrt(2.0), X_raw)
 
-    # Modeling feature matrix: log-transformed and standardized
+    # Modeling feature matrix: log-transformed (standardization deferred until
+    # after the train/test split so test rows do not contribute to the mean/std
+    # used by training models).
     X_log = np.log(X_lod + 1e-6)
-    X = (X_log - X_log.mean(axis=0)) / (X_log.std(axis=0) + 1e-12)
+    # Provisional all-data standardized X is only used to drive the response
+    # generator (so coefficients stay on a comparable scale across seeds).
+    X_full = (X_log - X_log.mean(axis=0)) / (X_log.std(axis=0) + 1e-12)
 
-    # Quantile transform (another common preprocessing)
-    X_quantile = np.empty_like(X)
+    # Quantile transform (another common preprocessing) — also computed on
+    # the full pre-split matrix; train/test slices below.
+    X_quantile_full = np.empty_like(X_full)
     for j in range(p):
-        ranks = X[:, j].argsort().argsort()
-        X_quantile[:, j] = (ranks + 0.5) / n  # uniform quantiles
+        ranks = X_full[:, j].argsort().argsort()
+        X_quantile_full[:, j] = (ranks + 0.5) / n  # uniform quantiles
     # Map to standard normal quantiles
     from scipy.special import ndtri  # inverse CDF of N(0,1)
 
-    X_quantile = ndtri(np.clip(X_quantile, 1e-5, 1 - 1e-5))
+    X_quantile_full = ndtri(np.clip(X_quantile_full, 1e-5, 1 - 1e-5))
 
     # ---- Generate response ----
     # Select active exposures: bias toward first index of each block (representative)
@@ -186,7 +191,7 @@ def simulate_nhanes_like(cfg: NhanesLikeConfig | None = None, **overrides) -> di
             h = h + t * xx[:, i] * xx[:, j]
         return h
 
-    h_all = _h(X)
+    h_all = _h(X_full)
     eps = rng.normal(scale=cfg.noise_sd, size=n)
     y_cont = h_all + C @ gamma_cov + eps
 
@@ -201,15 +206,31 @@ def simulate_nhanes_like(cfg: NhanesLikeConfig | None = None, **overrides) -> di
     n_tr = int(round(cfg.train_frac * n))
     tr_idx, te_idx = perm[:n_tr], perm[n_tr:]
 
-    # True psi = E[h(X+1) - h(X)] for overall-effect benchmark
-    true_psi = float(np.mean(_h(X[te_idx] + 1.0) - _h(X[te_idx])))
+    # Train-only standardization for the modeling X. The pre-split standardized
+    # X_full was only used to keep the response generator on a stable scale —
+    # downstream models receive a leakage-free X so test means/stds never
+    # influenced training-side normalization.
+    mu_tr = X_log[tr_idx].mean(axis=0)
+    sd_tr = X_log[tr_idx].std(axis=0)
+    sd_tr = np.where(sd_tr < 1e-12, 1.0, sd_tr)
+    X_tr_std = (X_log[tr_idx] - mu_tr) / sd_tr
+    X_te_std = (X_log[te_idx] - mu_tr) / sd_tr
+
+    # X_quantile_full uses ranks across all rows; for downstream code that
+    # consumes the pre-split slice we keep the same convention.
+    X_quantile_tr = X_quantile_full[tr_idx]
+    X_quantile_te = X_quantile_full[te_idx]
+
+    # True psi = E[h(X+1) - h(X)] for overall-effect benchmark, evaluated on
+    # the test partition's response-generator-scale X (X_full).
+    true_psi = float(np.mean(_h(X_full[te_idx] + 1.0) - _h(X_full[te_idx])))
 
     names = [f"Exp{j+1:02d}" for j in range(p)]
 
     return {
-        "train": {"X": X[tr_idx], "C": C[tr_idx], "y": y[tr_idx], "X_raw": X_raw[tr_idx], "X_quantile": X_quantile[tr_idx]},
-        "test": {"X": X[te_idx], "C": C[te_idx], "y": y[te_idx], "X_raw": X_raw[te_idx], "X_quantile": X_quantile[te_idx]},
-        "all": {"X": X, "C": C, "y": y, "X_raw": X_raw, "X_quantile": X_quantile},
+        "train": {"X": X_tr_std, "C": C[tr_idx], "y": y[tr_idx], "X_raw": X_raw[tr_idx], "X_quantile": X_quantile_tr},
+        "test": {"X": X_te_std, "C": C[te_idx], "y": y[te_idx], "X_raw": X_raw[te_idx], "X_quantile": X_quantile_te},
+        "all": {"X": X_full, "C": C, "y": y, "X_raw": X_raw, "X_quantile": X_quantile_full},
         "truth": {
             "active_idx": active_idx,
             "beta_linear": beta_linear.tolist(),

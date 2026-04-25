@@ -154,6 +154,16 @@ def make_report(
 
     # Overall ranking
     lines.append("## 1. Overall ranking (mean rank ± std across all (dataset, seed) tasks)\n")
+    lines.append(
+        "_Mean rank below is computed at the **(dataset, seed) task level** "
+        "across all {n_methods} methods that produced a result for each task; "
+        "this is the rank reported in the `paired_stats.json` `rank_variance` block. "
+        "The dataset-level Nemenyi rank in Section 8 (`biostat_stats.json` → "
+        "`nemenyi.mean_ranks`) and the cluster-bootstrap rank CI in "
+        "`biostat_stats.json` → `bootstrap_rank_ci` use a complete-case "
+        "29-method × 20-dataset matrix, so their numerical values differ from "
+        "the values in this table by aggregation, not by inconsistency._\n".format(n_methods=n_methods)
+    )
     lines.append("| Rank | Method | Mean rank | Rank std | Wins | Family |")
     lines.append("|-----:|--------|----------:|---------:|-----:|--------|")
 
@@ -291,6 +301,16 @@ def make_report(
                 f"{sig_stars(c['p_ref_better'])} | {rank_of} |"
             )
     lines.append("")
+    if "wqs" in wilcox:
+        lines.append(
+            "_Note on `wqs` Δ RMSE magnitude: the Python `wqs` baseline averages "
+            "weights/coefficients over 50 unconstrained Adam-bootstrapped fits "
+            "(`deepmix.benchmark.baselines._fit_wqs`); on a small fraction of "
+            "task-seeds the bootstrap yields very large `mean_beta`/`mean_intercept` "
+            "values that inflate the RMSE on those cells and dominate the average "
+            "Δ RMSE. The canonical R bridge `wqs_r` (rows where it converged) is the "
+            "head-to-head reference for the magnitude of the WQS gap._\n"
+        )
 
     # Selection head-to-head (computed from current benchmark data on NHANES-like suite)
     sel_by_method: dict[str, list[float]] = defaultdict(list)

@@ -1,21 +1,28 @@
 # State
 
-Current iteration: 1
-Current phase: 2-Precision full benchmark running
-Last updated: 2026-04-24T11:45:00+09:00
+Current iteration: 2
+Current phase: 3-Code-review fixes landed; v10 numerics intact but pre-fix
+Last updated: 2026-04-25T23:30:00+09:00
 
 ## Summary of where things stand
-Iteration 1 fixed the benchmark-sync drift and then re-centered the manuscript strategy on the stronger claim shape: DeepMix-ICL as a TabPFN-class predictor with a richer integrated interpretation stack. The user then requested a higher-precision full benchmark refresh and allowed multi-day runtime. A new 10-seed, 20-dataset, 32-method benchmark is now running under tmux session `deepmix_v10_precision`, writing incremental checkpoints to `results/full_bench_v10_precision/`. A second tmux session, `deepmix_v10_postprocess`, waits for `run_metadata.json` to mark completion and will then regenerate summary, paired statistics, biostatistics, publication tables, and `results/SOTA_REPORT_V10_PRECISION.md`.
+Iteration 1 finished the benchmark-sync work and the v10 precision benchmark completed (6178 / 6400 rows, 3.47% R-bridge failures). Iteration 2 (today) is the ultra-precise code review the user authorized: seven defects were fixed (B1 selection_metrics, B2 TabPFN-hybrid conformal sigma symmetry, B3 MLP/FT-Transformer val-based early-stop, B7 dose_response key naming, B8 nhanes_like leakage, C1 per-feature permutation, C3/C4 report provenance + WQS surrogate caveat). Five regression tests were added in `tests/test_review_fixes_2026_04_25.py`. The v10 numerics are still usable but should be flagged "pre-fix" in the Methods section; a v11 refresh is what will absorb the F1 (B1) and MLP/FT-Transformer RMSE (B3) corrections.
 
 ## What to do on resume
-First check benchmark progress:
+1. Confirm regression tests still green:
+   ```bash
+   pytest -q tests/test_review_fixes_2026_04_25.py tests/test_benchmark.py \
+          tests/test_analysis.py tests/test_robustness_guards.py \
+          tests/test_selection_utils.py tests/test_api.py
+   ```
+2. Decide whether to schedule a v11 benchmark refresh that absorbs the B1
+   selection-metric fix and the B3 MLP/FT-Transformer val-based early-stop.
+   The refresh should reuse the same `scripts/run_full_benchmark.py` invocation
+   recorded in Iteration 1's reproduction block, only with `--out
+   results/full_bench_v11_postreview` and a new tmux session.
+3. Until the v11 refresh runs, manuscript-facing wording must flag the v10
+   numbers as "pre-fix": the predictive RMSE/Wilcoxon/Nemenyi outputs are
+   numerically correct, but the F1 and MLP/FT-Transformer RMSE columns will
+   shift slightly when the fixes propagate.
 
-```bash
-tmux has-session -t deepmix_v10_precision
-python -c "import json; m=json.load(open('results/full_bench_v10_precision/run_metadata.json')); print(m)"
-tail -n 40 results/full_bench_v10_precision/postprocess.log
-```
-
-If `results/full_bench_v10_precision/run_metadata.json` has non-null `finished_at` and `postprocess_metadata.json` exists, review the regenerated `results/SOTA_REPORT_V10_PRECISION.md`, verify claim language against `paired_stats.json` and `biostat_stats.json`, then decide whether to promote v10 as the new canonical benchmark. If the long run is still active, leave it running and do not promote partial results. The pre-existing ablation/NHANES/manuscript packaging gaps remain open after the benchmark refresh.
-
-See the latest Iteration 1 entry in `LAB_NOTEBOOK.md` for commands and evidence.
+See the latest Iteration 2 entry in `LAB_NOTEBOOK.md` for the full defect
+inventory and per-fix file pointers.

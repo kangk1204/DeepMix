@@ -56,8 +56,13 @@ def selection_metrics(
     """
     Feature-selection metrics.
 
-    Accepts either a binary `pred_selected` mask/indices, or a continuous
-    `importance` vector (threshold > 0.5 of max, or explicit threshold).
+    Selection rule precedence:
+      1. If ``pred_selected`` is given, it defines the selection set
+         (binary mask, bool array, or list of indices). ``importance`` is
+         then used only to compute AUROC of the ranking.
+      2. If only ``importance`` is given, the selection set is derived by
+         normalizing |importance| / max(|importance|) and thresholding at
+         ``threshold`` (default 0.5).
 
     Returns: precision, recall (=sensitivity), specificity, F1, FDR, AUROC (if importance given).
     """
@@ -66,7 +71,21 @@ def selection_metrics(
     if pred_selected is None and importance is None:
         raise ValueError("Provide either pred_selected or importance")
 
-    if importance is not None:
+    if pred_selected is not None:
+        ps = np.asarray(pred_selected)
+        if ps.ndim == 1 and (ps.dtype == bool or set(np.unique(ps)).issubset({0, 1})):
+            if p is None:
+                p = len(ps)
+            pred = set(int(i) for i in np.where(ps.astype(bool))[0])
+        else:
+            pred = set(int(i) for i in np.asarray(pred_selected).reshape(-1))
+            if p is None:
+                fallback_max = max(true_active) if true_active else 0
+                pred_max = max(pred) if pred else 0
+                p = max(pred_max, fallback_max) + 1
+        if p is None and importance is not None:
+            p = len(np.asarray(importance).reshape(-1))
+    else:
         imp = np.asarray(importance, dtype=float).reshape(-1)
         if p is None:
             p = len(imp)
@@ -74,16 +93,6 @@ def selection_metrics(
         max_imp = float(np.max(np.abs(imp))) if imp.size else 1.0
         norm = np.abs(imp) / max(max_imp, 1e-12)
         pred = set(int(i) for i in np.where(norm >= threshold)[0])
-    else:
-        ps = np.asarray(pred_selected)
-        if ps.dtype == bool or set(np.unique(ps)).issubset({0, 1}):
-            if p is None:
-                p = len(ps)
-            pred = set(int(i) for i in np.where(ps.astype(bool))[0])
-        else:
-            pred = set(int(i) for i in ps)
-            if p is None:
-                p = max(list(pred) + [max(true_active) if true_active else 0]) + 1
 
     inactive = set(range(p)) - true_active
     tp = len(pred & true_active)

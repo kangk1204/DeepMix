@@ -226,3 +226,50 @@ python scripts/postprocess_full_benchmark.py --in outputs/results/bench_smoke_pr
 - Outcome: continue asynchronously.
 - Rationale: the requested full benchmark is too long for a single interactive turn, but durable tmux execution and postprocess automation are in place.
 - Next review: inspect `results/full_bench_v10_precision/{results.json,paired_stats.json,biostat_stats.json,postprocess_metadata.json}` and `results/SOTA_REPORT_V10_PRECISION.md` after completion before changing manuscript claims.
+
+## Iteration 2 entry — 2026-04-25
+
+### Hypothesis tested
+Even though the v10 benchmark numerics reproduce, an ultra-precise code review will surface bugs that distort selection metrics, conformal coverage in the TabPFN-hybrid path, and a few presentation-level integrity issues; landing those fixes hardens the pipeline before any new compute is spent on a v11 rerun.
+
+### Methods used this iteration
+- File-by-file review of `deepmix/{api,model,training,analysis,benchmark,data}` and `scripts/{run_full_benchmark,paired_stats,biostat_stats,generate_final_report}.py`.
+- Numerical replication of headline TabPFN-vs-DeepMix-ICL claim (200 paired tasks, ΔRMSE +0.0489, ICL wins 47/200) and Nemenyi CD = 10.05 against `biostat_stats.json`.
+- Inspected R-bridge failure log: 222 / 6400 (3.47%) — 132 wqs_r, 70 bkmr_r, 20 qgcomp_r — all R-side convergence errors; correctly excluded by complete-case Nemenyi but still appear in paired Wilcoxon with reduced n.
+
+### Key results
+- Defect inventory (worst-impact first):
+  - **B1 — `selection_metrics` ignored `pred_selected` when `importance` was also given.** The function silently re-thresholded `|importance|/max(|importance|) >= 0.5`, so callers that supplied both inputs (every NHANES-like F1 reporter in the benchmark) were not measuring their own explicit selection rule. Fixed in `deepmix/benchmark/metrics.py` so `pred_selected` takes precedence; `importance` is now used only for AUROC.
+  - **B2 — TabPFN-hybrid conformal sigma asymmetry.** When the calibration split could not produce a usable DeepMix-ensemble std, predict-time still tried to blend a fresh DM-std into sigma, breaking the split-conformal coverage guarantee. Fixed in `deepmix/api.py` with a single `_build_local_sigma` helper and an explicit `cal_time` switch; predict-time now defers to the cached cal-side decision.
+  - **B3 — MLP / FT-Transformer baselines selected the lowest TRAINING loss.** Fixed in `deepmix/benchmark/baselines.py` — both baselines now hold out 15% of rows for an internal validation split, do early-stop on val loss with patience 25.
+  - **B7 — `dose_response_tabpfn` reported `response_std` as if it were predictor uncertainty.** Renamed to `response_spread_across_rows` with the docstring made explicit; the legacy key is kept as an alias to keep older saved dumps loadable.
+  - **B8 — `nhanes_like` simulator standardized X before the train/test split.** Fixed in `deepmix/benchmark/nhanes_like.py`: response generator still uses an all-data scaled X (so coefficient magnitudes stay comparable across seeds), but the modeling X handed to downstream models now uses train-only μ/σ.
+  - **C1 — permutation p-values shared a single rep-level permutation across features.** Fixed in `deepmix/analysis/pvalues.py` and `deepmix/api.py::_permutation_pvalues_tabpfn` — every (rep, j) iteration now draws its own permutation, restoring the BH independence/PRDS justification.
+  - **C3 / C4 — report Section 1 mean rank lacked provenance vs. Section 8 / `bootstrap_rank_ci`; WQS Δ RMSE magnitude was not annotated.** Fixed in `scripts/generate_final_report.py` with explicit aggregation captions and an inline footnote on the Python `wqs` surrogate's bootstrap-driven RMSE inflation.
+- Notes left unfixed (intentional, documented in the review): the NHANES placeholder LOD constants in `deepmix/data/nhanes.py:_METAL_LOD` already carry an explicit publication-grade warning; replacing them requires CDC cycle-specific Analytic Notes that are out of code scope. Manuscript-facing pipeline must run with audited LODs before publication.
+- Added `tests/test_review_fixes_2026_04_25.py` with five regression tests pinning B1/B2/B7/B8/C1.
+
+### Integrity checklist
+- No peeking: PASS
+- No silent multiple testing: N/A (no new experiment).
+- No cherry-picked baseline: PASS — every fix is unidirectional repair, no benchmark cells re-run.
+- No unjustified outlier removal: N/A.
+- No asymmetric tuning: PASS — MLP and FT-Transformer now use the same hold-out-then-early-stop recipe DeepMix uses.
+- No leakage: PASS — `nhanes_like` train-only standardization closes the only leakage surface I found.
+- No scope creep in claims: PASS — manuscript wording was not changed; only the report generator footnotes added provenance.
+- No fabricated citations or data: PASS.
+- No stale copy-forward numbers: PASS (provenance footnote forces future generations to disclose aggregation level).
+- No surrogate-to-canonical label slippage: PASS — added an explicit "Python surrogate inflation" caveat under Section 5.
+
+### Reviewer critiques
+- B1 / B2 are the load-bearing fixes; everything else is documentation-grade. The next compute opportunity should refresh the v10 benchmark cells that depended on B1's F1 numbers and B3's MLP/FT-Transformer RMSE; until then the existing v10 numbers stay usable but should be flagged as "pre-fix" in the Methods section.
+
+### Decision for next iteration
+- Outcome: continue.
+- Rationale: defects fixed, regression tests landed, headline statistical claims unchanged.
+- Specific change to plan: when the next benchmark refresh runs, re-record F1 (B1) and MLP / FT-Transformer RMSE (B3); regenerate `results/full_bench_v11_*` and a refreshed `SOTA_REPORT_V11_*.md` with the new provenance captions.
+
+### Reproduction command
+```bash
+pytest -q tests/test_review_fixes_2026_04_25.py tests/test_benchmark.py tests/test_analysis.py tests/test_robustness_guards.py tests/test_selection_utils.py tests/test_api.py tests/test_envtox_baselines.py tests/test_new_baselines.py tests/test_new_analysis.py
+```

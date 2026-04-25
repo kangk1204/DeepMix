@@ -560,31 +560,50 @@ def _fit_mlp(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, epochs: int = 2
     ).to(device)
 
     opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4)
+    n = len(y)
+
+    # Internal validation split for honest model selection (avoid picking the
+    # state with the lowest TRAINING loss, which biases the baseline toward
+    # overfitting and inflates its apparent benchmark performance).
+    rng = np.random.default_rng(0)
+    perm_split = rng.permutation(n)
+    n_val = max(8, int(0.15 * n))
+    val_idx = perm_split[:n_val]
+    tr_idx = perm_split[n_val:]
     Xt = torch.tensor(XC, dtype=torch.float32, device=device)
     yt = torch.tensor(y, dtype=torch.float32, device=device).reshape(-1)
+    val_idx_t = torch.tensor(val_idx, dtype=torch.long, device=device)
+    tr_idx_t = torch.tensor(tr_idx, dtype=torch.long, device=device)
 
     loss_fn = nn.BCEWithLogitsLoss() if is_binary else nn.MSELoss()
 
-    n = len(y)
     bs = 128
-    best_loss = float("inf")
+    best_val = float("inf")
     best_state = None
+    patience = 25
+    no_improve = 0
     for ep in range(epochs):
         net.train()
-        perm = torch.randperm(n, device=device)
-        losses = []
-        for i in range(0, n, bs):
+        perm = tr_idx_t[torch.randperm(len(tr_idx_t), device=device)]
+        for i in range(0, len(perm), bs):
             ix = perm[i : i + bs]
             opt.zero_grad()
             out = net(Xt[ix]).reshape(-1)
             loss = loss_fn(out, yt[ix])
             loss.backward()
             opt.step()
-            losses.append(float(loss.item()))
-        mean_loss = float(np.mean(losses))
-        if mean_loss < best_loss - 1e-6:
-            best_loss = mean_loss
+        net.eval()
+        with torch.no_grad():
+            v_out = net(Xt[val_idx_t]).reshape(-1)
+            val_loss = float(loss_fn(v_out, yt[val_idx_t]).item())
+        if val_loss < best_val - 1e-6:
+            best_val = val_loss
             best_state = {k: v.detach().clone() for k, v in net.state_dict().items()}
+            no_improve = 0
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                break
 
     if best_state is not None:
         net.load_state_dict(best_state)
@@ -673,14 +692,24 @@ def _fit_ft_transformer(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, epoc
     yt = torch.tensor(y, dtype=torch.float32, device=device).reshape(-1)
 
     n = len(y)
+    # Internal validation split — same rationale as _fit_mlp.
+    rng = np.random.default_rng(0)
+    perm_split = rng.permutation(n)
+    n_val = max(8, int(0.15 * n))
+    val_idx = perm_split[:n_val]
+    tr_idx = perm_split[n_val:]
+    val_idx_t = torch.tensor(val_idx, dtype=torch.long, device=device)
+    tr_idx_t = torch.tensor(tr_idx, dtype=torch.long, device=device)
+
     bs = 128
-    best_loss = float("inf")
+    best_val = float("inf")
     best_state = None
+    patience = 25
+    no_improve = 0
     for ep in range(epochs):
         net.train()
-        perm = torch.randperm(n, device=device)
-        losses = []
-        for i in range(0, n, bs):
+        perm = tr_idx_t[torch.randperm(len(tr_idx_t), device=device)]
+        for i in range(0, len(perm), bs):
             ix = perm[i : i + bs]
             opt.zero_grad()
             out = net(Xt[ix])
@@ -688,11 +717,18 @@ def _fit_ft_transformer(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, epoc
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
-            losses.append(float(loss.item()))
-        mean_loss = float(np.mean(losses))
-        if mean_loss < best_loss - 1e-6:
-            best_loss = mean_loss
+        net.eval()
+        with torch.no_grad():
+            v_out = net(Xt[val_idx_t])
+            val_loss = float(loss_fn(v_out, yt[val_idx_t]).item())
+        if val_loss < best_val - 1e-6:
+            best_val = val_loss
             best_state = {k: v.detach().clone() for k, v in net.state_dict().items()}
+            no_improve = 0
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                break
 
     if best_state is not None:
         net.load_state_dict(best_state)

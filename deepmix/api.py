@@ -404,6 +404,53 @@ class DeepMixSOTA:
             std = np.std(np.stack(preds, 0), axis=0)
         return mean, std
 
+    def _build_local_sigma(
+        self,
+        tabpfn_std: np.ndarray,
+        dm_std: np.ndarray | None,
+        cal_time: bool = False,
+    ) -> np.ndarray:
+        """Combine TabPFN posterior std and DeepMix ensemble std into a single
+        locality signal.
+
+        Two modes (selected by ``cal_time``):
+
+        * ``cal_time=True``  — used by ``_fit_tabpfn_conformal``. If a usable
+          DM-std vector is supplied, blend with the *current sample means*
+          and cache them as ``_cal_tabpfn_std`` / ``_cal_dm_mean`` (the
+          caller is expected to set those before invoking this helper). If
+          DM-std is missing/degenerate, fall back to TabPFN-std alone.
+
+        * ``cal_time=False`` (default, predict-time) — defer entirely to the
+          cached cal-side decision. If the cal split blended both signals
+          (``_cal_dm_mean is not None``) **and** test-side DM-std is usable,
+          recompute the blend with the cached means so the sigma scale is
+          byte-for-byte identical to the cal-time scale (split-conformal
+          coverage requires this). Otherwise return TabPFN-std alone.
+        """
+        tabpfn_std = np.asarray(tabpfn_std, dtype=np.float64)
+        if dm_std is None:
+            return tabpfn_std
+
+        dm_std_arr = np.asarray(dm_std, dtype=np.float64)
+        if not np.all(np.isfinite(dm_std_arr)) or dm_std_arr.mean() <= 1e-9:
+            return tabpfn_std
+
+        cal_tab = getattr(self, "_cal_tabpfn_std", None)
+        cal_dm = getattr(self, "_cal_dm_mean", None)
+
+        if cal_time:
+            tabpfn_ref = float(tabpfn_std.mean()) + 1e-9
+            dm_ref = float(dm_std_arr.mean()) + 1e-9
+            return 0.5 * (tabpfn_std / tabpfn_ref + dm_std_arr / dm_ref) * tabpfn_ref
+
+        # Predict-time: only blend if cal-time also blended.
+        if cal_tab is None or cal_dm is None or cal_dm <= 1e-9:
+            return tabpfn_std
+        tabpfn_ref = float(cal_tab) + 1e-9
+        dm_ref = float(cal_dm) + 1e-9
+        return 0.5 * (tabpfn_std / tabpfn_ref + dm_std_arr / dm_ref) * tabpfn_ref
+
     def _fit_tabpfn_conformal(self, X_cal, Y_cal, C_cal) -> None:
         """Locally-adaptive split conformal on TabPFN residuals.
 
@@ -411,12 +458,14 @@ class DeepMixSOTA:
         live on different scales, so we combine their *rank signals* rather
         than raw magnitudes: each is mean-normalized on the calibration set,
         blended, then scaled back to the TabPFN std scale. If DeepMix-std is
-        unavailable or degenerate, fall back to TabPFN-std alone.
+        unavailable or degenerate on either side, both fit and predict fall
+        back to TabPFN-std alone — coverage requires that the sigma rule is
+        identical at calibration and inference time, so we record which
+        variant was used in ``_cal_dm_mean``.
         """
         from .analysis.conformal import LocalSplitConformalRegressor
 
         y_cal_pred, y_cal_std = self._tabpfn_predict(X_cal, C_cal)
-        sigma = y_cal_std.astype(np.float64, copy=True)
         dm_std_cal: np.ndarray | None = None
         try:
             from .training.trainer import ensemble_predict
@@ -424,19 +473,21 @@ class DeepMixSOTA:
                 self.members, X_cal, C_cal, return_std=True, device=self.device
             )
             dm_std_cal = np.asarray(dm_std_cal, dtype=np.float64)
-            if np.all(np.isfinite(dm_std_cal)) and dm_std_cal.mean() > 1e-9:
-                tabpfn_mean = float(y_cal_std.mean()) + 1e-9
-                dm_mean = float(dm_std_cal.mean()) + 1e-9
-                # Rank-calibrate each to unit mean, average, rescale.
-                sigma = 0.5 * (y_cal_std / tabpfn_mean + dm_std_cal / dm_mean) * tabpfn_mean
+            if not (np.all(np.isfinite(dm_std_cal)) and dm_std_cal.mean() > 1e-9):
+                dm_std_cal = None
         except Exception:
-            pass
+            dm_std_cal = None
+
+        # Record cached scale BEFORE building sigma so the cal/predict paths
+        # use the same _build_local_sigma branch.
+        self._cal_tabpfn_std = float(np.mean(y_cal_std))
+        self._cal_dm_mean = float(dm_std_cal.mean()) if dm_std_cal is not None else None
+
+        sigma = self._build_local_sigma(y_cal_std, dm_std_cal, cal_time=True)
 
         cp = LocalSplitConformalRegressor(alpha=self.conformal_alpha)
-        cp.fit(np.asarray(Y_cal), y_cal_pred, sigma + 1e-3)
+        cp.fit(np.asarray(Y_cal), y_cal_pred, sigma)
         self._conformal = cp
-        self._cal_tabpfn_std = float(np.mean(y_cal_std))
-        self._cal_dm_mean = float(dm_std_cal.mean()) if dm_std_cal is not None and np.all(np.isfinite(dm_std_cal)) else None
 
     # ------------------------------------------------------------------
 
@@ -484,22 +535,22 @@ class DeepMixSOTA:
 
         if self.backend == "tabpfn_hybrid" and self._tabpfn_members:
             y_mean, y_std = self._tabpfn_predict(X, C)
-            # Optional DeepMix std as auxiliary locality signal, scale-calibrated
-            # against TabPFN std via the calibration-set means recorded at fit().
-            sigma = y_std.astype(np.float64, copy=True)
-            try:
-                _, dm_std = ensemble_predict(self.members, X, C, return_std=True, device=self.device)
-                cal_tab = getattr(self, "_cal_tabpfn_std", None)
-                cal_dm = getattr(self, "_cal_dm_mean", None)
-                if cal_tab and cal_dm and cal_dm > 1e-9:
-                    sigma = 0.5 * (y_std / (cal_tab + 1e-9) + np.asarray(dm_std) / cal_dm) * cal_tab
-                else:
-                    sigma = 0.5 * (y_std + np.asarray(dm_std))
-            except Exception:
-                pass
+            # Optional DeepMix std as auxiliary locality signal. The cal-side
+            # branch was recorded in ``_cal_dm_mean``: if cal had no usable
+            # DM-std, predict() must also skip DM-std so the conformal q_hat
+            # remains valid.
+            dm_std: np.ndarray | None = None
+            if getattr(self, "_cal_dm_mean", None) is not None:
+                try:
+                    _, dm_std = ensemble_predict(
+                        self.members, X, C, return_std=True, device=self.device
+                    )
+                except Exception:
+                    dm_std = None
+            sigma = self._build_local_sigma(y_std, dm_std)
             if not return_interval or self._conformal is None:
                 return y_mean
-            lo, hi = self._conformal.interval(y_mean, sigma + 1e-3)
+            lo, hi = self._conformal.interval(y_mean, sigma)
             return y_mean, lo, hi
 
         y_mean, y_std = ensemble_predict(self.members, X, C, return_std=True, device=self.device)
@@ -681,10 +732,12 @@ class DeepMixSOTA:
         base_pred, _ = self._tabpfn_predict(X, C)
         loss_base = _mean_loss(Y, base_pred, self.task)
 
+        # Per-(rep, j) fresh permutation so feature nulls are independent —
+        # see ``deepmix.analysis.pvalues.permutation_pvalues`` for rationale.
         perm_losses = np.zeros((n_permutations, p))
         for rep in range(n_permutations):
-            perm = rng.permutation(n)
             for j in range(p):
+                perm = rng.permutation(n)
                 X_perm = X.copy()
                 X_perm[:, j] = X[perm, j]
                 pred_j, _ = self._tabpfn_predict(X_perm, C)
@@ -876,7 +929,11 @@ class DeepMixSOTA:
             grid = np.linspace(lo, hi, n_points, dtype=np.float32)
 
         curve_mean = np.empty(len(grid))
-        curve_std = np.empty(len(grid))
+        # ``response_spread_across_rows[i]`` is the SD of per-row predictions
+        # at grid value v_i. It quantifies heterogeneity of the predicted
+        # response across the conditioning population, NOT the predictor's
+        # epistemic uncertainty (which lives in ``ci_low``/``ci_high``).
+        response_spread_across_rows = np.empty(len(grid))
         # Pre-generate bootstrap indices ONCE so each bootstrap sample uses the
         # same row subset across ALL grid points. This converts the band from
         # pointwise CI (each grid point independent) into a proper functional
@@ -890,7 +947,7 @@ class DeepMixSOTA:
             X_mod[:, feature_idx] = v
             pred_mean, pred_std = self._tabpfn_predict(X_mod, C)
             curve_mean[i] = float(pred_mean.mean())
-            curve_std[i] = float(pred_mean.std(ddof=1))
+            response_spread_across_rows[i] = float(pred_mean.std(ddof=1))
             # Use shared bootstrap indices across grid points for functional CI
             for b in range(n_bootstrap):
                 boot_curves[b, i] = float(pred_mean[bootstrap_indices[b]].mean())
@@ -901,7 +958,10 @@ class DeepMixSOTA:
         return {
             "grid": grid,
             "response_mean": curve_mean,
-            "response_std": curve_std,
+            "response_spread_across_rows": response_spread_across_rows,
+            # Backward-compat alias: prior key name mis-suggested epistemic
+            # uncertainty, but downstream code may still read ``response_std``.
+            "response_std": response_spread_across_rows,
             "ci_low": ci_low,
             "ci_high": ci_high,
             "feature_idx": int(feature_idx),

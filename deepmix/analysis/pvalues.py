@@ -99,10 +99,15 @@ def permutation_pvalues(
     base_pred = _ensemble_pred(X)
     loss_base = _mean_loss(y, base_pred, task)
 
+    # Use a fresh per-(rep, j) permutation so each feature's null distribution
+    # is independent of the others. (The previous implementation reused a
+    # single rep-level permutation across all features, inducing positive
+    # cross-feature correlation in the test statistic and weakening the BH
+    # independence/PRDS justification.)
     perm_losses = np.zeros((n_permutations, p))
     for rep in range(n_permutations):
-        perm = rng.permutation(n)
         for j in range(p):
+            perm = rng.permutation(n)
             X_perm = X.copy()
             X_perm[:, j] = X[perm, j]
             pred_j = _ensemble_pred(X_perm)

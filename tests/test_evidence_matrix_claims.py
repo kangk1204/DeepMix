@@ -29,7 +29,12 @@ def test_benchmark_artifacts_only_support_narrow_prediction_claims() -> None:
     cd = float(biostat["nemenyi"]["critical_difference"])
 
     assert biostat["nemenyi"]["n_datasets"] == 20
-    assert biostat["nemenyi"]["n_methods"] == 32
+    # ``biostat_stats.py`` reports two counts: ``n_methods_input`` is the
+    # benchmark's full method count, and ``n_methods`` is the complete-case
+    # count actually used for Nemenyi ranks (R-bridge methods with missing
+    # dataset cells are excluded by ``complete_method_case_matrix``).
+    assert biostat["nemenyi"]["n_methods_input"] == 32
+    assert biostat["nemenyi"]["n_methods"] == 29
     assert tabpfn_rank < deepmix_rank
     assert (deepmix_rank - tabpfn_rank) < cd
 
