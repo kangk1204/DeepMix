@@ -1,0 +1,4732 @@
+[
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9807219241504955,
+    "std": 0.04588895494938385,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8169459905174191,
+    "std": 0.16627622001618605,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.005714285714285714,
+    "std": 0.04780914437337575,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.3857142857142857,
+    "std": 1.1202077594940332,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9942857142857142,
+    "std": 0.04780914437337575,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7238095238095239,
+    "std": 0.21581160576610528,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7238095238095239,
+    "std": 0.21581160576610528,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "adaptive_lasso",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9974025974025973,
+    "std": 0.021731429260625334,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9820051083086797,
+    "std": 0.030402189104279238,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7873129554852242,
+    "std": 0.1692943631697361,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.12134611420325701,
+    "std": 0.1685816033624698,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 4.314285714285714,
+    "std": 2.1027439433029658,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.8786538857967428,
+    "std": 0.1685816033624698,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.776190476190476,
+    "std": 0.23992704588602767,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.776190476190476,
+    "std": 0.23992704588602767,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bart",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9663973992545423,
+    "std": 0.05956819597058673,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.8899199301342158,
+    "std": 0.18891762056618394,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7477368733030505,
+    "std": 0.3680564828710065,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.26066499582289054,
+    "std": 0.40680269764164934,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 16.714285714285715,
+    "std": 23.264791372336514,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.7393350041771094,
+    "std": 0.4068026976416494,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9335714285714285,
+    "std": 0.18899882117446398,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9335714285714285,
+    "std": 0.18899882117446398,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.756010296010296,
+    "std": 0.4185236802352437,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9286526015811731,
+    "std": 0.14730030603591387,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8094573680287966,
+    "std": 0.3231841187506208,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.220354526425955,
+    "std": 0.36245129719089264,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 16.457142857142856,
+    "std": 25.69705656988963,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.779645473574045,
+    "std": 0.36245129719089264,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9964285714285714,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9964285714285714,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_r",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.7663718263718264,
+    "std": 0.4131469171842452,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 85.5,
+    "std": 22.516660498395403,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "mixture_effect_psi",
+    "metric": "abs_bias",
+    "mean": 0.008127827387058029,
+    "std": 0.008415189952761819,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "mixture_effect_psi",
+    "metric": "ci_width",
+    "mean": 0.0811460204790876,
+    "std": 0.03139352079202329,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "mixture_effect_psi",
+    "metric": "covered",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "bkmr_surrogate",
+    "metric_group": "mixture_effect_psi",
+    "metric": "signed_bias",
+    "mean": 0.00044791771156234284,
+    "std": 0.011944192253375124,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9987012987012986,
+    "std": 0.010865714630312674,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.871555349412492,
+    "std": 0.14457643021186448,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.005238095238095239,
+    "std": 0.030894195988173796,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.7142857142857144,
+    "std": 1.065164573837385,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9947619047619046,
+    "std": 0.03089419598817379,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.8038095238095238,
+    "std": 0.2117173743622741,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.8038095238095238,
+    "std": 0.2117173743622741,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "catboost",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9977489177489177,
+    "std": 0.013380816499470254,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9791938106938106,
+    "std": 0.0489820550672312,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.6833487940630798,
+    "std": 0.2254716812328123,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.5,
+    "std": 1.0598058340078627,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.5640476190476191,
+    "std": 0.2703346127534208,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.5640476190476191,
+    "std": 0.2703346127534208,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "decision_tree",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9443208728208727,
+    "std": 0.055544077360746534,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.6923859028885951,
+    "std": 0.15893427144417901,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.44191775776412406,
+    "std": 0.19970209079487117,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 9.728571428571428,
+    "std": 5.3213309563489775,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.5580822422358759,
+    "std": 0.19970209079487117,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9859523809523809,
+    "std": 0.05167373446170028,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9859523809523809,
+    "std": 0.05167373446170028,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_ens",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.7868094903809189,
+    "std": 0.1346901115124803,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9711114781293353,
+    "std": 0.05276173232185493,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8501960870227123,
+    "std": 0.15249678205462763,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.14761567797282082,
+    "std": 0.18615042669241924,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 5.271428571428571,
+    "std": 2.3647252410879602,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.8523843220271792,
+    "std": 0.18615042669241924,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.8859523809523809,
+    "std": 0.1661255882310199,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.8859523809523809,
+    "std": 0.1661255882310199,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9668600511457652,
+    "std": 0.045123536906361915,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.584920634920635,
+    "std": 0.2723729664225627,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.9703548085901028,
+    "std": 0.02762190426391319,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.41666666666666663,
+    "std": 0.3191423692521127,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 85.5,
+    "std": 22.516660498395403,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.41666666666666663,
+    "std": 0.3191423692521127,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.41666666666666663,
+    "std": 0.3191423692521127,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "mixture_effect_psi",
+    "metric": "abs_bias",
+    "mean": 0.05670989854179579,
+    "std": 0.034829169739974145,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "mixture_effect_psi",
+    "metric": "ci_width",
+    "mean": 0.09598618301630875,
+    "std": 0.03194344172853819,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "mixture_effect_psi",
+    "metric": "covered",
+    "mean": 0.3333333333333333,
+    "std": 0.492365963917331,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "deepmix_icl",
+    "metric_group": "mixture_effect_psi",
+    "metric": "signed_bias",
+    "mean": -0.05532438915031077,
+    "std": 0.037180733531964216,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.7545898957863244,
+    "std": 0.19978281843487006,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.4787253866320717,
+    "std": 0.21035349450755111,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.6552847548108657,
+    "std": 0.21583672191678746,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 20.742857142857144,
+    "std": 17.493423786566122,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.3447152451891344,
+    "std": 0.2158367219167874,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9911904761904761,
+    "std": 0.04253646996099442,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9911904761904761,
+    "std": 0.04253646996099442,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "deepmix_v3",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.38632536061107486,
+    "std": 0.3404149413676182,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9771349679921107,
+    "std": 0.05464905357803782,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8287280972995259,
+    "std": 0.15982579572388125,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.010714285714285714,
+    "std": 0.06642684607835285,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5142857142857142,
+    "std": 1.2127685077607142,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9892857142857143,
+    "std": 0.06642684607835286,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.745952380952381,
+    "std": 0.21884699532184274,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.745952380952381,
+    "std": 0.21884699532184274,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "dml",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9935064935064936,
+    "std": 0.04464745540372582,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9773259539688111,
+    "std": 0.055804395171509515,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8070263863121007,
+    "std": 0.1778176949668041,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.009285714285714286,
+    "std": 0.05601038797470167,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.342857142857143,
+    "std": 1.1278518029603861,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9907142857142857,
+    "std": 0.05601038797470167,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7150000000000001,
+    "std": 0.22493781570464635,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7150000000000001,
+    "std": 0.22493781570464635,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "elastic_net",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.996103896103896,
+    "std": 0.024155216755764684,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.8570848522455666,
+    "std": 0.14248030926735888,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.6432676800323859,
+    "std": 0.16707316280685006,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.33880797773654914,
+    "std": 0.24310334320914773,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 5.442857142857143,
+    "std": 2.4055233200000745,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.661192022263451,
+    "std": 0.24310334320914773,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.6940476190476191,
+    "std": 0.20536358147956432,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.6940476190476191,
+    "std": 0.20536358147956432,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ers",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.8690436494007923,
+    "std": 0.14655988466885658,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9460083738655167,
+    "std": 0.09611196347543388,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7436508108868356,
+    "std": 0.19728068916814073,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.34473060436295727,
+    "std": 0.2626688784818221,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 8.285714285714286,
+    "std": 4.184660937705835,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.6552693956370427,
+    "std": 0.2626688784818221,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.958095238095238,
+    "std": 0.10470966135703279,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.958095238095238,
+    "std": 0.10470966135703279,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ft_transformer",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.7779474418760134,
+    "std": 0.26310901880038784,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9569486327700613,
+    "std": 0.06612868279813042,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7134381165053433,
+    "std": 0.18349459111935262,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.16461233211233212,
+    "std": 0.22043156758319216,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 4.542857142857143,
+    "std": 2.769846510086975,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.8353876678876677,
+    "std": 0.22043156758319216,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7057142857142856,
+    "std": 0.2532539558181987,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7057142857142856,
+    "std": 0.2532539558181987,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "gam",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9151319594176737,
+    "std": 0.1869873190278697,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.5,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9346419942669943,
+    "std": 0.09327416845883793,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.6312059369202226,
+    "std": 0.18915762141809472,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.06404761904761905,
+    "std": 0.14986939333520086,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.6285714285714286,
+    "std": 1.229721643670214,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.935952380952381,
+    "std": 0.14986939333520086,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.51,
+    "std": 0.2117407341215015,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.51,
+    "std": 0.2117407341215015,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "krr_bkmr",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9894389008674723,
+    "std": 0.037372307606667356,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9775928813785957,
+    "std": 0.05472081876437898,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8058359101216244,
+    "std": 0.17848272713903557,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.005714285714285714,
+    "std": 0.04780914437337575,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.3142857142857145,
+    "std": 1.136264629603779,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9942857142857142,
+    "std": 0.04780914437337575,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7114285714285715,
+    "std": 0.22635426854475002,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7114285714285715,
+    "std": 0.22635426854475002,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lasso",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9974025974025973,
+    "std": 0.021731429260625334,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9262861697504555,
+    "std": 0.09129016224920637,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.48079447912901746,
+    "std": 0.1552529437651218,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.6522204854732642,
+    "std": 0.17340913965155463,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 15.3,
+    "std": 5.937720247631279,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.3477795145267359,
+    "std": 0.17340913965155463,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9557142857142858,
+    "std": 0.10206742562777367,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9557142857142858,
+    "std": 0.10206742562777367,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "lightgbm",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.3257960186531615,
+    "std": 0.3796156632190848,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9986666666666667,
+    "std": 0.011155467020454331,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.9445413316841887,
+    "std": 0.09173009008300846,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.026808905380333953,
+    "std": 0.10141728193424564,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 4.6,
+    "std": 1.5265761633828483,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9731910946196659,
+    "std": 0.10141728193424565,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.9340476190476189,
+    "std": 0.11922440290086145,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.9340476190476189,
+    "std": 0.11922440290086145,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "mlp",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9838095238095237,
+    "std": 0.06944520358453254,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "auprc_selection",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8472222222222222,
+    "std": 0.17010345435994295,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.15277777777777776,
+    "std": 0.17010345435994292,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "n_true_active",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.8472222222222222,
+    "std": 0.17010345435994295,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.8472222222222222,
+    "std": 0.17010345435994295,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.8472222222222222,
+    "std": 0.17010345435994295,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9055555555555556,
+    "std": 0.10417222207408196,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "top_k_f1",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "top_k_precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "active_recovery",
+    "metric": "top_k_recall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "direction_fidelity",
+    "metric": "n_directional",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "direction_fidelity",
+    "metric": "sign_accuracy",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_mae",
+    "mean": 0.09417042277166447,
+    "std": 0.01334076964325176,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_pearson",
+    "mean": 0.9677756005915358,
+    "std": 0.03267820134124804,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_rmse",
+    "mean": 0.11610811703546159,
+    "std": 0.01701627976531474,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_spearman",
+    "mean": 0.8992673992673993,
+    "std": 0.0707633151123414,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violation_rate",
+    "mean": 0.3055555555555555,
+    "std": 0.11385500851066221,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violations",
+    "mean": 3.6666666666666665,
+    "std": 1.3662601021279464,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "importance_fidelity",
+    "metric": "k",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "importance_fidelity",
+    "metric": "kendall",
+    "mean": 0.7927208188962945,
+    "std": 0.08926476847395896,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "importance_fidelity",
+    "metric": "pearson_abs",
+    "mean": 0.9783741268921319,
+    "std": 0.008831433822017107,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "importance_fidelity",
+    "metric": "spearman",
+    "mean": 0.8846582633240354,
+    "std": 0.036091539950910766,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "importance_fidelity",
+    "metric": "top_k_overlap",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.8847222222222223,
+    "std": 0.12697513609043776,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.965925925925926,
+    "std": 0.04104046963440126,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.8333333333333334,
+    "std": 0.1825741858350554,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "interaction_sign_accuracy",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 36.5,
+    "std": 9.311283477587825,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "n_signed_interactions",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.8333333333333334,
+    "std": 0.1825741858350554,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.8333333333333334,
+    "std": 0.1825741858350554,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "coverage",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "empirical_fdr",
+    "mean": 0.15833333333333333,
+    "std": 0.12416387021459452,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "interval_target",
+    "mean": 0.9500000000000001,
+    "std": 1.2161883888976234e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "mean_width",
+    "mean": 2.4304,
+    "std": 3.4399002279594067e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "n_rejected",
+    "mean": 4.166666666666667,
+    "std": 0.408248290463863,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "noisy_surrogate",
+    "metric_group": "uncertainty_calibration",
+    "metric": "null_fpr",
+    "mean": 0.1277777777777778,
+    "std": 0.09981464302878093,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "auprc_selection",
+    "mean": 0.38508597883597884,
+    "std": 0.04388800385647641,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.34861111111111115,
+    "std": 0.1017099179402255,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.625,
+    "std": 0.28259708263021954,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.375,
+    "std": 0.2825970826302195,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "n_true_active",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.625,
+    "std": 0.28259708263021954,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.625,
+    "std": 0.28259708263021954,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.625,
+    "std": 0.28259708263021954,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.7611111111111111,
+    "std": 0.18063673388773843,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "top_k_f1",
+    "mean": 0.23611111111111108,
+    "std": 0.12266334536566453,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.23611111111111108,
+    "std": 0.12266334536566453,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "active_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.23611111111111108,
+    "std": 0.12266334536566453,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "direction_fidelity",
+    "metric": "n_directional",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "direction_fidelity",
+    "metric": "sign_accuracy",
+    "mean": 0.47222222222222215,
+    "std": 0.20184335693983277,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_mae",
+    "mean": 0.35285179944285905,
+    "std": 0.044008548302295426,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_pearson",
+    "mean": 0.81487110521608,
+    "std": 0.06804420675265428,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_rmse",
+    "mean": 0.4227643620128072,
+    "std": 0.06553728030302168,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_spearman",
+    "mean": 0.7628205128205128,
+    "std": 0.12981072054920767,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violation_rate",
+    "mean": 0.4444444444444444,
+    "std": 0.13608276348795437,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violations",
+    "mean": 5.333333333333333,
+    "std": 1.632993161855452,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "importance_fidelity",
+    "metric": "k",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "importance_fidelity",
+    "metric": "kendall",
+    "mean": -0.22187332243328103,
+    "std": 0.18063880605950783,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "importance_fidelity",
+    "metric": "pearson_abs",
+    "mean": -0.27417443328280594,
+    "std": 0.21259387467153912,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "importance_fidelity",
+    "metric": "spearman",
+    "mean": -0.27638074910757876,
+    "std": 0.22744436676207758,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "importance_fidelity",
+    "metric": "top_k_overlap",
+    "mean": 0.23611111111111108,
+    "std": 0.12266334536566453,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.4151715568382235,
+    "std": 0.2054545982778071,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.6707936507936507,
+    "std": 0.1425818864942564,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.3333333333333333,
+    "std": 0.21081851067789195,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "interaction_sign_accuracy",
+    "mean": 0.8888888888888888,
+    "std": 0.1721325931647741,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 36.5,
+    "std": 9.311283477587825,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "n_signed_interactions",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.3333333333333333,
+    "std": 0.21081851067789195,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.3333333333333333,
+    "std": 0.21081851067789195,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "coverage",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "empirical_fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "interval_target",
+    "mean": 0.9500000000000001,
+    "std": 1.2161883888976234e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "mean_width",
+    "mean": 3.724,
+    "std": 3.4399002279594067e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "n_rejected",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "null_screen",
+    "metric_group": "uncertainty_calibration",
+    "metric": "null_fpr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9765164050878338,
+    "std": 0.05283815306167461,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8400824572253144,
+    "std": 0.14785316377022217,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.007142857142857143,
+    "std": 0.05976143046671969,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5285714285714285,
+    "std": 1.0594150501324797,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9928571428571429,
+    "std": 0.05976143046671969,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7540476190476191,
+    "std": 0.1994040176948094,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7540476190476191,
+    "std": 0.1994040176948094,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "ols",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.996103896103896,
+    "std": 0.03259714389093801,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.6368391331962759,
+    "std": 0.1408960574398975,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.36212659239870654,
+    "std": 0.16759312800905574,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.6647110324929876,
+    "std": 0.2273646604797253,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 9.457142857142857,
+    "std": 6.24078616908812,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.33528896750701254,
+    "std": 0.22736466047972528,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.4978571428571428,
+    "std": 0.21909492917846918,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.4978571428571428,
+    "std": 0.21909492917846918,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pcr",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.7128822143107857,
+    "std": 0.14220703749976124,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.6280939648586708,
+    "std": 0.4425825641649297,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.9397370059134765,
+    "std": 0.1018661168088426,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.5833333333333333,
+    "std": 0.5,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 85.5,
+    "std": 22.516660498395403,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.5833333333333333,
+    "std": 0.5,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.5833333333333333,
+    "std": 0.5,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "mixture_effect_psi",
+    "metric": "abs_bias",
+    "mean": 0.060664020805874685,
+    "std": 0.03273344779572317,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "mixture_effect_psi",
+    "metric": "ci_width",
+    "mean": 0.09844948790754038,
+    "std": 0.0338426678612671,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "mixture_effect_psi",
+    "metric": "covered",
+    "mean": 0.3333333333333333,
+    "std": 0.492365963917331,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "plain_tabpfn",
+    "metric_group": "mixture_effect_psi",
+    "metric": "signed_bias",
+    "mean": -0.060664020805874685,
+    "std": 0.03273344779572317,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9774910599374883,
+    "std": 0.047351187744453654,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8363522984951556,
+    "std": 0.1668671764136566,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.007619047619047619,
+    "std": 0.04616410850144958,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5428571428571427,
+    "std": 1.2239839238988122,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9923809523809524,
+    "std": 0.04616410850144958,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7564285714285715,
+    "std": 0.22429515393796456,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7564285714285715,
+    "std": 0.22429515393796456,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "pls",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9964502164502165,
+    "std": 0.02303753341283976,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9769694462551605,
+    "std": 0.051528129473382756,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.8269511440940012,
+    "std": 0.1671198579899377,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.029591836734693882,
+    "std": 0.10969214074548636,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.6285714285714286,
+    "std": 1.18164008561214,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9704081632653061,
+    "std": 0.10969214074548636,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.7535714285714284,
+    "std": 0.22264861611334769,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.7535714285714284,
+    "std": 0.22264861611334769,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9877104748533321,
+    "std": 0.05563430901916027,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.03035307347283022,
+    "std": 0.005815822904992128,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.20918923124805477,
+    "std": 0.08229463884860362,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 85.5,
+    "std": 22.516660498395403,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "mixture_effect_psi",
+    "metric": "abs_bias",
+    "mean": 0.021085684494395036,
+    "std": 0.01378268469819672,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "mixture_effect_psi",
+    "metric": "ci_width",
+    "mean": 0.08358245124448636,
+    "std": 0.04459312304808665,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "mixture_effect_psi",
+    "metric": "covered",
+    "mean": 0.8333333333333334,
+    "std": 0.38924947208076144,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "qgcomp",
+    "metric_group": "mixture_effect_psi",
+    "metric": "signed_bias",
+    "mean": 0.009156936607689443,
+    "std": 0.0241560562763877,
+    "n": 12,
+    "sources": [
+      "results/truth_recovery/truth_recovery_psi.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.5,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "qgcomp_r",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.995035484464056,
+    "std": 0.017044591571896174,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7216666666666667,
+    "std": 0.22426699620100826,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0035714285714285713,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.7285714285714286,
+    "std": 1.0621475179543,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9964285714285714,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.6145238095238095,
+    "std": 0.28032534337202897,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.6145238095238095,
+    "std": 0.28032534337202897,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9987012987012986,
+    "std": 0.010865714630312674,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 0.8833333333333333,
+    "std": 0.07934920476158724,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 0.9924525365701836,
+    "std": 0.005044993799392249,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 0.7499999999999999,
+    "std": 0.16666666666666669,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 85.5,
+    "std": 22.516660498395403,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 0.7499999999999999,
+    "std": 0.16666666666666669,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "random_forest",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 0.7499999999999999,
+    "std": 0.16666666666666669,
+    "n": 4,
+    "sources": [
+      "results/interaction_recovery/interaction_recovery.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.8208679779036923,
+    "std": 0.12348314426669053,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.5726546469403611,
+    "std": 0.18328867600981893,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.4021315192743764,
+    "std": 0.25619119108013183,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 5.785714285714286,
+    "std": 3.1341635832323154,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.5978684807256235,
+    "std": 0.25619119108013183,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.630952380952381,
+    "std": 0.2264919352501968,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.630952380952381,
+    "std": 0.2264919352501968,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "sparse_group_lasso",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.8627767052767051,
+    "std": 0.12175789702588231,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.996583696869411,
+    "std": 0.01511065201502841,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7681910946196661,
+    "std": 0.20698074237636988,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.0,
+    "std": 1.076763804116331,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.6673809523809524,
+    "std": 0.2672462860540963,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.6673809523809524,
+    "std": 0.2672462860540963,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "super_learner",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.997491149776864,
+    "std": 0.007754934037437402,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7846804782519067,
+    "std": 0.19687939147507677,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0035714285714285713,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.142857142857143,
+    "std": 1.1457003969563426,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9964285714285714,
+    "std": 0.029880715233359844,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.6869047619047619,
+    "std": 0.24855286242533955,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.6869047619047619,
+    "std": 0.24855286242533955,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "svr",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9987012987012986,
+    "std": 0.010865714630312674,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9996753246753246,
+    "std": 0.002716428657578164,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.6828499278499276,
+    "std": 0.21515779050466474,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.5285714285714285,
+    "std": 1.0996893971419088,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.5597619047619046,
+    "std": 0.25976102074734175,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.5597619047619046,
+    "std": 0.25976102074734175,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "tabpfn",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "auprc_selection",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "n_true_active",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "top_k_f1",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "top_k_precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "active_recovery",
+    "metric": "top_k_recall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "direction_fidelity",
+    "metric": "n_directional",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "direction_fidelity",
+    "metric": "sign_accuracy",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_mae",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_pearson",
+    "mean": 1.0,
+    "std": 1.1102230246251565e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_rmse",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "curve_spearman",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violation_rate",
+    "mean": 0.16666666666666666,
+    "std": 0.13944333775567927,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "dose_response_fidelity",
+    "metric": "monotonicity_violations",
+    "mean": 2.0,
+    "std": 1.6733200530681511,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "importance_fidelity",
+    "metric": "k",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "importance_fidelity",
+    "metric": "kendall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "importance_fidelity",
+    "metric": "pearson_abs",
+    "mean": 1.0,
+    "std": 1.1102230246251565e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "importance_fidelity",
+    "metric": "spearman",
+    "mean": 0.9999999999999999,
+    "std": 1.2161883888976234e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "importance_fidelity",
+    "metric": "top_k_overlap",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "auprc",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "auroc",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "f1",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "interaction_sign_accuracy",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "n_pairs",
+    "mean": 36.5,
+    "std": 9.311283477587825,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "n_signed_interactions",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "n_true",
+    "mean": 3.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_precision",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "interaction_recovery",
+    "metric": "top_k_recall",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "coverage",
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "empirical_fdr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "interval_target",
+    "mean": 0.9500000000000001,
+    "std": 1.2161883888976234e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "mean_width",
+    "mean": 1.9600000000000006,
+    "std": 3.8459253727671276e-16,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "n_rejected",
+    "mean": 3.5,
+    "std": 0.5477225575051661,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "truth_oracle",
+    "metric_group": "uncertainty_calibration",
+    "metric": "null_fpr",
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 6,
+    "sources": [
+      "synthetic_demo"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.7611726503869362,
+    "std": 0.1962140760626177,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.592096990311276,
+    "std": 0.16391636954413508,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.042316017316017314,
+    "std": 0.1260197016897325,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.257142857142857,
+    "std": 1.3479529760614346,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9576839826839826,
+    "std": 0.1260197016897325,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.45690476190476187,
+    "std": 0.18521200058900292,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.45690476190476187,
+    "std": 0.18521200058900292,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9902411873840445,
+    "std": 0.03085175224763658,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.5463527948944615,
+    "std": 0.07116502289766315,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.4889329805996472,
+    "std": 0.13558548877074103,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.05123456790123457,
+    "std": 0.15332963667446622,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 1.8333333333333333,
+    "std": 0.8184200148791065,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9487654320987654,
+    "std": 0.15332963667446622,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.34413580246913567,
+    "std": 0.12278039434241314,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.34413580246913567,
+    "std": 0.12278039434241314,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "wqs_r",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9917748917748918,
+    "std": 0.024789198032240754,
+    "n": 54,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "auroc_selection",
+    "mean": 0.9791241036955323,
+    "std": 0.046727418306224164,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "f1",
+    "mean": 0.7502370645227787,
+    "std": 0.21268265678208106,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "fdr",
+    "mean": 0.015238095238095238,
+    "std": 0.07035353884405031,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "n_selected",
+    "mean": 2.9857142857142858,
+    "std": 1.1855758356645945,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "precision",
+    "mean": 0.9847619047619048,
+    "std": 0.07035353884405031,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "recall",
+    "mean": 0.6507142857142857,
+    "std": 0.2622894940670568,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "sensitivity",
+    "mean": 0.6507142857142857,
+    "std": 0.2622894940670568,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  },
+  {
+    "method": "xgboost",
+    "metric_group": "active_recovery",
+    "metric": "specificity",
+    "mean": 0.9954978354978355,
+    "std": 0.018649688401020173,
+    "n": 70,
+    "sources": [
+      "results/full_bench_v10_precision/results.json"
+    ]
+  }
+]

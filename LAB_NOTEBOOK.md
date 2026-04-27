@@ -273,3 +273,76 @@ Even though the v10 benchmark numerics reproduce, an ultra-precise code review w
 ```bash
 pytest -q tests/test_review_fixes_2026_04_25.py tests/test_benchmark.py tests/test_analysis.py tests/test_robustness_guards.py tests/test_selection_utils.py tests/test_api.py tests/test_envtox_baselines.py tests/test_new_baselines.py tests/test_new_analysis.py
 ```
+
+## Iteration 2 interpretability benchmark entry — 2026-04-26
+
+### Hypothesis tested
+The paper can support a stronger interpretability narrative if the repo adds a reproducible benchmark layer that measures explanation recovery directly rather than relying on API feature lists.
+
+### Methods used this iteration
+- Added `scripts/interpretability_benchmark.py` with reusable metrics for active recovery, importance fidelity, direction fidelity, interaction recovery, dose-response fidelity, and uncertainty/FDR calibration.
+- Added `tests/test_interpretability_benchmark.py` to lock the metric layer without fitting TabPFN or DeepMix.
+- Generated `results/interpretability_benchmark/` from existing artifacts:
+  - `results/full_bench_v10_precision/results.json`
+  - `results/truth_recovery/truth_recovery_psi.json`
+  - `results/interaction_recovery/interaction_recovery.json`
+  - deterministic `--synthetic-demo` metric smoke rows
+- Regenerated `results/SOTA_REPORT_V9_FINAL.md` because the reporting regression test showed drift between the current report generator and the committed V9 report.
+
+### Key results
+- `results/interpretability_benchmark/interpretability_summary.json` reports DeepMix-ICL active-recovery F1 0.850 ± 0.152 and AUROC-selection 0.971 ± 0.053 over 70 NHANES-like tasks.
+- DeepMix-ICL interaction recovery has AUROC 0.970 ± 0.028 and AUPRC 0.585 ± 0.272 across 4 interaction-recovery rows.
+- DeepMix-ICL psi recovery has mean absolute bias 0.0567, but 95% CI coverage is only 0.333 across 12 rows; this is a limitation and should not be marketed as calibrated uncertainty.
+- The new report includes `INTERPRETABILITY_BENCHMARK.source`, so the artifact is reproducible from one command.
+
+### Integrity checklist
+- No peeking: PASS — all benchmark summaries were derived from pre-existing result JSON plus deterministic synthetic smoke rows.
+- No silent multiple testing: PASS — FDR metrics are explicit and no new significance claim was introduced.
+- No cherry-picked baseline: PASS — all selection rows with finite metrics from `full_bench_v10_precision/results.json` are included.
+- No unjustified outlier removal: PASS.
+- No asymmetric tuning: PASS — no model fitting or tuning was performed in this iteration.
+- No leakage: PASS — this iteration summarizes existing artifacts and adds pure metric tests.
+- No scope creep in claims: PASS — report explicitly states this is not predictor superiority evidence.
+- No fabricated citations or data: PASS.
+- No stale copy-forward numbers from older benchmark versions: PASS — V9 report was regenerated after drift was detected.
+- No surrogate-to-canonical label slippage: PASS — the report preserves source paths and surrogate caveats are left intact.
+
+### Verification
+```bash
+python -m py_compile scripts/interpretability_benchmark.py tests/test_interpretability_benchmark.py
+pytest -q tests/test_interpretability_benchmark.py tests/test_mixture_insights.py tests/test_benchmark_reporting.py
+pytest -q tests/test_review_fixes_2026_04_25.py tests/test_benchmark.py tests/test_analysis.py tests/test_robustness_guards.py tests/test_selection_utils.py tests/test_api.py
+git diff --check
+```
+
+### Decision for next iteration
+- Outcome: continue.
+- Rationale: the interpretability evidence package is now real and reproducible, but manuscript readiness still requires either a v11 post-fix refresh and/or an ablation/NHANES packaging pass.
+- Specific change to plan: use `results/interpretability_benchmark/` as the claim-to-artifact anchor for interpretability, and explicitly disclose psi CI coverage as a current limitation.
+
+## Iteration 2 structural implementation entry — 2026-04-27
+
+### Hypothesis implemented
+DeepMix should not replace the TabPFN-class prediction backbone first. It should expose a first-class environmental-mixture explanation API that turns gates, FDR evidence, pairwise synergy screens, dose-response directions, psi sensitivity estimators, calibration diagnostics, provenance, and plain-language limitations into one reproducible object.
+
+### Changes landed
+- Added `DeepMixSOTA.explain_mixture()` as the high-level public interpretability API.
+- Added `mixture_effect_psi(estimator="sensitivity_union")` for conservative manuscript reporting across TabPFN and qgcomp ψ intervals.
+- Added `deepmix/analysis/mixture_explanation.py` for JSON conversion, deployed-predictor dose-response curves, direction summaries, and markdown explanation reports.
+- Added `scripts/run_interpretability_sota.py` as an opinionated wrapper that regenerates the manuscript-facing interpretability evidence package.
+- Added `tests/test_mixture_explanation_api.py` plus wrapper CLI coverage in `tests/test_interpretability_benchmark.py`.
+- Regenerated `results/interpretability_sota/` from the current v10/truth/interaction artifacts.
+
+### Verification
+```bash
+python -m py_compile deepmix/analysis/mixture_explanation.py deepmix/api.py scripts/interpretability_benchmark.py scripts/run_interpretability_sota.py tests/test_mixture_explanation_api.py tests/test_interpretability_benchmark.py
+pytest -q tests/test_api.py tests/test_mixture_explanation_api.py tests/test_interpretability_benchmark.py tests/test_mixture_insights.py tests/test_benchmark_reporting.py
+pytest -q tests/test_tabpfn_hybrid.py tests/test_review_fixes_2026_04_25.py tests/test_benchmark.py tests/test_analysis.py tests/test_robustness_guards.py tests/test_selection_utils.py
+python scripts/run_interpretability_sota.py --full-bench results/full_bench_v10_precision --truth-recovery results/truth_recovery --interaction-recovery results/interaction_recovery --seeds 0,1,2 --scenarios easy,hard --out results/interpretability_sota
+git diff --check
+```
+
+### Decision for next iteration
+- Outcome: continue.
+- Rationale: the explanation API and SOTA wrapper are implemented and tested, but psi interval calibration is still weak in the benchmark evidence.
+- Next target: repair or narrow `mixture_effect_psi` uncertainty calibration, then run v11 and regenerate both predictive and interpretability artifacts.

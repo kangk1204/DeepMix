@@ -1,0 +1,1 @@
+python scripts/interpretability_benchmark.py --from-full-bench results/full_bench_v10_precision --from-truth-recovery results/truth_recovery --from-interaction-recovery results/interaction_recovery --synthetic-demo --seeds 0,1,2 --scenarios easy,hard --out results/interpretability_benchmark

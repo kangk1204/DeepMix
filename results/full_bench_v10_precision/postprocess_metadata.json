@@ -1,0 +1,29 @@
+{
+  "completed_at": "2026-04-24T16:29:48+00:00",
+  "input_dir": "results/full_bench_v10_precision",
+  "report_out": "results/SOTA_REPORT_V10_PRECISION.md",
+  "benchmark_metadata": {
+    "started_at": "2026-04-24T02:42:03+00:00",
+    "updated_at": "2026-04-24T16:25:10+00:00",
+    "finished_at": "2026-04-24T16:25:10+00:00",
+    "args": {
+      "suite": "nhanes_like,tabular,nhanes_real",
+      "scenarios": "easy,hard,highdim,sparse,very_highdim,small_n,noisy",
+      "tabular_datasets": "california_housing,diabetes,wine_quality_red,abalone,airfoil_self_noise,concrete,energy_efficiency",
+      "nhanes_outcomes": "bmi,cholesterol,hba1c,arm_circumference,waist,weight",
+      "seeds": "0,1,2,3,4,5,6,7,8,9",
+      "methods": "ols,lasso,elastic_net,adaptive_lasso,group_lasso,sparse_group_lasso,pls,pcr,ers,decision_tree,random_forest,xgboost,catboost,lightgbm,bart,svr,krr_bkmr,bkmr,wqs,qgcomp,bkmr_r,qgcomp_r,wqs_r,dml,super_learner,gam,mlp,ft_transformer,tabpfn,deepmix_v3,deepmix_ens,deepmix_icl",
+      "epochs": 200,
+      "n_members": 5,
+      "device": "cuda",
+      "out": "results/full_bench_v10_precision",
+      "resume": true,
+      "checkpoint_every": 1
+    },
+    "total_evaluations": 6400,
+    "processed_evaluations": 6400,
+    "successful_rows": 6178,
+    "failed_evaluations": 222,
+    "skipped_existing": 0
+  }
+}

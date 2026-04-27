@@ -1,0 +1,1 @@
+python scripts/run_interpretability_sota.py --full-bench results/full_bench_v10_precision --truth-recovery results/truth_recovery --interaction-recovery results/interaction_recovery --seeds 0,1,2 --scenarios easy,hard --out results/interpretability_sota

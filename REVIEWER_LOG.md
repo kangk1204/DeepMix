@@ -63,3 +63,21 @@ The risk is not launching the benchmark; the risk is treating an automatically g
 
 ### What would change my mind
 After completion, show `run_metadata.json`, `failures.jsonl` if present, `paired_stats.json`, `biostat_stats.json`, and the regenerated report side by side. Promote v10 only if those artifacts agree and claim language remains evidence-bounded.
+
+## Interpretability benchmark review — 2026-04-26
+
+Reviewing as: skeptical methods reviewer after the new interpretability package
+
+### Critiques
+
+**Major** The active-recovery evidence is now much stronger because it is quantified directly across the NHANES-like benchmark, but v10 is still pre-fix with respect to the B1 selection-metric repair. Treat the new active-recovery numbers as useful but provisional until a v11 post-review refresh reruns the affected cells.
+
+**Major** The psi recovery result is not yet publication-grade uncertainty calibration. DeepMix-ICL's 95% CI coverage is 0.333 in the current artifact, so the manuscript must frame psi as a point-estimation/recovery component with calibration work remaining, not as a calibrated CI strength.
+
+**Minor** Interaction AUROC is high, but AUPRC and top-k F1 are more modest. This is still useful for ranking candidate combinations, but the language should be "prioritizes true interactions well by ranking" rather than "perfectly identifies the interaction set."
+
+### Strongest single objection
+The new benchmark supports "artifact-backed interpretability" better than before, but it does not yet justify blanket "superior interpretability" across every estimand because psi interval calibration is weak and active-selection values need a v11 post-fix refresh.
+
+### What would change my mind
+Run v11 after the B1/B3 fixes, regenerate the interpretability package from v11, and either fix psi interval calibration or narrow the psi claim to point-estimate recovery with explicit uncertainty limitations.

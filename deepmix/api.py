@@ -807,6 +807,13 @@ class DeepMixSOTA:
           non-linearity without TabPFN's boundary bias. Requires sklearn
           ``GaussianProcessRegressor``; cost is O(n³) so we subsample n≤800.
 
+        * ``"sensitivity_union"`` — conservative reporting estimator that
+          combines the deployed-predictor ψ and qgcomp ψ intervals. The point
+          estimate is the median of available estimates and the interval is
+          the union of their 95% intervals. This is intentionally wider and
+          should be used for manuscript sensitivity reporting, not as a claim
+          of nominal frequentist calibration.
+
         Uncertainty: cluster-bootstrap over rows (default 200 resamples).
         """
         from .training.trainer import ensemble_predict
@@ -818,6 +825,45 @@ class DeepMixSOTA:
         X = np.asarray(X, dtype=np.float32)
         n, p = X.shape
         delta = np.full(p, delta_quantile, dtype=np.float32)
+
+        if estimator == "sensitivity_union":
+            components = {}
+            for sub_estimator in ("tabpfn", "qgcomp"):
+                try:
+                    components[sub_estimator] = self.mixture_effect_psi(
+                        X,
+                        C,
+                        delta_quantile=delta_quantile,
+                        n_bootstrap=n_bootstrap,
+                        seed=seed,
+                        estimator=sub_estimator,
+                    )
+                except Exception as exc:
+                    components[sub_estimator] = {
+                        "error": f"{type(exc).__name__}: {str(exc)}",
+                        "estimator": sub_estimator,
+                    }
+            valid = [v for v in components.values() if "psi_hat" in v]
+            if not valid:
+                raise RuntimeError("sensitivity_union failed: no component ψ estimator succeeded")
+            psi_values = np.asarray([float(v["psi_hat"]) for v in valid], dtype=float)
+            ci_lows = np.asarray([float(v["ci_low"]) for v in valid], dtype=float)
+            ci_highs = np.asarray([float(v["ci_high"]) for v in valid], dtype=float)
+            return {
+                "psi_hat": float(np.median(psi_values)),
+                "ci_low": float(np.min(ci_lows)),
+                "ci_high": float(np.max(ci_highs)),
+                "delta_quantile": float(delta_quantile),
+                "estimator": estimator,
+                "predictor": "sensitivity_union",
+                "warning": (
+                    "Conservative union of TabPFN and qgcomp ψ intervals; "
+                    "use as sensitivity evidence, not nominal calibration."
+                ),
+                "n": int(n),
+                "n_bootstrap": int(n_bootstrap),
+                "component_estimators": components,
+            }
 
         # --- qgcomp and bkmr_proxy estimators refit on cached training data ---
         if estimator in ("qgcomp", "bkmr_proxy"):
@@ -843,7 +889,8 @@ class DeepMixSOTA:
         else:
             if estimator != "tabpfn":
                 raise ValueError(
-                    f"estimator must be 'tabpfn', 'qgcomp', or 'bkmr_proxy'; got {estimator!r}"
+                    "estimator must be 'tabpfn', 'qgcomp', 'bkmr_proxy', "
+                    f"or 'sensitivity_union'; got {estimator!r}"
                 )
 
             def _f(Xq, Cq):
@@ -999,6 +1046,204 @@ class DeepMixSOTA:
             top_pairs=top_pairs,
             n_permutations=n_permutations,
         )
+
+    # ------------------------------------------------------------------
+
+    def explain_mixture(
+        self,
+        X: np.ndarray,
+        Y: np.ndarray | None = None,
+        C: np.ndarray | None = None,
+        names: list[str] | None = None,
+        alpha: float = 0.05,
+        top_k: int = 10,
+        top_pairs: int = 10,
+        n_permutations: int = 200,
+        dose_response_top_k: int = 3,
+        dose_response_points: int = 25,
+        dose_response_bootstrap: int = 100,
+        interaction_grid_size: int = 8,
+        max_interaction_candidates: int = 20,
+        psi_estimators: tuple[str, ...] = ("tabpfn", "qgcomp", "sensitivity_union"),
+        psi_delta_quantile: float = 0.1,
+        psi_bootstrap: int = 200,
+        seed: int = 0,
+    ) -> dict[str, Any]:
+        """Return a JSON-ready, researcher-facing mixture explanation.
+
+        This is the primary high-level interpretability surface. It keeps the
+        deployed predictor unchanged and packages component signals, pairwise
+        interaction priorities, dose-response directions, mixture-effect
+        estimates, uncertainty diagnostics, provenance, and plain-language
+        limitations into one object.
+        """
+        if not self._fitted:
+            raise RuntimeError("Call fit() first")
+
+        from .analysis.mixture_explanation import (
+            dose_response_from_predict_fn,
+            to_jsonable,
+        )
+        from .analysis.mixture_insights import (
+            mixture_insight_cards,
+            pairwise_synergy_screen,
+        )
+        from .benchmark.metrics import coverage_width
+
+        X = np.asarray(X, dtype=np.float32)
+        if X.ndim != 2:
+            raise ValueError(f"X must be 2-D (n, p); got shape {X.shape}")
+        n, p = X.shape
+        if C is not None:
+            C = np.asarray(C, dtype=np.float32)
+            if C.ndim != 2 or C.shape[0] != n:
+                raise ValueError(f"C must be 2-D with n={n} rows; got shape {C.shape}")
+        if names is None:
+            names = [f"X{i+1:02d}" for i in range(p)]
+        if len(names) != p:
+            raise ValueError(f"names must have length {p}; got {len(names)}")
+
+        weights = self.mixture_weights()
+        pvalues = None
+        if Y is not None and n_permutations > 0:
+            pvalues = self.permutation_pvalues(
+                X,
+                np.asarray(Y).reshape(-1),
+                C,
+                n_permutations=int(n_permutations),
+                fdr_alpha=float(alpha),
+            )
+
+        importance = np.asarray(weights.get("importance", weights["gate_mean"]), dtype=float).reshape(-1)
+        selected = np.asarray(weights.get("selected", np.zeros(p, dtype=bool)), dtype=bool).reshape(-1)
+        rejected = (
+            np.asarray(pvalues.get("rejected"), dtype=bool).reshape(-1)
+            if pvalues is not None and "rejected" in pvalues
+            else np.zeros(p, dtype=bool)
+        )
+        top_component_idx = list(np.argsort(-np.nan_to_num(importance, nan=0.0))[: max(1, int(top_k))])
+        candidates = sorted({int(i) for i in top_component_idx if 0 <= int(i) < p} |
+                            {int(i) for i in np.flatnonzero(selected | rejected)})
+        if len(candidates) > int(max_interaction_candidates):
+            candidate_rank = list(np.argsort(-np.nan_to_num(importance, nan=0.0)))
+            keep = set()
+            for idx in candidate_rank:
+                if int(idx) in candidates:
+                    keep.add(int(idx))
+                if len(keep) >= int(max_interaction_candidates):
+                    break
+            candidates = sorted(keep)
+
+        def _predict_deployed(Xq: np.ndarray, Cq: np.ndarray | None) -> np.ndarray:
+            pred = self.predict(Xq, Cq, return_interval=False)
+            if isinstance(pred, tuple):
+                pred = pred[0]
+            return np.asarray(pred, dtype=float).reshape(-1)
+
+        interaction_screen = pairwise_synergy_screen(
+            _predict_deployed,
+            X,
+            C,
+            candidate_indices=candidates,
+            names=names,
+            grid_size=int(interaction_grid_size),
+            max_pairs=int(top_pairs),
+        )
+        insights = mixture_insight_cards(
+            weights,
+            pvalues=pvalues,
+            interaction_screen=interaction_screen,
+            names=names,
+            top_k=int(top_k),
+            top_pairs=int(top_pairs),
+        )
+
+        dose_responses: dict[str, Any] = {}
+        for card in insights["component_cards"][: max(0, int(dose_response_top_k))]:
+            idx = int(card["index"])
+            curve = dose_response_from_predict_fn(
+                _predict_deployed,
+                X,
+                C,
+                idx,
+                n_points=int(dose_response_points),
+                n_bootstrap=int(dose_response_bootstrap),
+                seed=int(seed) + idx,
+            )
+            dose_responses[names[idx]] = curve
+            card["direction"] = curve["direction"]
+            card["dose_response_key"] = names[idx]
+
+        mixture_effects: dict[str, Any] = {}
+        for estimator in psi_estimators:
+            try:
+                mixture_effects[estimator] = self.mixture_effect_psi(
+                    X,
+                    C,
+                    delta_quantile=float(psi_delta_quantile),
+                    n_bootstrap=int(psi_bootstrap),
+                    seed=int(seed),
+                    estimator=str(estimator),
+                )
+            except Exception as exc:
+                mixture_effects[str(estimator)] = {
+                    "error": f"{type(exc).__name__}: {str(exc)}",
+                    "estimator": str(estimator),
+                }
+
+        calibration: dict[str, Any] = {}
+        if Y is not None:
+            Y_arr = np.asarray(Y, dtype=float).reshape(-1)
+            if self.task == "regression":
+                try:
+                    y_pred, lo, hi = self.predict(X, C, return_interval=True)
+                    calibration.update(coverage_width(Y_arr, lo, hi))
+                    calibration["coverage_target"] = float(1.0 - self.conformal_alpha)
+                    calibration["rmse"] = float(np.sqrt(np.mean((np.asarray(y_pred) - Y_arr) ** 2)))
+                except Exception as exc:
+                    calibration["coverage_error"] = f"{type(exc).__name__}: {str(exc)}"
+            if pvalues is not None and "rejected" in pvalues:
+                n_rejected = int(np.asarray(pvalues["rejected"], dtype=bool).sum())
+                calibration["n_fdr_rejected"] = n_rejected
+                calibration["fdr_alpha"] = float(pvalues.get("fdr_alpha", alpha))
+
+        limitations = list(insights.get("limitations", []))
+        limitations.extend(
+            [
+                "Dose-response and pair cards describe the fitted predictive surface; they are not causal effects.",
+                "TabPFN-based psi can be biased under simultaneous exposure shifts; compare qgcomp or bkmr_proxy sensitivity estimates before making psi-calibration claims.",
+                "Real observational cohorts require explicit LOD, missingness, survey-weight, and causal-design caveats.",
+            ]
+        )
+
+        explanation = {
+            "schema_version": "deepmix.mixture_explanation.v1",
+            "task": self.task,
+            "plain_language_summary": insights["headline"],
+            "components": insights["component_cards"],
+            "pairs": insights["pair_cards"],
+            "mixture_effects": mixture_effects,
+            "dose_responses": dose_responses,
+            "calibration": calibration,
+            "limitations": limitations,
+            "provenance": {
+                "backend": self.backend,
+                "predictor": "tabpfn" if self.backend == "tabpfn_hybrid" and self._tabpfn_members else "deepmix_ensemble",
+                "n_rows": int(n),
+                "n_exposures": int(p),
+                "names": list(names),
+                "alpha": float(alpha),
+                "n_permutations": int(n_permutations) if Y is not None else 0,
+                "psi_estimators": list(psi_estimators),
+                "max_interaction_candidates": int(max_interaction_candidates),
+            },
+            "raw": {
+                "weights": weights,
+                "pvalues": pvalues,
+                "interaction_screen": interaction_screen,
+            },
+        }
+        return to_jsonable(explanation)
 
     # ------------------------------------------------------------------
 

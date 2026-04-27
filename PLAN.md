@@ -5,6 +5,8 @@
 - Iter 1 update: canonical benchmark artifact map re-confirmed against `results/full_bench_v9/*.json`; stale copied report text repaired by regenerating `results/SOTA_REPORT_V9_FINAL.md` from current paired/biostat outputs; next loop should focus on remaining manuscript-package gaps rather than benchmark version drift
 - Iter 1 strategy update: final paper angle narrowed to “TabPFN-class predictive performance plus stronger integrated interpretability”; future work should support that claim directly instead of chasing raw predictor-SOTA wording
 - Iter 1 gap-triage update: verified that the remaining blockers are narrower than “redo the paper” — the ablation evidence is still only a stale partial `A0`–`A3` single-scenario log under `results/ablation/run.log`, `outputs/manuscript/` is still empty except `.gitkeep`, and the current NHANES artifact area is not yet a manuscript-ready reproducible package
+- Iter 2 interpretability update: added `scripts/interpretability_benchmark.py`, `tests/test_interpretability_benchmark.py`, and `results/interpretability_benchmark/` as a direct artifact-backed interpretability evidence layer. This supports active-recovery and interaction-ranking claims, but it also exposes weak psi CI coverage that must be treated as a limitation.
+- Iter 2 structural implementation update: added `DeepMixSOTA.explain_mixture()`, `deepmix/analysis/mixture_explanation.py`, `scripts/run_interpretability_sota.py`, and `tests/test_mixture_explanation_api.py`. The next improvement should target psi interval calibration or v11 post-fix benchmark refresh, not another API surface expansion.
 
 ## Research question
 Can this repository be upgraded from a partially synchronized analysis pipeline into a publication-ready DeepMix-ICL methods package whose claims are tightly anchored to canonical benchmark, recovery-study, and case-study artifacts, while landing on the more defensible angle of TabPFN-class prediction plus stronger integrated interpretability?
@@ -38,6 +40,7 @@ This iteration may not claim:
    - BH-FDR permutation-selection artifacts
    - dose-response and publication-report outputs
    - psi recovery and interaction recovery summaries
+   - status: `results/interpretability_benchmark/` now packages these summaries with source-command provenance; use it for claim-to-artifact mapping.
 4. Identify the minimal missing ablations needed to show predictive retention while the interpretation stack is added. This is now the top unresolved technical gap.
 5. Decide whether NHANES case-study packaging needs a targeted rerun or a narrower manuscript claim, then capture exact figure/table source commands.
 6. Draft `outputs/manuscript/` around the final strategic angle rather than around benchmark-rank marketing.

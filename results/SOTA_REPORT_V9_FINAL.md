@@ -6,6 +6,8 @@
 
 ## 1. Overall ranking (mean rank ± std across all (dataset, seed) tasks)
 
+_Mean rank below is computed at the **(dataset, seed) task level** across all 32 methods that produced a result for each task; this is the rank reported in the `paired_stats.json` `rank_variance` block. The dataset-level Nemenyi rank in Section 8 (`biostat_stats.json` → `nemenyi.mean_ranks`) and the cluster-bootstrap rank CI in `biostat_stats.json` → `bootstrap_rank_ci` use a complete-case 29-method × 20-dataset matrix, so their numerical values differ from the values in this table by aggregation, not by inconsistency._
+
 | Rank | Method | Mean rank | Rank std | Wins | Family |
 |-----:|--------|----------:|---------:|-----:|--------|
 | 1 | tabpfn | 2.00 | 1.56 | 31 | Foundation model |
@@ -131,6 +133,8 @@ Restrict comparison to methods delivering the full env-tox interpretability cont
 | pcr | -1.3659 | 0.0000 | *** | 24 |
 | lasso | -1.1977 | 0.0000 | *** | 18 |
 | elastic_net | -1.1903 | 0.0000 | *** | 20 |
+
+_Note on `wqs` Δ RMSE magnitude: the Python `wqs` baseline averages weights/coefficients over 50 unconstrained Adam-bootstrapped fits (`deepmix.benchmark.baselines._fit_wqs`); on a small fraction of task-seeds the bootstrap yields very large `mean_beta`/`mean_intercept` values that inflate the RMSE on those cells and dominate the average Δ RMSE. The canonical R bridge `wqs_r` (rows where it converged) is the head-to-head reference for the magnitude of the WQS gap._
 
 ## 6. Feature-selection head-to-head (NHANES-like, 21 (scenario, seed) pairs)
 
