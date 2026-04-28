@@ -112,7 +112,7 @@ def run_head_to_head(seeds: list[int], scenarios: list[tuple[str, dict]], device
                 device=device,
                 backend="tabpfn_hybrid",
                 tabpfn_n_members=3,
-                tabpfn_subsample=8000,
+                tabpfn_subsample="auto",
                 trainer_kwargs={"amp": device == "cuda", "early_stopping_patience": 15},
             )
             sota.fit(X, Y, C)

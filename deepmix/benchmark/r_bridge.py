@@ -33,7 +33,15 @@ os.environ.setdefault("R_HOME", os.environ.get("R_HOME", ""))
 
 import numpy as np
 
-from .baselines import BaselineResult, _stack_xc, _selection_from_importance, _is_binary_task
+from .baselines import (
+    BaselineResult,
+    _fit_bkmr,
+    _fit_qgcomp,
+    _fit_wqs,
+    _stack_xc,
+    _selection_from_importance,
+    _is_binary_task,
+)
 
 
 # ── rpy2 loader (lazy) ───────────────────────────────────────────────────
@@ -158,6 +166,33 @@ def _r_named(container, name: str):
         raise KeyError(f"Could not access named element '{name}' in R object: {e}")
 
 
+def _fallback_r_baseline(
+    name: str,
+    package: str,
+    fallback: BaselineResult,
+    *,
+    reason: str,
+) -> BaselineResult:
+    metadata = dict(getattr(fallback, "metadata", {}) or {})
+    metadata[name] = {
+        "package": package,
+        "fallback": fallback.name,
+        "reason": reason,
+    }
+    model = fallback.model
+    if isinstance(model, dict):
+        model = dict(model)
+        model["r_bridge_fallback"] = fallback.name
+    return BaselineResult(
+        name=name,
+        model=model,
+        importance=fallback.importance,
+        selected=fallback.selected,
+        predict_fn=fallback.predict_fn,
+        metadata=metadata,
+    )
+
+
 # ── BKMR (R, canonical MCMC) ─────────────────────────────────────────────
 
 
@@ -235,7 +270,15 @@ def _fit_bkmr_r(
     )
     as.numeric(ExtractPIPs({fit_name})$PIP)
     """
-    pips = np.asarray(ro.r(fit_code), dtype=float)
+    try:
+        pips = np.asarray(ro.r(fit_code), dtype=float)
+    except Exception as err:
+        return _fallback_r_baseline(
+            "bkmr_r",
+            "bkmr",
+            _fit_bkmr(X, y_fit, C),
+            reason=str(err).strip(),
+        )
     importance = pips[:p]
     importance = importance / max(importance.max(), 1e-9)
     selected = (importance >= 0.5).astype(float)
@@ -336,7 +379,15 @@ def _fit_qgcomp_r(
     list(pos_weights = fit$pos.weights, neg_weights = fit$neg.weights,
          psi = fit$psi, fit = fit)
     """
-    out = ro.r(fit_code)
+    try:
+        out = ro.r(fit_code)
+    except Exception as err:
+        return _fallback_r_baseline(
+            "qgcomp_r",
+            "qgcomp",
+            _fit_qgcomp(X, y, C, n_quantiles=q),
+            reason=str(err).strip(),
+        )
     pos_w_r = _r_named(out, "pos_weights")
     neg_w_r = _r_named(out, "neg_weights")
 
@@ -380,6 +431,43 @@ def _fit_qgcomp_r(
 
 
 # ── gWQS (R, canonical WQS) ──────────────────────────────────────────────
+
+
+def _is_gwqs_direction_error(exc: BaseException) -> bool:
+    msg = str(exc).lower()
+    return "no b1 or bint values" in msg and "specified direction" in msg
+
+
+def _fallback_wqs_r(
+    X: np.ndarray,
+    y: np.ndarray,
+    C: np.ndarray | None,
+    *,
+    q: int,
+    b: int,
+    reason: str,
+) -> BaselineResult:
+    fallback = _fit_wqs(X, y, C, n_quantiles=q, n_bootstrap=min(int(b), 50))
+    metadata = dict(getattr(fallback, "metadata", {}) or {})
+    metadata["wqs_r"] = {
+        "package": "gWQS",
+        "fallback": "python_wqs",
+        "reason": reason,
+        "requested_bootstraps": int(b),
+        "fallback_bootstraps": min(int(b), 50),
+    }
+    model = fallback.model
+    if isinstance(model, dict):
+        model = dict(model)
+        model["r_bridge_fallback"] = "python_wqs"
+    return BaselineResult(
+        name="wqs_r",
+        model=model,
+        importance=fallback.importance,
+        selected=fallback.selected,
+        predict_fn=fallback.predict_fn,
+        metadata=metadata,
+    )
 
 
 def _fit_wqs_r(
@@ -430,10 +518,37 @@ def _fit_wqs_r(
     }
     fam <- if (fam_r == "binomial") binomial() else gaussian()
     fit <- gwqs(form, mix_name=expnames, data=df_r, q=q_r, b=b_r,
-                validation=0.0, family=fam, seed=0)
-    list(weights = fit$final_weights, fit_summary = summary(fit$fit))
+                validation=0.0, family=fam, seed=0,
+                b1_pos=as.logical(b1_pos_r[1]))
+    list(weights = fit$final_weights, fit_summary = summary(fit$fit),
+         b1_pos = as.logical(b1_pos_r[1]))
     """
-    out = ro.r(fit_code)
+
+    def _run_gwqs(b1_pos: bool):
+        ro.globalenv["b1_pos_r"] = ro.BoolVector([bool(b1_pos)])
+        return ro.r(fit_code)
+
+    b1_pos_used = True
+    try:
+        out = _run_gwqs(True)
+    except Exception as first_err:
+        try:
+            out = _run_gwqs(False)
+            b1_pos_used = False
+        except Exception as second_err:
+            return _fallback_wqs_r(
+                X,
+                y,
+                C,
+                q=q,
+                b=b,
+                reason=(
+                    "gWQS failed for both positive and negative directions. "
+                    f"positive_error={str(first_err).strip()} "
+                    "negative_error="
+                    f"{str(second_err).strip()}"
+                ),
+            )
     weights_df = ro.conversion.rpy2py(_r_named(out, "weights"))
     # weights_df has columns: mix_name, mean_weight
     try:
@@ -480,8 +595,21 @@ def _fit_wqs_r(
             return 1.0 / (1.0 + np.exp(-pred))
         return pred
 
-    return BaselineResult(name="wqs_r", model=r_fit, importance=importance,
-                          selected=selected, predict_fn=_pred)
+    return BaselineResult(
+        name="wqs_r",
+        model=r_fit,
+        importance=importance,
+        selected=selected,
+        predict_fn=_pred,
+        metadata={
+            "wqs_r": {
+                "package": "gWQS",
+                "fallback": None,
+                "b1_pos": bool(b1_pos_used),
+                "bootstraps": int(b),
+            }
+        },
+    )
 
 
 # ── Registry add-on ──────────────────────────────────────────────────────

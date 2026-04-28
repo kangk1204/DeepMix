@@ -8,12 +8,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
 from deepmix.api import DeepMixSOTA
+from deepmix.analysis.mixture_explanation import write_mixture_explanation_markdown
 from deepmix.benchmark.baselines import fit_baseline
 from deepmix.benchmark.metrics import classification_metrics, regression_metrics
 from deepmix.data.nhanes import load_nhanes
@@ -22,11 +25,16 @@ from deepmix.utils.reproducibility import seed_everything
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--outcome", default="bmi", choices=["bmi", "cholesterol", "hba1c"])
+    parser.add_argument(
+        "--outcome",
+        default="bmi",
+        choices=["bmi", "cholesterol", "hba1c", "waist", "weight", "arm_circumference"],
+    )
     parser.add_argument("--epochs", type=int, default=300)
     parser.add_argument("--n-members", type=int, default=5)
     parser.add_argument("--n-permutations", type=int, default=200)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--tabpfn-subsample", default="auto")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", default="results/real_nhanes")
     args = parser.parse_args()
@@ -57,6 +65,10 @@ def main() -> None:
 
     out_dir = Path(args.out) / args.outcome
     out_dir.mkdir(parents=True, exist_ok=True)
+    source_command = "python " + " ".join(shlex.quote(arg) for arg in sys.argv)
+
+    def _write_source(path: Path) -> None:
+        path.with_suffix(path.suffix + ".source").write_text(source_command + "\n")
 
     # --- DeepMixSOTA ---
     print("\n=== DeepMixSOTA ===")
@@ -66,6 +78,8 @@ def main() -> None:
         epochs=args.epochs,
         device=args.device,
         task="regression",
+        backend="tabpfn_hybrid",
+        tabpfn_subsample=args.tabpfn_subsample,
     )
     sota.fit(X_tr, Y_tr, C_tr, X_cal=X_cal, Y_cal=Y_cal, C_cal=C_cal)
     t_fit = time.time() - t0
@@ -77,6 +91,40 @@ def main() -> None:
 
     w = sota.mixture_weights()
     pv = sota.permutation_pvalues(X_te, Y_te, C_te, n_permutations=args.n_permutations)
+    explanation = sota.explain_mixture(
+        X_te,
+        Y_te,
+        C_te,
+        names=names,
+        n_permutations=args.n_permutations,
+        top_k=min(10, len(names)),
+        top_pairs=min(5, max(0, len(names) - 1)),
+        dose_response_top_k=min(3, len(names)),
+        dose_response_bootstrap=50,
+        psi_estimators=("tabpfn", "qgcomp", "conservative_union"),
+        seed=args.seed,
+    )
+    explanation_json = out_dir / "explain_mixture.json"
+    explanation_md = out_dir / "explain_mixture.md"
+    explanation_json.write_text(json.dumps(explanation, indent=2))
+    write_mixture_explanation_markdown(explanation, explanation_md)
+    _write_source(explanation_json)
+    _write_source(explanation_md)
+
+    publication_dir = out_dir / "publication_report"
+    publication = sota.publication_report(
+        X_te,
+        Y_te,
+        C_te,
+        names=names,
+        outdir=str(publication_dir),
+        top_k=min(5, len(names)),
+        top_pairs=min(3, max(0, len(names) - 1)),
+        n_permutations=args.n_permutations,
+    )
+    for artifact in publication_dir.iterdir():
+        if artifact.is_file() and not artifact.name.endswith(".source"):
+            _write_source(artifact)
 
     deepmix_result = {
         "rmse": reg["rmse"],
@@ -99,6 +147,15 @@ def main() -> None:
             "bh_adjusted": pv["pvalue_bh"].tolist(),
             "rejected": pv["rejected"].tolist(),
             "importance": pv["importance"].tolist(),
+        },
+        "metadata": {"tabpfn": getattr(sota, "_tabpfn_metadata", {})},
+        "explain_mixture": {
+            "json": str(explanation_json),
+            "markdown": str(explanation_md),
+        },
+        "publication_report": {
+            "outdir": str(publication_dir),
+            "artifacts": sorted(str(path) for path in publication_dir.iterdir() if path.is_file()),
         },
     }
     print(f"DeepMixSOTA | RMSE={reg['rmse']:.4f} R²={reg['r2']:.3f} Coverage={cov:.3f} Width={width:.3f}  time={t_fit:.1f}s")
@@ -146,6 +203,7 @@ def main() -> None:
             f,
             indent=2,
         )
+    _write_source(out_path)
     print(f"\nReport saved: {out_path}")
 
 

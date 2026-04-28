@@ -65,7 +65,7 @@ class DeepMixSOTA:
     # conformal intervals, and permutation p-values.
     backend: str = "deepmix"
     tabpfn_n_members: int = 3  # seed-diversified TabPFN bagging
-    tabpfn_subsample: int = 8000  # TabPFN v2 context cap
+    tabpfn_subsample: int | str | None = "auto"  # version-aware TabPFN context cap
     # T2.1 toxicology prior (optional, default off).
     # ``monotonicity_direction`` is an array of shape (p,) with entries in
     # ``{-1, 0, +1}`` — +1 means the outcome should increase with exposure j
@@ -81,6 +81,7 @@ class DeepMixSOTA:
         self._tabpfn_members: list = []
         self._fit_p: int | None = None
         self._fit_q: int | None = None
+        self._tabpfn_metadata: dict[str, Any] = {}
         # T3.3 MoE routing state (None unless backend="auto").
         self._route_decision = None
         # Training data cache for estimand methods (qgcomp / bkmr_proxy ψ)
@@ -371,15 +372,15 @@ class DeepMixSOTA:
         os.environ.setdefault("SCIPY_ARRAY_API", "1")
         import torch
         from tabpfn import TabPFNClassifier, TabPFNRegressor
+        from .utils.tabular import resolve_tabpfn_subsample
 
         XC = self._stack_xc(X_tr, C_tr)
         is_binary = self.task == "classification"
         device = self.device if (self.device == "cpu" or torch.cuda.is_available()) else "cpu"
 
-        # Seed-diversified bagging with subsampling for context-limit robustness
+        # Seed-diversified bagging with a version-aware context cap.
         n = len(Y_tr)
-        n_fit = min(n, self.tabpfn_subsample)
-        rng = np.random.default_rng(0)
+        n_fit, tabpfn_meta = resolve_tabpfn_subsample(n, self.tabpfn_subsample)
         members = []
         for m in range(self.tabpfn_n_members):
             rng_m = np.random.default_rng(1000 + m)
@@ -390,6 +391,11 @@ class DeepMixSOTA:
             model.fit(XC[idx], y_fit)
             members.append(model)
         self._tabpfn_members = members
+        self._tabpfn_metadata = {
+            **tabpfn_meta,
+            "n_members": int(self.tabpfn_n_members),
+            "device": str(device),
+        }
 
     def _tabpfn_predict(self, X, C=None):
         XC = self._stack_xc(X, C)
@@ -807,12 +813,15 @@ class DeepMixSOTA:
           non-linearity without TabPFN's boundary bias. Requires sklearn
           ``GaussianProcessRegressor``; cost is O(n³) so we subsample n≤800.
 
-        * ``"sensitivity_union"`` — conservative reporting estimator that
-          combines the deployed-predictor ψ and qgcomp ψ intervals. The point
-          estimate is the median of available estimates and the interval is
-          the union of their 95% intervals. This is intentionally wider and
-          should be used for manuscript sensitivity reporting, not as a claim
-          of nominal frequentist calibration.
+        * ``"sensitivity_union"`` — backwards-compatible sensitivity estimator
+          that combines the deployed-predictor ψ and qgcomp ψ intervals.
+
+        * ``"conservative_union"`` — manuscript-oriented reporting estimator
+          that combines TabPFN, qgcomp, and BKMR-proxy intervals when available.
+          The point estimate is the median of available estimates and the
+          interval is the union of their 95% intervals. This is intentionally
+          wider and should be used for sensitivity reporting, not as a claim of
+          nominal frequentist calibration unless recovery studies verify it.
 
         Uncertainty: cluster-bootstrap over rows (default 200 resamples).
         """
@@ -826,9 +835,12 @@ class DeepMixSOTA:
         n, p = X.shape
         delta = np.full(p, delta_quantile, dtype=np.float32)
 
-        if estimator == "sensitivity_union":
+        if estimator in {"sensitivity_union", "conservative_union"}:
+            sub_estimators = ["tabpfn", "qgcomp"]
+            if estimator == "conservative_union":
+                sub_estimators.append("bkmr_proxy")
             components = {}
-            for sub_estimator in ("tabpfn", "qgcomp"):
+            for sub_estimator in sub_estimators:
                 try:
                     components[sub_estimator] = self.mixture_effect_psi(
                         X,
@@ -845,7 +857,7 @@ class DeepMixSOTA:
                     }
             valid = [v for v in components.values() if "psi_hat" in v]
             if not valid:
-                raise RuntimeError("sensitivity_union failed: no component ψ estimator succeeded")
+                raise RuntimeError(f"{estimator} failed: no component ψ estimator succeeded")
             psi_values = np.asarray([float(v["psi_hat"]) for v in valid], dtype=float)
             ci_lows = np.asarray([float(v["ci_low"]) for v in valid], dtype=float)
             ci_highs = np.asarray([float(v["ci_high"]) for v in valid], dtype=float)
@@ -855,10 +867,11 @@ class DeepMixSOTA:
                 "ci_high": float(np.max(ci_highs)),
                 "delta_quantile": float(delta_quantile),
                 "estimator": estimator,
-                "predictor": "sensitivity_union",
+                "predictor": estimator,
                 "warning": (
-                    "Conservative union of TabPFN and qgcomp ψ intervals; "
-                    "use as sensitivity evidence, not nominal calibration."
+                    "Union of component ψ intervals; use as sensitivity "
+                    "evidence, not nominal calibration unless recovery studies "
+                    "verify coverage."
                 ),
                 "n": int(n),
                 "n_bootstrap": int(n_bootstrap),
@@ -890,7 +903,8 @@ class DeepMixSOTA:
             if estimator != "tabpfn":
                 raise ValueError(
                     "estimator must be 'tabpfn', 'qgcomp', 'bkmr_proxy', "
-                    f"or 'sensitivity_union'; got {estimator!r}"
+                    "'sensitivity_union', or 'conservative_union'; "
+                    f"got {estimator!r}"
                 )
 
             def _f(Xq, Cq):
@@ -1064,7 +1078,7 @@ class DeepMixSOTA:
         dose_response_bootstrap: int = 100,
         interaction_grid_size: int = 8,
         max_interaction_candidates: int = 20,
-        psi_estimators: tuple[str, ...] = ("tabpfn", "qgcomp", "sensitivity_union"),
+        psi_estimators: tuple[str, ...] = ("tabpfn", "qgcomp", "conservative_union"),
         psi_delta_quantile: float = 0.1,
         psi_bootstrap: int = 200,
         seed: int = 0,
@@ -1211,7 +1225,7 @@ class DeepMixSOTA:
         limitations.extend(
             [
                 "Dose-response and pair cards describe the fitted predictive surface; they are not causal effects.",
-                "TabPFN-based psi can be biased under simultaneous exposure shifts; compare qgcomp or bkmr_proxy sensitivity estimates before making psi-calibration claims.",
+                "TabPFN-based psi can be biased under simultaneous exposure shifts; compare qgcomp, bkmr_proxy, or conservative_union sensitivity estimates before making psi-calibration claims.",
                 "Real observational cohorts require explicit LOD, missingness, survey-weight, and causal-design caveats.",
             ]
         )
@@ -1236,6 +1250,7 @@ class DeepMixSOTA:
                 "n_permutations": int(n_permutations) if Y is not None else 0,
                 "psi_estimators": list(psi_estimators),
                 "max_interaction_candidates": int(max_interaction_candidates),
+                "tabpfn": dict(getattr(self, "_tabpfn_metadata", {})),
             },
             "raw": {
                 "weights": weights,

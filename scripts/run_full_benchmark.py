@@ -270,12 +270,19 @@ def run_deepmix_ens(data, *, epochs, device, n_members, seed):
     }
 
 
-def run_baseline(name, data, device):
+def run_baseline(name, data, device, tabpfn_subsample="auto"):
     tr, te = data["train"], data["test"]
     active = data["truth"].get("active_idx", None) if "truth" in data else None
     p = tr["X"].shape[1]
     t0 = time.time()
-    r = fit_baseline(name, tr["X"], tr["y"], tr["C"], device=device)
+    r = fit_baseline(
+        name,
+        tr["X"],
+        tr["y"],
+        tr["C"],
+        device=device,
+        tabpfn_subsample=tabpfn_subsample,
+    )
     elapsed = time.time() - t0
     yhat = r.predict_fn(te["X"], te["C"])
     reg = regression_metrics(te["y"], yhat)
@@ -283,7 +290,10 @@ def run_baseline(name, data, device):
         sel = selection_metrics(active, pred_selected=r.selected, importance=r.importance, p=p)
     else:
         sel = {"f1": float("nan"), "auroc_selection": float("nan"), "sensitivity": float("nan"), "specificity": float("nan")}
-    return {"name": name, "prediction": reg, "selection": sel, "compute": {"train_time_sec": elapsed}}
+    out = {"name": name, "prediction": reg, "selection": sel, "compute": {"train_time_sec": elapsed}}
+    if getattr(r, "metadata", None):
+        out["metadata"] = r.metadata
+    return out
 
 
 def run_deepmix_v4(data, *, epochs, device, n_members, seed):
@@ -339,7 +349,7 @@ def run_deepmix_v4(data, *, epochs, device, n_members, seed):
     }
 
 
-def run_deepmix_icl(data, *, epochs, device, n_members, seed):
+def run_deepmix_icl(data, *, epochs, device, n_members, seed, tabpfn_subsample="auto"):
     """DeepMix-ICL: TabPFN predictor + DeepMix interpretability head."""
     from deepmix.api import DeepMixSOTA
 
@@ -358,7 +368,7 @@ def run_deepmix_icl(data, *, epochs, device, n_members, seed):
         task=task,
         backend="tabpfn_hybrid",
         tabpfn_n_members=3,
-        tabpfn_subsample=8000,
+        tabpfn_subsample=tabpfn_subsample,
         trainer_kwargs=dict(
             early_stopping_patience=15,
             amp=(device == "cuda"),
@@ -391,10 +401,11 @@ def run_deepmix_icl(data, *, epochs, device, n_members, seed):
         "prediction": reg,
         "selection": sel,
         "compute": {"train_time_sec": elapsed, "n_members": n_members},
+        "metadata": {"tabpfn": dict(getattr(sota, "_tabpfn_metadata", {}))},
     }
 
 
-def eval_method(method, data, *, epochs, device, n_members, seed):
+def eval_method(method, data, *, epochs, device, n_members, seed, tabpfn_subsample="auto"):
     if method == "deepmix_v3":
         return run_deepmix_single(data, epochs=epochs, device=device, seed=seed)
     if method == "deepmix_ens":
@@ -402,9 +413,16 @@ def eval_method(method, data, *, epochs, device, n_members, seed):
     if method == "deepmix_v4":
         return run_deepmix_v4(data, epochs=epochs, device=device, n_members=n_members, seed=seed)
     if method == "deepmix_icl":
-        return run_deepmix_icl(data, epochs=epochs, device=device, n_members=n_members, seed=seed)
+        return run_deepmix_icl(
+            data,
+            epochs=epochs,
+            device=device,
+            n_members=n_members,
+            seed=seed,
+            tabpfn_subsample=tabpfn_subsample,
+        )
     seed_everything(seed)
-    return run_baseline(method, data, device=device)
+    return run_baseline(method, data, device=device, tabpfn_subsample=tabpfn_subsample)
 
 
 def build_tabular_data(name, seed):
@@ -480,6 +498,15 @@ def main():
     p.add_argument("--epochs", type=int, default=250)
     p.add_argument("--n-members", type=int, default=5)
     p.add_argument("--device", default="cuda")
+    p.add_argument(
+        "--tabpfn-subsample",
+        default="auto",
+        help=(
+            "TabPFN context cap for bare TabPFN and DeepMix-ICL. Use 'auto' "
+            "for the installed-version cap, a positive integer for an explicit "
+            "cap, or 0 for all rows."
+        ),
+    )
     p.add_argument("--out", default="results/full_bench")
     p.add_argument(
         "--resume",
@@ -554,8 +581,15 @@ def main():
                 continue
             t0 = time.time()
             try:
-                r = eval_method(method, data, epochs=args.epochs, device=args.device,
-                                n_members=args.n_members, seed=seed)
+                r = eval_method(
+                    method,
+                    data,
+                    epochs=args.epochs,
+                    device=args.device,
+                    n_members=args.n_members,
+                    seed=seed,
+                    tabpfn_subsample=args.tabpfn_subsample,
+                )
                 r["suite"] = suite
                 r["dataset"] = name
                 r["seed"] = seed

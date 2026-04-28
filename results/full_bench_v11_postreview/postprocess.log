@@ -1,0 +1,607 @@
+[2026-04-27T06:04:47+00:00] waiting: 17/6400 evaluations processed
+[2026-04-27T06:09:47+00:00] waiting: 52/6400 evaluations processed
+[2026-04-27T06:14:47+00:00] waiting: 113/6400 evaluations processed
+[2026-04-27T06:19:47+00:00] waiting: 148/6400 evaluations processed
+[2026-04-27T06:24:47+00:00] waiting: 191/6400 evaluations processed
+[2026-04-27T06:29:47+00:00] waiting: 244/6400 evaluations processed
+[2026-04-27T06:34:47+00:00] waiting: 286/6400 evaluations processed
+[2026-04-27T06:39:47+00:00] waiting: 340/6400 evaluations processed
+[2026-04-27T06:44:47+00:00] waiting: 372/6400 evaluations processed
+[2026-04-27T06:49:47+00:00] waiting: 414/6400 evaluations processed
+[2026-04-27T06:54:47+00:00] waiting: 468/6400 evaluations processed
+[2026-04-27T06:59:47+00:00] waiting: 502/6400 evaluations processed
+[2026-04-27T07:04:47+00:00] waiting: 542/6400 evaluations processed
+[2026-04-27T07:09:47+00:00] waiting: 596/6400 evaluations processed
+[2026-04-27T07:14:47+00:00] waiting: 630/6400 evaluations processed
+[2026-04-27T07:19:47+00:00] waiting: 694/6400 evaluations processed
+[2026-04-27T07:24:47+00:00] waiting: 732/6400 evaluations processed
+[2026-04-27T07:29:47+00:00] waiting: 732/6400 evaluations processed
+[2026-04-27T07:34:47+00:00] waiting: 758/6400 evaluations processed
+[2026-04-27T07:39:47+00:00] waiting: 820/6400 evaluations processed
+[2026-04-27T07:44:47+00:00] waiting: 862/6400 evaluations processed
+[2026-04-27T07:49:47+00:00] waiting: 918/6400 evaluations processed
+[2026-04-27T07:54:47+00:00] waiting: 977/6400 evaluations processed
+[2026-04-27T07:59:47+00:00] waiting: 1009/6400 evaluations processed
+[2026-04-27T08:04:47+00:00] waiting: 1044/6400 evaluations processed
+[2026-04-27T08:09:47+00:00] waiting: 1076/6400 evaluations processed
+[2026-04-27T08:14:47+00:00] waiting: 1109/6400 evaluations processed
+[2026-04-27T08:19:47+00:00] waiting: 1140/6400 evaluations processed
+[2026-04-27T08:24:47+00:00] waiting: 1174/6400 evaluations processed
+[2026-04-27T08:29:47+00:00] waiting: 1206/6400 evaluations processed
+[2026-04-27T08:34:47+00:00] waiting: 1238/6400 evaluations processed
+[2026-04-27T08:39:47+00:00] waiting: 1278/6400 evaluations processed
+[2026-04-27T08:44:47+00:00] waiting: 1308/6400 evaluations processed
+[2026-04-27T08:49:47+00:00] waiting: 1334/6400 evaluations processed
+[2026-04-27T08:54:47+00:00] waiting: 1366/6400 evaluations processed
+[2026-04-27T08:59:47+00:00] waiting: 1396/6400 evaluations processed
+[2026-04-27T09:04:47+00:00] waiting: 1428/6400 evaluations processed
+[2026-04-27T09:09:47+00:00] waiting: 1438/6400 evaluations processed
+[2026-04-27T09:14:47+00:00] waiting: 1468/6400 evaluations processed
+[2026-04-27T09:19:47+00:00] waiting: 1496/6400 evaluations processed
+[2026-04-27T09:24:47+00:00] waiting: 1526/6400 evaluations processed
+[2026-04-27T09:29:47+00:00] waiting: 1558/6400 evaluations processed
+[2026-04-27T09:34:47+00:00] waiting: 1590/6400 evaluations processed
+[2026-04-27T09:39:47+00:00] waiting: 1642/6400 evaluations processed
+[2026-04-27T09:44:47+00:00] waiting: 1782/6400 evaluations processed
+[2026-04-27T09:49:47+00:00] waiting: 1919/6400 evaluations processed
+[2026-04-27T09:54:47+00:00] waiting: 1972/6400 evaluations processed
+[2026-04-27T09:59:47+00:00] waiting: 2014/6400 evaluations processed
+[2026-04-27T10:04:47+00:00] waiting: 2068/6400 evaluations processed
+[2026-04-27T10:09:47+00:00] waiting: 2102/6400 evaluations processed
+[2026-04-27T10:14:47+00:00] waiting: 2142/6400 evaluations processed
+[2026-04-27T10:19:47+00:00] waiting: 2196/6400 evaluations processed
+[2026-04-27T10:24:47+00:00] waiting: 2230/6400 evaluations processed
+[2026-04-27T10:29:47+00:00] waiting: 2268/6400 evaluations processed
+[2026-04-27T10:34:47+00:00] waiting: 2263/6400 evaluations processed
+[2026-04-27T10:39:47+00:00] waiting: 2270/6400 evaluations processed
+[2026-04-27T10:44:47+00:00] waiting: 2300/6400 evaluations processed
+[2026-04-27T10:49:47+00:00] waiting: 2302/6400 evaluations processed
+[2026-04-27T10:54:47+00:00] waiting: 2333/6400 evaluations processed
+[2026-04-27T10:59:47+00:00] waiting: 2334/6400 evaluations processed
+[2026-04-27T11:04:47+00:00] waiting: 2365/6400 evaluations processed
+[2026-04-27T11:09:47+00:00] waiting: 2367/6400 evaluations processed
+[2026-04-27T11:14:47+00:00] waiting: 2397/6400 evaluations processed
+[2026-04-27T11:19:47+00:00] waiting: 2399/6400 evaluations processed
+[2026-04-27T11:24:47+00:00] waiting: 2430/6400 evaluations processed
+[2026-04-27T11:29:47+00:00] waiting: 2442/6400 evaluations processed
+[2026-04-27T11:34:47+00:00] waiting: 2462/6400 evaluations processed
+[2026-04-27T11:39:47+00:00] waiting: 2481/6400 evaluations processed
+[2026-04-27T11:44:47+00:00] waiting: 2494/6400 evaluations processed
+[2026-04-27T11:49:47+00:00] waiting: 2519/6400 evaluations processed
+[2026-04-27T11:54:47+00:00] waiting: 2526/6400 evaluations processed
+[2026-04-27T11:59:47+00:00] waiting: 2555/6400 evaluations processed
+[2026-04-27T12:04:47+00:00] waiting: 2558/6400 evaluations processed
+[2026-04-27T12:09:47+00:00] waiting: 2623/6400 evaluations processed
+[2026-04-27T12:14:47+00:00] waiting: 2751/6400 evaluations processed
+[2026-04-27T12:19:47+00:00] waiting: 2878/6400 evaluations processed
+[2026-04-27T12:24:47+00:00] waiting: 2964/6400 evaluations processed
+[2026-04-27T12:29:47+00:00] waiting: 3038/6400 evaluations processed
+[2026-04-27T12:34:47+00:00] waiting: 3102/6400 evaluations processed
+[2026-04-27T12:39:47+00:00] waiting: 3188/6400 evaluations processed
+[2026-04-27T12:44:47+00:00] waiting: 3262/6400 evaluations processed
+[2026-04-27T12:49:47+00:00] waiting: 3326/6400 evaluations processed
+[2026-04-27T12:54:47+00:00] waiting: 3390/6400 evaluations processed
+[2026-04-27T12:59:47+00:00] waiting: 3454/6400 evaluations processed
+[2026-04-27T13:04:47+00:00] waiting: 3517/6400 evaluations processed
+[2026-04-27T13:09:47+00:00] waiting: 3582/6400 evaluations processed
+[2026-04-27T13:14:47+00:00] waiting: 3678/6400 evaluations processed
+[2026-04-27T13:19:47+00:00] waiting: 3774/6400 evaluations processed
+[2026-04-27T13:24:47+00:00] waiting: 3863/6400 evaluations processed
+[2026-04-27T13:29:47+00:00] waiting: 3956/6400 evaluations processed
+[2026-04-27T13:34:47+00:00] waiting: 4052/6400 evaluations processed
+[2026-04-27T13:39:47+00:00] waiting: 4145/6400 evaluations processed
+[2026-04-27T13:44:47+00:00] waiting: 4246/6400 evaluations processed
+[2026-04-27T13:49:47+00:00] waiting: 4350/6400 evaluations processed
+[2026-04-27T13:54:47+00:00] waiting: 4446/6400 evaluations processed
+[2026-04-27T13:59:47+00:00] waiting: 4503/6400 evaluations processed
+[2026-04-27T14:04:47+00:00] waiting: 4534/6400 evaluations processed
+[2026-04-27T14:09:47+00:00] waiting: 4568/6400 evaluations processed
+[2026-04-27T14:14:47+00:00] waiting: 4602/6400 evaluations processed
+[2026-04-27T14:19:47+00:00] waiting: 4632/6400 evaluations processed
+[2026-04-27T14:24:47+00:00] waiting: 4662/6400 evaluations processed
+[2026-04-27T14:29:47+00:00] waiting: 4701/6400 evaluations processed
+[2026-04-27T14:34:47+00:00] waiting: 4734/6400 evaluations processed
+[2026-04-27T14:39:47+00:00] waiting: 4766/6400 evaluations processed
+[2026-04-27T14:44:47+00:00] waiting: 4798/6400 evaluations processed
+[2026-04-27T14:49:47+00:00] waiting: 4830/6400 evaluations processed
+[2026-04-27T14:54:47+00:00] waiting: 4863/6400 evaluations processed
+[2026-04-27T14:59:47+00:00] waiting: 4895/6400 evaluations processed
+[2026-04-27T15:04:47+00:00] waiting: 4945/6400 evaluations processed
+[2026-04-27T15:09:47+00:00] waiting: 4980/6400 evaluations processed
+[2026-04-27T15:14:47+00:00] waiting: 5012/6400 evaluations processed
+[2026-04-27T15:19:47+00:00] waiting: 5044/6400 evaluations processed
+[2026-04-27T15:24:47+00:00] waiting: 5076/6400 evaluations processed
+[2026-04-27T15:29:47+00:00] waiting: 5108/6400 evaluations processed
+[2026-04-27T15:34:47+00:00] waiting: 5140/6400 evaluations processed
+[2026-04-27T15:39:47+00:00] waiting: 5172/6400 evaluations processed
+[2026-04-27T15:44:47+00:00] waiting: 5204/6400 evaluations processed
+[2026-04-27T15:49:47+00:00] waiting: 5238/6400 evaluations processed
+[2026-04-27T15:54:47+00:00] waiting: 5277/6400 evaluations processed
+[2026-04-27T15:59:47+00:00] waiting: 5310/6400 evaluations processed
+[2026-04-27T16:04:47+00:00] waiting: 5342/6400 evaluations processed
+[2026-04-27T16:09:47+00:00] waiting: 5375/6400 evaluations processed
+[2026-04-27T16:14:47+00:00] waiting: 5407/6400 evaluations processed
+[2026-04-27T16:19:47+00:00] waiting: 5439/6400 evaluations processed
+[2026-04-27T16:24:47+00:00] waiting: 5471/6400 evaluations processed
+[2026-04-27T16:29:47+00:00] waiting: 5503/6400 evaluations processed
+[2026-04-27T16:34:47+00:00] waiting: 5553/6400 evaluations processed
+[2026-04-27T16:39:47+00:00] waiting: 5585/6400 evaluations processed
+[2026-04-27T16:44:47+00:00] waiting: 5620/6400 evaluations processed
+[2026-04-27T16:49:47+00:00] waiting: 5639/6400 evaluations processed
+[2026-04-27T16:54:47+00:00] waiting: 5663/6400 evaluations processed
+[2026-04-27T16:59:47+00:00] waiting: 5710/6400 evaluations processed
+[2026-04-27T17:04:47+00:00] waiting: 5730/6400 evaluations processed
+[2026-04-27T17:09:47+00:00] waiting: 5777/6400 evaluations processed
+[2026-04-27T17:14:47+00:00] waiting: 5812/6400 evaluations processed
+[2026-04-27T17:19:47+00:00] waiting: 5844/6400 evaluations processed
+[2026-04-27T17:24:47+00:00] waiting: 5878/6400 evaluations processed
+[2026-04-27T17:29:47+00:00] waiting: 5912/6400 evaluations processed
+[2026-04-27T17:34:47+00:00] waiting: 5947/6400 evaluations processed
+[2026-04-27T17:39:47+00:00] waiting: 5982/6400 evaluations processed
+[2026-04-27T17:44:47+00:00] waiting: 6014/6400 evaluations processed
+[2026-04-27T17:49:47+00:00] waiting: 6046/6400 evaluations processed
+[2026-04-27T17:54:47+00:00] waiting: 6078/6400 evaluations processed
+[2026-04-27T17:59:47+00:00] waiting: 6111/6400 evaluations processed
+[2026-04-27T18:04:47+00:00] waiting: 6143/6400 evaluations processed
+[2026-04-27T18:09:47+00:00] waiting: 6175/6400 evaluations processed
+[2026-04-27T18:14:47+00:00] waiting: 6225/6400 evaluations processed
+[2026-04-27T18:19:47+00:00] waiting: 6257/6400 evaluations processed
+[2026-04-27T18:24:47+00:00] waiting: 6292/6400 evaluations processed
+[2026-04-27T18:29:47+00:00] waiting: 6321/6400 evaluations processed
+[2026-04-27T18:34:47+00:00] waiting: 6346/6400 evaluations processed
+[2026-04-27T18:39:47+00:00] waiting: 6367/6400 evaluations processed
+[2026-04-27T18:44:47+00:00] RUN /home/keunsoo/miniforge3/bin/python scripts/summarize_full_bench.py --in results/full_bench_v11_postreview
+Loaded 6400 evaluations
+# DeepMix Full Benchmark — Final Report
+
+Methods compared per dataset: up to 32  |  Datasets: 20
+
+## nhanes_like / easy
+
+| # | Method | RMSE ± std | R² | AUROC-sel | F1-sel | Time (s) |
+|--:|--------|-----------:|---:|----------:|-------:|---------:|
+| 1 | bkmr_r | 0.999 ± 0.047 | +0.700 | 1.000 | 1.000 | 93.8 |
+| 2 | bkmr | 1.000 ± 0.050 | +0.700 | 1.000 | 0.889 | 21.5 |
+| 3 | tabpfn | 1.004 ± 0.045 | +0.697 | 1.000 | 0.889 | 3.7 |
+| 4 | deepmix_icl ⭐ | 1.006 ± 0.046 | +0.696 | 0.984 | 0.943 | 14.3 |
+| 5 | mlp | 1.045 ± 0.052 | +0.673 | 1.000 | 0.889 | 0.3 |
+| 6 | catboost | 1.084 ± 0.084 | +0.653 | 1.000 | 0.889 | 0.3 |
+| 7 | deepmix_ens ⭐ | 1.088 ± 0.073 | +0.649 | 0.963 | 0.919 | 33.6 |
+| 8 | deepmix_v3 ⭐ | 1.113 ± 0.075 | +0.633 | 0.841 | 0.859 | 6.9 |
+| 9 | bart | 1.113 ± 0.084 | +0.635 | 0.997 | 0.889 | 0.2 |
+| 10 | xgboost | 1.127 ± 0.083 | +0.625 | 1.000 | 0.889 | 0.1 |
+| 11 | super_learner | 1.128 ± 0.091 | +0.625 | 1.000 | 0.889 | 2.0 |
+| 12 | lightgbm | 1.130 ± 0.077 | +0.621 | 0.956 | 0.800 | 0.6 |
+| 13 | ft_transformer | 1.145 ± 0.079 | +0.610 | 1.000 | 0.889 | 1.2 |
+| 14 | svr | 1.154 ± 0.113 | +0.610 | 1.000 | 0.889 | 0.2 |
+| 15 | random_forest | 1.165 ± 0.097 | +0.601 | 1.000 | 0.889 | 0.4 |
+| 16 | dml | 1.166 ± 0.098 | +0.601 | 1.000 | 0.889 | 2.3 |
+| 17 | gam | 1.262 ± 0.085 | +0.525 | 0.981 | 0.867 | 0.4 |
+| 18 | decision_tree | 1.367 ± 0.117 | +0.448 | 1.000 | 0.889 | 0.0 |
+| 19 | krr_bkmr | 1.422 ± 0.156 | +0.410 | 0.991 | 0.867 | 0.3 |
+| 20 | adaptive_lasso | 1.441 ± 0.148 | +0.392 | 1.000 | 0.836 | 0.0 |
+| 21 | ols | 1.442 ± 0.149 | +0.391 | 1.000 | 0.889 | 0.0 |
+| 22 | pls | 1.443 ± 0.149 | +0.391 | 0.997 | 0.889 | 0.0 |
+| 23 | lasso | 1.443 ± 0.150 | +0.391 | 1.000 | 0.683 | 0.0 |
+| 24 | elastic_net | 1.443 ± 0.150 | +0.391 | 1.000 | 0.677 | 0.0 |
+| 25 | qgcomp_r | 1.517 ± 0.175 | +0.330 | 0.500 | 0.500 | 0.2 |
+| 26 | qgcomp | 1.517 ± 0.175 | +0.330 | 1.000 | 0.889 | 0.0 |
+| 27 | pcr | 1.531 ± 0.163 | +0.315 | 0.750 | 0.600 | 0.0 |
+| 28 | e
+...
+
+Saved: results/full_bench_v11_postreview/SUMMARY.md
+[2026-04-27T18:44:47+00:00] RUN /home/keunsoo/miniforge3/bin/python scripts/paired_stats.py --in results/full_bench_v11_postreview --reference deepmix_icl --alpha 0.05
+Loaded 6400 rows from results/full_bench_v11_postreview/results.json
+Methods: 32
+
+Friedman: F = 4291.76, p = 0.000e+00, k_tasks = 200
+
+=== Per-method RMSE summary ===
+Method                  n       mean      std     median
+tabpfn                200      7.852   14.045      1.141
+deepmix_icl           200      7.902   14.081      1.181
+super_learner         200      8.080   14.119      1.790
+catboost              200      8.216   14.720      1.673
+bart                  200      8.295   14.343      1.881
+random_forest         200      8.368   14.543      1.874
+dml                   200      8.371   14.536      1.889
+xgboost               200      8.427   15.249      1.713
+lightgbm              200      8.487   15.398      1.534
+deepmix_v3            200      8.607   14.603      1.999
+deepmix_ens           200      8.642   14.617      1.916
+gam                   200      8.667   14.559      2.168
+mlp                   200      8.679   14.484      2.108
+krr_bkmr              200      8.921   14.040      2.241
+adaptive_lasso        200      9.042   14.081      2.243
+elastic_net           200      9.043   14.076      2.246
+lasso                 200      9.043   14.078      2.244
+ols                   200      9.045   14.057      2.246
+pls                   200      9.059   14.085      2.258
+qgcomp                200      9.110   14.345      2.412
+qgcomp_r              200      9.139   14.345      2.408
+decision_tree         200      9.152   15.761      2.170
+pcr                   200      9.212   14.045      2.327
+ers                   200      9.452   14.830      2.494
+group_lasso           200      9.525   14.136      2.666
+svr                   200      9.641   17.052      2.149
+bkmr_r                200     10.095   18.270      2.085
+bkmr                  200     10.279   18.357      2.117
+sparse_group_lasso    200     10.348   15.726      2.760
+ft_transformer        200     11.768   27.380      1.980
+wqs_r                 200     20.556   39.404      2.642
+wqs                   200     34.596   53.870      2.571
+
+=== Rank variance per method (seed robustness) ===
+Method                mean_rank  overall_std  within_ds_std
+tabpfn                     1.95        1.655          0.718
+deepmix_icl                2.85        2.099          0.990
+catboost                   6.44        4.082          1.942
+super_learner              6.76        2.881          1.385
+bart                       7.50        3.711          1.588
+deepmix_ens                9.90        4.872          3.178
+random_forest             10.14        3.868          1.718
+xgboost                   10.24        6.166          2.395
+dml                       10.51        3.822          1.956
+mlp                       10.99        5.900          2.424
+lightgbm                  11.29        6.656          2.581
+deepmix_v3                12.00        3.709          2.506
+ft_transformer            12.29        6.325          2.669
+gam                       15.39        6.607          2.900
+svr                       15.96        5.079          2.261
+
+=== Win counts per (dataset, seed) ===
+Method                wins    rate               95% CI
+tabpfn                 118 59.00% [52.08%, 65.58%]
+deepmix_icl             27 13.50% [9.45%, 18.93%]
+bkmr_r                  19  9.50% [6.17%, 14.36%]
+bkmr                    12  6.00% [3.47%, 10.19%]
+catboost                 4  2.00% [0.78%, 5.03%]
+xgboost                  4  2.00% [0.78%, 5.03%]
+super_learner            3  1.50% [0.51%, 4.32%]
+qgcomp                   2  1.00% [0.27%, 3.57%]
+pcr                      2  1.00% [0.27%, 3.57%]
+lightgbm                 2  1.00% [0.27%, 3.57%]
+deepmix_v3               1  0.50% [0.09%, 2.78%]
+deepmix_ens              1  0.50% [0.09%, 2.78%]
+ft_transformer           1  0.50% [0.09%, 2.78%]
+group_lasso              1  0.50% [0.09%, 2.78%]
+pls                      1  0.50% [0.09%, 2.78%]
+random_forest            1  0.50% [0.09%, 2.78%]
+dml                      1  0.50% [0.09%, 2.78%]
+
+=== Paired Wilcoxon: deepmix_icl vs each method ===
+(p_ref_better: H_alt = 'deepmix_icl' has lower RMSE)
+Method                  n  ref_wins     Δ_mean    p_ref<   sig?
+sparse_group_lasso    200       200    -2.4466 7.181e-35    ***
+decision_tree         200       200    -1.2507 7.181e-35    ***
+wqs                   200       200   -26.6938 7.181e-35    ***
+wqs_r                 200       200   -12.6541 7.181e-35    ***
+gam                   200       200    -0.7654 7.181e-35    ***
+ft_transformer        200       197    -3.8660 8.602e-35    ***
+deepmix_v3            200       199    -0.7048 9.274e-35    ***
+svr                   200       197    -1.7397 9.849e-35    ***
+ers                   200       199    -1.5502 2.983e-34    ***
+mlp                   200       195    -0.7772 5.332e-34    ***
+random_forest         200       190    -0.4664 6.372e-34    ***
+dml                   200       190    -0.4692 6.372e-34    ***
+krr_bkmr              200       198    -1.0195 1.170e-33    ***
+deepmix_ens           200       197    -0.7407 3.281e-33    ***
+group_lasso           200       196    -1.6233 4.272e-33    ***
+qgcomp                200       198    -1.2078 6.822e-33    ***
+qgcomp_r              200       198    -1.2371 6.822e-33    ***
+adaptive_lasso        200       197    -1.1401 1.836e-32    ***
+lasso                 200       195    -1.1418 2.637e-32    ***
+elastic_net           200       196    -1.1415 3.092e-32    ***
+lightgbm              200       187    -0.5851 3.624e-32    ***
+ols                   200       196    -1.1434 3.895e-32    ***
+bart                  200       188    -0.3938 4.836e-32    ***
+pls                   200       196    -1.1577 8.352e-32    ***
+pcr                   200       195    -1.3099 2.547e-31    ***
+xgboost               200       185    -0.5256 1.050e-30    ***
+catboost              200       180    -0.3142 5.790e-30    ***
+super_learner         200       183    -0.1778 2.076e-28    ***
+bkmr                  200       171    -2.3769 3.861e-28    ***
+bkmr_r                200       167    -2.1934 5.189e-28    ***
+tabpfn                200        39    +0.0494 1.000e+00     ns
+
+Saved: results/full_bench_v11_postreview/paired_stats.json
+[2026-04-27T18:44:47+00:00] RUN /home/keunsoo/miniforge3/bin/python scripts/biostat_stats.py --in results/full_bench_v11_postreview --reference deepmix_icl
+Loaded 6400 evaluations
+Methods: 32, Datasets: 20
+Complete-case methods for Nemenyi: 32
+
+=== Nemenyi post-hoc (α=0.05, k=32, N=20) ===
+Critical difference: 11.121
+Two methods differ significantly iff |ΔmeanRank| > 11.121
+
+  # Method                  Mean rank  Δ vs best  Sig vs best
+  1 tabpfn                       1.65       0.00            —
+  2 deepmix_icl                  2.70       1.05           ns
+  3 catboost                     6.00       4.35           ns
+  4 super_learner                6.85       5.20           ns
+  5 bart                         6.95       5.30           ns
+  6 random_forest                9.55       7.90           ns
+  7 xgboost                      9.80       8.15           ns
+  8 dml                         10.45       8.80           ns
+  9 mlp                         10.45       8.80           ns
+ 10 lightgbm                    11.15       9.50           ns
+ 11 ft_transformer              11.50       9.85           ns
+ 12 deepmix_ens                 11.95      10.30           ns
+ 13 deepmix_v3                  12.00      10.35           ns
+ 14 svr                         15.60      13.95            *
+ 15 bkmr_r                      16.27      14.62            *
+ 16 gam                         16.55      14.90            *
+ 17 bkmr                        17.93      16.28            *
+ 18 krr_bkmr                    18.80      17.15            *
+ 19 ols                         19.05      17.40            *
+ 20 lasso                       19.40      17.75            *
+ 21 adaptive_lasso              19.45      17.80            *
+ 22 pls                         19.85      18.20            *
+ 23 elastic_net                 19.95      18.30            *
+ 24 decision_tree               20.05      18.40            *
+ 25 pcr                         22.85      21.20            *
+ 26 qgcomp_r                    23.10      21.45            *
+ 27 qgcomp                      23.15      21.50            *
+ 28 ers                         25.60      23.95            *
+ 29 group_lasso                 29.25      27.60            *
+ 30 sparse_group_lasso          29.90      28.25            *
+ 31 wqs                         30.02      28.38            *
+ 32 wqs_r                       30.23      28.58            *
+
+=== Bootstrap 95% CI on mean rank (cluster-bootstrap by dataset) ===
+  tabpfn                 mean_rank = 1.95 (95% CI [1.43, 2.57])
+  deepmix_icl            mean_rank = 2.85 (95% CI [2.23, 3.69])
+  catboost               mean_rank = 6.44 (95% CI [5.24, 7.90])
+  super_learner          mean_rank = 6.76 (95% CI [5.75, 7.83])
+  bart                   mean_rank = 7.50 (95% CI [6.14, 8.85])
+  random_forest          mean_rank = 10.14 (95% CI [8.83, 11.62])
+  xgboost                mean_rank = 10.24 (95% CI [8.07, 12.66])
+  dml                    mean_rank = 10.51 (95% CI [9.25, 11.92])
+  mlp                    mean_rank = 10.99 (95% CI [8.88, 13.31])
+  lightgbm               mean_rank = 11.29 (95% CI [8.86, 13.84])
+
+=== Per-dataset paired inference (deepmix_icl vs env-tox methods) ===
+Dataset                            Method              Δ RMSE%      d_z          p
+  nhanes_like/easy                 adaptive_lasso       +30.2%    -3.31     0.0000
+  nhanes_like/hard                 adaptive_lasso       +34.4%    -2.89     0.0000
+  nhanes_like/highdim              adaptive_lasso       +31.9%    -4.35     0.0000
+  nhanes_like/noisy                adaptive_lasso       +10.6%    -2.74     0.0000
+  nhanes_like/small_n              adaptive_lasso       +24.6%    -1.85     0.0001
+  nhanes_like/sparse               adaptive_lasso       +25.5%    -2.70     0.0000
+  nhanes_like/very_highdim         adaptive_lasso       +30.1%    -2.86     0.0000
+  nhanes_real/arm_circumference    adaptive_lasso        +7.2%   -10.58     0.0000
+  nhanes_real/bmi                  adaptive_lasso        +5.2%    -8.88     0.0000
+  nhanes_real/cholesterol          adaptive_lasso        +4.1%    -4.34     0.0000
+  nhanes_real/hba1c                adaptive_lasso        +2.5%    -3.84     0.0000
+  nhanes_real/waist                adaptive_lasso        +5.3%    -5.43     0.0000
+  nhanes_real/weight               adaptive_lasso        +7.1%   -11.70     0.0000
+  tabular/abalone                  adaptive_lasso        +8.9%    -2.35     0.0000
+  tabular/airfoil_self_noise       adaptive_lasso       +75.3%   -19.62     0.0000
+  tabular/california_housing       adaptive_lasso       +43.4%   -24.15     0.0000
+  tabular/concrete                 adaptive_lasso       +61.1%   -10.87     0.0000
+  tabular/diabetes                 adaptive_lasso        +0.2%    -0.12     0.3587
+  tabular/energy_efficiency        adaptive_lasso       +90.5%    -3.31     0.0000
+  tabular/wine_quality_red         adaptive_lasso        +5.4%    -2.44     0.0000
+  nhanes_like/easy                 bkmr                  -0.5%    +0.47     0.9124 ⚠️
+  nhanes_like/hard                 bkmr                  -1.0%    +0.31     0.8205 ⚠️
+  nhanes_like/highdim              bkmr                 +46.0%    -4.69     0.0000
+  nhanes_like/noisy                bkmr                  +0.8%    -0.49     0.0770
+  nhanes_like/small_n              bkmr                  -3.4%    +0.66     0.9665 ⚠️
+  nhanes_like/sparse               bkmr                  -0.2%    +0.13     0.6508 ⚠️
+  nhanes_like/very_highdim         bkmr                 +48.1%    -4.85     0.0000
+  nhanes_real/arm_circumference    bkmr                  +9.9%    -4.84     0.0000
+  nhanes_real/bmi                  bkmr                  +7.8%    -4.75     0.0000
+  nhanes_real/cholesterol          bkmr                  +6.8%    -5.43     0.0000
+  nhanes_real/hba1c                bkmr                  +2.0%    -3.35     0.0000
+  nhanes_real/waist                bkmr                 +10.2%    -4.91     0.0000
+  nhanes_real/weight               bkmr                 +10.9%    -4.05     0.0000
+  tabular/abalone                  bkmr                  +5.3%    -1.94     0.0001
+  tabular/airfoil_self_noise       bkmr                 +67.1%    -1.15     0.0027
+  tabular/california_housing       bkmr                 +29.5%   -14.85     0.0000
+  tabular/concrete                 bkmr                 +70.0%    -2.00     0.0001
+  tabular/diabetes                 bkmr                 +29.4%    -3.53     0.0000
+  tabular/energy_efficiency        bkmr                 +85.6%    -0.92     0.0086
+  tabular/wine_quality_red         bkmr                  +3.5%    -1.38     0.0009
+  nhanes_like/easy                 ers                  +34.4%    -3.42     0.0000
+  nhanes_like/hard                 ers                  +38.8%    -3.54     0.0000
+  nhanes_like/highdim              ers                  +36.9%    -4.74     0.0000
+  nhanes_like/noisy                ers                  +13.4%    -3.75     0.0000
+  nhanes_like/small_n              ers                  +27.6%    -2.77     0.0000
+  nhanes_like/sparse               ers                  +29.0%    -3.08     0.0000
+  nhanes_like/very_highdim         ers                  +36.9%    -3.94     0.0000
+  nhanes_real/arm_circumference    ers                   +7.5%    -8.66     0.0000
+  nhanes_real/bmi                  ers                   +6.1%    -7.30     0.0000
+  nhanes_real/cholesterol          ers                   +4.1%    -4.18     0.0000
+  nhanes_real/hba1c                ers                   +2.5%    -3.89     0.0000
+  nhanes_real/waist                ers                   +6.0%    -6.53     0.0000
+  nhanes_real/weight               ers                   +8.0%   -14.54     0.0000
+  tabular/abalone                  ers                  +22.4%    -8.74     0.0000
+  tabular/airfoil_self_noise       ers                  +76.0%   -24.85     0.0000
+  tabular/california_housing       ers                  +49.7%   -33.66     0.0000
+  tabular/concrete                 ers                  +64.3%   -14.88     0.0000
+  tabular/diabetes                 ers                   +8.1%    -1.57     0.0004
+  tabular/energy_efficiency        ers                  +91.9%    -4.22     0.0000
+  tabular/wine_quality_red         ers                   +7.1%    -3.19     0.0000
+  nhanes_like/easy                 gam                  +20.3%    -4.88     0.0000
+  nhanes_like/hard                 gam                  +20.1%    -4.10     0.0000
+  nhanes_like/highdim              gam                  +35.4%    -6.09     0.0000
+  nhanes_like/noisy                gam                  +12.7%    -2.36     0.0000
+  nhanes_like/small_n              gam                  +30.4%    -2.32     0.0000
+  nhanes_like/sparse               gam                  +23.1%    -4.65     0.0000
+  nhanes_like/very_highdim         gam                  +37.2%    -4.71     0.0000
+  nhanes_real/arm_circumference    gam                   +1.6%    -3.66     0.0000
+  nhanes_real/bmi                  gam                   +2.1%    -3.48     0.0000
+  nhanes_real/cholesterol          gam                   +1.9%    -4.38     0.0000
+  nhanes_real/hba1c                gam                   +1.3%    -4.56     0.0000
+  nhanes_real/waist                gam                   +2.0%    -4.45     0.0000
+  nhanes_real/weight               gam                   +1.7%    -2.95     0.0000
+  tabular/abalone                  gam                  +20.7%    -0.37     0.1362
+  tabular/airfoil_self_noise       gam                  +73.8%   -17.38     0.0000
+  tabular/california_housing       gam                  +35.2%   -13.08     0.0000
+  tabular/concrete                 gam                  +27.2%    -5.73     0.0000
+  tabular/diabetes                 gam                   +6.0%    -2.53     0.0000
+  tabular/energy_efficiency        gam                  +77.9%    -5.26     0.0000
+  tabular/wine_quality_red         gam                   +5.7%    -2.09     0.0000
+  nhanes_like/easy                 group_lasso          +46.1%    -3.44     0.0000
+  nhanes_like/hard                 group_lasso          +48.5%    -4.56     0.0000
+  nhanes_like/highdim              group_lasso          +46.0%    -4.99     0.0000
+  nhanes_like/noisy                group_lasso          +20.9%    -5.42     0.0000
+  nhanes_like/small_n              group_lasso          +38.1%    -3.72     0.0000
+  nhanes_like/sparse               group_lasso          +41.6%    -5.28     0.0000
+  nhanes_like/very_highdim         group_lasso          +48.0%    -4.95     0.0000
+  nhanes_real/arm_circumference    group_lasso          +10.4%   -16.54     0.0000
+  nhanes_real/bmi                  group_lasso           +8.2%    -9.30     0.0000
+  nhanes_real/cholesterol          group_lasso           +6.5%    -5.25     0.0000
+  nhanes_real/hba1c                group_lasso           +8.9%    -8.10     0.0000
+  nhanes_real/waist                group_lasso          +10.7%    -8.98     0.0000
+  nhanes_real/weight               group_lasso          +10.7%   -13.30     0.0000
+  tabular/abalone                  group_lasso          +24.2%    -8.95     0.0000
+  tabular/airfoil_self_noise       group_lasso          +78.9%   -13.55     0.0000
+  tabular/california_housing       group_lasso          +64.4%   -48.55     0.0000
+  tabular/concrete                 group_lasso          +64.2%   -10.58     0.0000
+  tabular/diabetes                 group_lasso           +0.3%    -0.13     0.3452
+  tabular/energy_efficiency        group_lasso          +91.7%    -4.79     0.0000
+  tabular/wine_quality_red         group_lasso          +23.5%    -5.58     0.0000
+  nhanes_like/easy                 qgcomp               +33.7%    -3.17     0.0000
+  nhanes_like/hard                 qgcomp               +37.2%    -2.82     0.0000
+  nhanes_like/highdim              qgcomp               +35.8%    -6.07     0.0000
+  nhanes_like/noisy                qgcomp               +12.2%    -3.19     0.0000
+  nhanes_like/small_n              qgcomp               +26.9%    -1.85     0.0001
+  nhanes_like/sparse               qgcomp               +26.9%    -2.96     0.0000
+  nhanes_like/very_highdim         qgcomp               +36.9%    -3.08     0.0000
+  nhanes_real/arm_circumference    qgcomp                +7.4%    -9.16     0.0000
+  nhanes_real/bmi                  qgcomp                +5.6%    -7.85     0.0000
+  nhanes_real/cholesterol          qgcomp                +3.9%    -4.39     0.0000
+  nhanes_real/hba1c                qgcomp                +2.5%    -3.96     0.0000
+  nhanes_real/waist                qgcomp                +5.8%    -6.25     0.0000
+  nhanes_real/weight               qgcomp                +7.6%   -14.59     0.0000
+  tabular/abalone                  qgcomp               +17.7%   -11.02     0.0000
+  tabular/airfoil_self_noise       qgcomp               +78.5%   -16.92     0.0000
+  tabular/california_housing       qgcomp               +48.8%   -41.99     0.0000
+  tabular/concrete                 qgcomp               +48.1%    -9.64     0.0000
+  tabular/diabetes                 qgcomp                +3.5%    -0.87     0.0115
+  tabular/energy_efficiency        qgcomp               +91.2%    -3.84     0.0000
+  tabular/wine_quality_red         qgcomp                +6.7%    -2.58     0.0000
+  nhanes_like/easy                 sparse_group_lasso     +44.2%    -3.50     0.0000
+  nhanes_like/hard                 sparse_group_lasso     +46.9%    -4.47     0.0000
+  nhanes_like/highdim              sparse_group_lasso     +43.3%    -5.53     0.0000
+  nhanes_like/noisy                sparse_group_lasso     +19.6%    -5.17     0.0000
+  nhanes_like/small_n              sparse_group_lasso     +31.8%    -2.62     0.0000
+  nhanes_like/sparse               sparse_group_lasso     +39.9%    -5.46     0.0000
+  nhanes_like/very_highdim         sparse_group_lasso     +45.6%    -4.99     0.0000
+  nhanes_real/arm_circumference    sparse_group_lasso     +10.3%   -16.38     0.0000
+  nhanes_real/bmi                  sparse_group_lasso      +8.1%    -9.22     0.0000
+  nhanes_real/cholesterol          sparse_group_lasso      +6.6%    -5.46     0.0000
+  nhanes_real/hba1c                sparse_group_lasso      +8.7%    -7.99     0.0000
+  nhanes_real/waist                sparse_group_lasso     +10.5%    -8.89     0.0000
+  nhanes_real/weight               sparse_group_lasso     +11.8%   -14.59     0.0000
+  tabular/abalone                  sparse_group_lasso     +34.5%   -15.13     0.0000
+  tabular/airfoil_self_noise       sparse_group_lasso     +82.0%   -16.73     0.0000
+  tabular/california_housing       sparse_group_lasso     +64.2%   -48.22     0.0000
+  tabular/concrete                 sparse_group_lasso     +73.4%   -15.97     0.0000
+  tabular/diabetes                 sparse_group_lasso     +14.9%    -2.47     0.0000
+  tabular/energy_efficiency        sparse_group_lasso     +94.0%   -12.30     0.0000
+  tabular/wine_quality_red         sparse_group_lasso     +21.0%    -4.99     0.0000
+  nhanes_like/easy                 wqs                  +38.1%    -3.58     0.0000
+  nhanes_like/hard                 wqs                  +41.4%    -3.85     0.0000
+  nhanes_like/highdim              wqs                  +39.3%    -5.50     0.0000
+  nhanes_like/noisy                wqs                  +15.4%    -3.54     0.0000
+  nhanes_like/small_n              wqs                  +30.2%    -2.41     0.0000
+  nhanes_like/sparse               wqs                  +29.8%    -4.14     0.0000
+  nhanes_like/very_highdim         wqs                  +38.7%    -3.61     0.0000
+  nhanes_real/arm_circumference    wqs                  +77.0%  -161.11     0.0000
+  nhanes_real/bmi                  wqs                  +62.7%   -55.27     0.0000
+  nhanes_real/cholesterol          wqs                  +78.3%  -129.75     0.0000
+  nhanes_real/hba1c                wqs                  +18.0%   -12.17     0.0000
+  nhanes_real/waist                wqs                  +82.4%  -138.79     0.0000
+  nhanes_real/weight               wqs                  +72.0%  -169.91     0.0000
+  tabular/abalone                  wqs                  +25.0%    -9.25     0.0000
+  tabular/airfoil_self_noise       wqs                  +98.9%  -286.17     0.0000
+  tabular/california_housing       wqs                  +54.1%   -39.81     0.0000
+  tabular/concrete                 wqs                  +84.6%   -32.32     0.0000
+  tabular/diabetes                 wqs                  +64.9%   -11.25     0.0000
+  tabular/energy_efficiency        wqs                  +94.5%    -7.88     0.0000
+  tabular/wine_quality_red         wqs                  +15.8%    -6.74     0.0000
+
+=== Selection F1 variance test (NHANES-like suite) ===
+  DeepMix-ICL F1 std = 0.141 (n=70)
+  BKMR F1 std       = 0.276 (n=70)
+  Ratio (BKMR/ICL)  = 1.96×
+  Levene's test: W=18.952, p=0.0000
+  → Reject H0: variances differ
+
+Saved: results/full_bench_v11_postreview/biostat_stats.json
+[2026-04-27T18:44:48+00:00] RUN /home/keunsoo/miniforge3/bin/python scripts/publication_tables.py --in results/full_bench_v11_postreview
+Written publication tables to results/full_bench_v11_postreview:
+  PUBLICATION_TABLE_1_ranking.md
+  PUBLICATION_TABLE_1_ranking.tex
+  PUBLICATION_TABLE_2_envtox.md
+  PUBLICATION_TABLE_2_envtox.tex
+  PUBLICATION_TABLE_3_per_dataset.md
+  PUBLICATION_TABLE_3_per_dataset.tex
+[2026-04-27T18:44:48+00:00] RUN /home/keunsoo/miniforge3/bin/python scripts/generate_final_report.py --in results/full_bench_v11_postreview --out results/SOTA_REPORT_V11_POSTREVIEW.md --benchmark-epochs 200 --date 2026-04-27 --display-in results/full_bench_v11_postreview --display-out results/SOTA_REPORT_V11_POSTREVIEW.md
+Saved: results/SOTA_REPORT_V11_POSTREVIEW.md
+Preview (first 60 lines):
+
+# DeepMix-ICL: Benchmark Report Synchronized to `full_bench_v11_postreview`
+
+**Date:** 2026-04-27
+**Scope:** 32 methods × 20 datasets × 10 seeds = **6400 evaluations**
+**Statistical tests:** Friedman (all methods), paired Wilcoxon signed-rank (ICL vs each), Wilson 95% CI on wins.
+
+## 1. Overall ranking (mean rank ± std across all (dataset, seed) tasks)
+
+_Mean rank below is computed at the **(dataset, seed) task level** across all 32 methods that produced a result for each task; this is the rank reported in the `paired_stats.json` `rank_variance` block. The dataset-level Nemenyi rank in Section 8 (`biostat_stats.json` → `nemenyi.mean_ranks`) and the cluster-bootstrap rank CI in `biostat_stats.json` → `bootstrap_rank_ci` use a complete-case 29-method × 20-dataset matrix, so their numerical values differ from the values in this table by aggregation, not by inconsistency._
+
+| Rank | Method | Mean rank | Rank std | Wins | Family |
+|-----:|--------|----------:|---------:|-----:|--------|
+| 1 | tabpfn | 1.95 | 1.65 | 118 | Foundation model |
+| 2 | deepmix_icl ⭐ | 2.85 | 2.10 | 27 | **DeepMix + TabPFN backbone** |
+| 3 | catboost | 6.44 | 4.08 | 4 | GBDT |
+| 4 | super_learner | 6.76 | 2.88 | 3 | Stacked ensemble |
+| 5 | bart | 7.50 | 3.71 | 0 | Tree (Bayesian) |
+| 6 | deepmix_ens ⭐ | 9.90 | 4.87 | 1 | DeepMix family |
+| 7 | random_forest | 10.14 | 3.87 | 1 | Tree ensemble |
+| 8 | xgboost | 10.24 | 6.17 | 4 | GBDT |
+| 9 | dml | 10.51 | 3.82 | 1 | Causal ML |
+| 10 | mlp | 10.99 | 5.90 | 0 | Deep tabular |
+| 11 | lightgbm | 11.29 | 6.66 | 2 | GBDT |
+| 12 | deepmix_v3 ⭐ | 12.00 | 3.71 | 1 | DeepMix family |
+| 13 | ft_transformer | 12.29 | 6.33 | 1 | Deep tabular (Transformer) |
+| 14 | gam | 15.39 | 6.61 | 0 | Smooth additive |
+| 15 | svr | 15.96 | 5.08 | 0 | Kernel (SVR) |
+| 16 | bkmr_r | 16.43 | 10.57 | 19 | — |
+| 17 | bkmr | 17.88 | 11.90 | 12 | BKMR-surrogate (GP-ARD, **not** real BKMR MCMC) |
+| 18 | krr_bkmr | 18.62 | 5.47 | 0 | Kernel |
+| 19 | lasso | 19.36 | 3.77 | 0 | Linear L1 |
+| 20 | adaptive_lasso | 19.36 | 4.08 | 0 | Linear (oracle) |
+| 21 | elastic_net | 19.55 | 3.93 | 0 | Linear EN |
+| 22 | ols | 19.73 | 3.96 | 0 | Linear |
+| 23 | decision_tree | 20.10 | 5.23 | 0 | Tree (single) |
+| 24 | pls | 20.11 | 3.91 | 1 | Exposomics (latent) |
+| 25 | pcr | 23.05 | 5.18 | 2 | PCA-regression |
+| 26 | qgcomp | 23.09 | 4.23 | 2 | Env-tox (quantile-g) |
+| 27 | qgcomp_r | 23.18 | 4.05 | 0 | — |
+| 28 | ers | 24.90 | 3.41 | 0 | Env-tox (risk-score) |
+| 29 | group_lasso | 29.03 | 5.30 | 1 | Structured sparse |
+| 30 | sparse_group_lasso | 29.49 | 1.73 | 0 | Hybrid sparse |
+| 31 | wqs | 29.66 | 2.51 | 0 | Env-tox (quantile) |
+| 32 | wqs_r | 30.21 | 1.71 | 0 | — |
+
+**Friedman test:** χ² = 4291.76, p = 0.000, k_tasks = 200 → methods are not equivalent.
+
+## 2. Paired Wilcoxon: deepmix_icl vs each competitor
+
+H_alt (one-sided): DeepMix-ICL has lower RMSE.
+
+| Competitor | n_pairs | ICL wins | Δ RMSE mean | p (ICL better) | Sig |
+|------------|--------:|---------:|------------:|---------------:|:---:|
+| sparse_group_lasso | 200 | 200 | -2.4466 | 0.0000 | *** |
+| decision_tree | 200 | 200 | -1.2507 | 0.0000 | *** |
+| wqs | 200 | 200 | -26.6938 | 0.0000 | *** |
+| wqs_r | 200 | 200 | -12.6541 | 0.0000 | *** |
+| gam | 200 | 200 | -0.7654 | 0.0000 | *** |
+| ft_transformer | 200 | 197 | -3.8660 | 0.0000 | *** |
+| deepmix_v3 | 200 | 199 | -0.7048 | 0.0000 | *** |
+[2026-04-27T18:44:48+00:00] postprocess complete: results/SOTA_REPORT_V11_POSTREVIEW.md

@@ -19,7 +19,7 @@ TabPFN requires ``SCIPY_ARRAY_API=1`` (set at import time).
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -39,9 +39,14 @@ class BaselineResult:
     importance: np.ndarray  # (p,) non-negative scores
     selected: np.ndarray  # (p,) binary
     predict_fn: Any  # callable(X, C) -> y_hat
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
-from ..utils.tabular import stack_xc as _stack_xc_shared, is_binary_task as _is_binary_shared
+from ..utils.tabular import (
+    resolve_tabpfn_subsample,
+    stack_xc as _stack_xc_shared,
+    is_binary_task as _is_binary_shared,
+)
 
 
 def _stack_xc(X: np.ndarray, C: np.ndarray | None) -> np.ndarray:
@@ -271,13 +276,19 @@ def _fit_lightgbm(X: np.ndarray, y: np.ndarray, C: np.ndarray | None) -> Baselin
 
 
 # -------------------------------------------------------------------------
-# TabPFN v2 (prior-fitted transformer; small-n large-accuracy)
+# TabPFN (prior-fitted transformer; small/medium-n large-accuracy)
 # -------------------------------------------------------------------------
 
 
-def _fit_tabpfn(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, device: str = "cuda") -> BaselineResult:
+def _fit_tabpfn(
+    X: np.ndarray,
+    y: np.ndarray,
+    C: np.ndarray | None,
+    device: str = "cuda",
+    tabpfn_subsample: int | str | None = "auto",
+) -> BaselineResult:
     """
-    TabPFN v2 by PriorLabs. Subsamples to <=10000 rows and <=500 features.
+    TabPFN by PriorLabs. Uses a version-aware context cap by default.
     Importance via gradient attribution (finite difference).
     """
     import os
@@ -289,9 +300,9 @@ def _fit_tabpfn(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, device: str 
     XC = _stack_xc(X, C)
     is_binary = _is_binary_task(y)
 
-    # TabPFN has row/feature limits; subsample conservatively
+    # TabPFN has generation-specific row limits; resolve and record the cap.
     n = len(y)
-    n_fit = min(n, 8000)
+    n_fit, tabpfn_meta = resolve_tabpfn_subsample(n, tabpfn_subsample)
     rng = np.random.default_rng(0)
     idx = rng.choice(n, size=n_fit, replace=False) if n > n_fit else np.arange(n)
 
@@ -323,7 +334,14 @@ def _fit_tabpfn(X: np.ndarray, y: np.ndarray, C: np.ndarray | None, device: str 
             return model.predict_proba(XCt)[:, 1]
         return model.predict(XCt)
 
-    return BaselineResult(name="tabpfn", model=model, importance=imp, selected=selected, predict_fn=_pred)
+    return BaselineResult(
+        name="tabpfn",
+        model=model,
+        importance=imp,
+        selected=selected,
+        predict_fn=_pred,
+        metadata={"tabpfn": tabpfn_meta},
+    )
 
 
 # -------------------------------------------------------------------------
@@ -1594,7 +1612,12 @@ BASELINE_REGISTRY: dict[str, Any] = {
     "xgboost": lambda X, y, C, **kw: _fit_xgb(X, y, C),
     "catboost": lambda X, y, C, **kw: _fit_catboost(X, y, C),
     "lightgbm": lambda X, y, C, **kw: _fit_lightgbm(X, y, C),
-    "tabpfn": lambda X, y, C, **kw: _fit_tabpfn(X, y, C, **{k: v for k, v in kw.items() if k in {"device"}}),
+    "tabpfn": lambda X, y, C, **kw: _fit_tabpfn(
+        X,
+        y,
+        C,
+        **{k: v for k, v in kw.items() if k in {"device", "tabpfn_subsample"}},
+    ),
     "dml": lambda X, y, C, **kw: _fit_dml(X, y, C),
     "super_learner": lambda X, y, C, **kw: _fit_super_learner(X, y, C),
     "group_lasso": lambda X, y, C, **kw: _fit_group_lasso(X, y, C, **{k: v for k, v in kw.items() if k in {"group_size", "alpha"}}),

@@ -84,7 +84,7 @@ def test_explain_mixture_returns_researcher_facing_schema(tmp_path) -> None:
     assert explanation["components"][0]["direction"]["label"] in {"positive", "negative", "flat"}
     assert explanation["pairs"][0]["exposures"] == ["Lead", "Cadmium"]
     assert explanation["mixture_effects"]["qgcomp"]["psi_hat"] == 0.15
-    assert "sensitivity_union" in explanation["mixture_effects"]
+    assert "conservative_union" in explanation["mixture_effects"]
     assert explanation["calibration"]["coverage_target"] == 0.9
     assert explanation["provenance"]["n_permutations"] == 7
     assert "causal effects" in " ".join(explanation["limitations"])
@@ -94,3 +94,39 @@ def test_explain_mixture_returns_researcher_facing_schema(tmp_path) -> None:
     text = out.read_text()
     assert "DeepMix Mixture Explanation" in text
     assert "Lead + Cadmium" in text
+
+
+def test_conservative_union_psi_uses_widest_available_component_interval() -> None:
+    class _StubSOTA(DeepMixSOTA):
+        def mixture_effect_psi(self, X, C=None, delta_quantile=0.1, n_bootstrap=200, seed=0, estimator="tabpfn"):
+            if estimator == "conservative_union":
+                return DeepMixSOTA.mixture_effect_psi(
+                    self,
+                    X,
+                    C,
+                    delta_quantile=delta_quantile,
+                    n_bootstrap=n_bootstrap,
+                    seed=seed,
+                    estimator=estimator,
+                )
+            mapping = {
+                "tabpfn": {"psi_hat": 0.10, "ci_low": 0.00, "ci_high": 0.20},
+                "qgcomp": {"psi_hat": 0.20, "ci_low": 0.10, "ci_high": 0.30},
+                "bkmr_proxy": {"psi_hat": 0.30, "ci_low": -0.10, "ci_high": 0.50},
+            }
+            out = dict(mapping[estimator])
+            out.update({"estimator": estimator, "n_bootstrap": n_bootstrap})
+            return out
+
+    model = _StubSOTA()
+    model._fitted = True
+
+    out = model.mixture_effect_psi(
+        np.zeros((12, 3), dtype=np.float32),
+        estimator="conservative_union",
+    )
+
+    assert out["psi_hat"] == 0.20
+    assert out["ci_low"] == -0.10
+    assert out["ci_high"] == 0.50
+    assert set(out["component_estimators"]) == {"tabpfn", "qgcomp", "bkmr_proxy"}

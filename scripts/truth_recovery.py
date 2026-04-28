@@ -77,6 +77,30 @@ def psi_deepmix_icl(X, y, C, X_te, C_te, delta: float) -> dict:
             "ci_high": psi["ci_high"], "method": "deepmix_icl"}
 
 
+def psi_deepmix_icl_conservative_union(X, y, C, X_te, C_te, delta: float) -> dict:
+    sota = DeepMixSOTA(
+        backend="tabpfn_hybrid", n_members=3, tabpfn_n_members=3,
+        epochs=60, device="cpu",
+        trainer_kwargs={"amp": False, "batch_size": min(128, len(y) // 8),
+                        "use_swa": False, "early_stopping_patience": 8},
+    )
+    sota.fit(X.astype(np.float32), y.astype(np.float32), C.astype(np.float32))
+    psi = sota.mixture_effect_psi(
+        X_te,
+        C_te,
+        delta_quantile=float(delta),
+        n_bootstrap=200,
+        estimator="conservative_union",
+    )
+    return {
+        "psi_hat": psi["psi_hat"],
+        "ci_low": psi["ci_low"],
+        "ci_high": psi["ci_high"],
+        "method": "deepmix_icl_conservative_union",
+        "component_estimators": psi.get("component_estimators", {}),
+    }
+
+
 def psi_plain_tabpfn(X, y, C, X_te, C_te, delta: float) -> dict:
     """Plain TabPFN predictor + row-bootstrap ψ (no DeepMix layer)."""
     from tabpfn import TabPFNRegressor
@@ -153,7 +177,13 @@ def run(seeds: list[int], scenarios: list[tuple[str, dict]], delta: float, out_d
             X_te, C_te = te["X"].astype(np.float32), te["C"].astype(np.float32)
             psi_true = true_psi(data, delta=delta)
 
-            for estimator in (psi_deepmix_icl, psi_plain_tabpfn, psi_qgcomp, psi_bkmr):
+            for estimator in (
+                psi_deepmix_icl,
+                psi_deepmix_icl_conservative_union,
+                psi_plain_tabpfn,
+                psi_qgcomp,
+                psi_bkmr,
+            ):
                 try:
                     r = estimator(X, y, C, X_te, C_te, delta)
                 except Exception as e:

@@ -25,6 +25,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
+import sys
 import warnings
 from collections import defaultdict
 from pathlib import Path
@@ -33,6 +35,8 @@ os.environ.setdefault("SCIPY_ARRAY_API", "1")
 warnings.filterwarnings("ignore")
 
 import numpy as np
+
+from deepmix.benchmark.metrics import selection_metrics
 
 
 def rmse(y, yhat):
@@ -66,21 +70,35 @@ def run_plain_tabpfn(X, y, C, X_te, y_te, C_te, delta=0.1):
     rng = np.random.default_rng(0)
     n_te = len(preds_te)
     boot = np.array([
-        float(np.mean(preds_shift[rng.integers(0, n_te, n_te)] -
-                      preds_te[rng.integers(0, n_te, n_te)]))
+        float(np.mean((preds_shift - preds_te)[rng.integers(0, n_te, n_te)]))
         for _ in range(100)
     ])
     return {
         "rmse": rmse(y_te, preds_te),
         "coverage": float("nan"),
         "interval_width": float("nan"),
-        "n_selected": int(p),  # no selection
+        "n_selected": 0,  # no selection claim for plain TabPFN
+        "selection_precision": float("nan"),
+        "selection_recall": float("nan"),
+        "selection_f1": float("nan"),
+        "selection_fdr": float("nan"),
         "psi_hat": psi,
         "psi_ci_width": float(np.percentile(boot, 97.5) - np.percentile(boot, 2.5)),
     }
 
 
-def run_deepmix_sota(X, y, C, X_te, y_te, C_te, *, delta: float, select_rule: str):
+def run_deepmix_sota(
+    X,
+    y,
+    C,
+    X_te,
+    y_te,
+    C_te,
+    *,
+    delta: float,
+    select_rule: str,
+    true_active=None,
+):
     """A1..A5: DeepMixSOTA in tabpfn_hybrid mode with different select rules.
 
     select_rule:
@@ -127,11 +145,26 @@ def run_deepmix_sota(X, y, C, X_te, y_te, C_te, *, delta: float, select_rule: st
         raise ValueError(f"unknown select_rule {select_rule!r}")
 
     psi = sota.mixture_effect_psi(X_te, C_te, delta_quantile=float(delta), n_bootstrap=100)
+    sel_metrics = {
+        "selection_precision": float("nan"),
+        "selection_recall": float("nan"),
+        "selection_f1": float("nan"),
+        "selection_fdr": float("nan"),
+    }
+    if true_active is not None:
+        sm = selection_metrics(true_active, pred_selected=selected, importance=gate_mean, p=p)
+        sel_metrics = {
+            "selection_precision": sm["precision"],
+            "selection_recall": sm["recall"],
+            "selection_f1": sm["f1"],
+            "selection_fdr": sm["fdr"],
+        }
     return {
         "rmse": rmse(y_te, pred_mean),
         "coverage": cov,
         "interval_width": width,
         "n_selected": int(selected.sum()),
+        **sel_metrics,
         "psi_hat": psi["psi_hat"],
         "psi_ci_width": float(psi["ci_high"] - psi["ci_low"]),
     }
@@ -157,6 +190,7 @@ def run(seeds, scenarios, delta, out_dir: Path) -> None:
             tr, te = data["train"], data["test"]
             X, y, C = tr["X"].astype(np.float32), tr["y"].astype(np.float32), tr["C"].astype(np.float32)
             X_te, y_te, C_te = te["X"].astype(np.float32), te["y"].astype(np.float32), te["C"].astype(np.float32)
+            true_active = data.get("truth", {}).get("active_idx")
             p = X.shape[1]
             print(f"\n>>> scenario={scen_name} seed={seed} n={len(y)} p={p}")
 
@@ -165,7 +199,17 @@ def run(seeds, scenarios, delta, out_dir: Path) -> None:
                     if rule == "plain":
                         r = run_plain_tabpfn(X, y, C, X_te, y_te, C_te, delta=delta)
                     else:
-                        r = run_deepmix_sota(X, y, C, X_te, y_te, C_te, delta=delta, select_rule=rule)
+                        r = run_deepmix_sota(
+                            X,
+                            y,
+                            C,
+                            X_te,
+                            y_te,
+                            C_te,
+                            delta=delta,
+                            select_rule=rule,
+                            true_active=true_active,
+                        )
                     r.update({"scenario": scen_name, "seed": seed, "ablation": name})
                     rows.append(r)
                     print(f"  {name:<22} RMSE={r['rmse']:.3f} cov={r['coverage']:.2f} "
@@ -175,14 +219,20 @@ def run(seeds, scenarios, delta, out_dir: Path) -> None:
                     print(f"  {name}: FAIL {type(e).__name__}: {str(e)[:100]}")
 
     (out_dir / "ablation_results.json").write_text(json.dumps(rows, indent=2))
+    (out_dir / "ablation_results.source").write_text(
+        "python " + " ".join(shlex.quote(arg) for arg in sys.argv) + "\n"
+    )
     # Aggregate
     agg = defaultdict(lambda: defaultdict(list))
     for r in rows:
         for k in ("rmse", "coverage", "interval_width", "n_selected",
-                  "psi_hat", "psi_ci_width"):
+                  "selection_precision", "selection_recall", "selection_f1",
+                  "selection_fdr", "psi_hat", "psi_ci_width"):
             v = r.get(k, float("nan"))
             if isinstance(v, float) and np.isfinite(v):
                 agg[r["ablation"]][k].append(v)
+            elif isinstance(v, int):
+                agg[r["ablation"]][k].append(float(v))
 
     print(f"\n=== Ablation summary (mean ± std) ===")
     head = f"{'Config':<22} {'RMSE':>12} {'coverage':>12} {'width':>10} {'n_sel':>8} {'ψ̂':>10} {'ψ_CI_w':>10}"
@@ -197,6 +247,38 @@ def run(seeds, scenarios, delta, out_dir: Path) -> None:
         print(f"{name:<22} {fmt('rmse'):>12} {fmt('coverage'):>12} "
               f"{fmt('interval_width'):>10} {fmt('n_selected'):>8} "
               f"{fmt('psi_hat'):>10} {fmt('psi_ci_width'):>10}")
+
+    lines = [
+        "# DeepMix-ICL Ablation Study",
+        "",
+        "Source command:",
+        "",
+        "```bash",
+        "python " + " ".join(shlex.quote(arg) for arg in sys.argv),
+        "```",
+        "",
+        "| Config | RMSE | Coverage | Width | n selected | Selection F1 | FDR | psi | psi CI width |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for name, _ in configs:
+        vs = agg.get(name, {})
+
+        def fmt_md(key):
+            arr = vs.get(key, [])
+            if not arr:
+                return "NA"
+            return f"{np.mean(arr):.3f} +/- {np.std(arr):.3f}"
+
+        lines.append(
+            f"| {name} | {fmt_md('rmse')} | {fmt_md('coverage')} | "
+            f"{fmt_md('interval_width')} | {fmt_md('n_selected')} | "
+            f"{fmt_md('selection_f1')} | {fmt_md('selection_fdr')} | "
+            f"{fmt_md('psi_hat')} | {fmt_md('psi_ci_width')} |"
+        )
+    (out_dir / "SUMMARY.md").write_text("\n".join(lines) + "\n")
+    (out_dir / "SUMMARY.source").write_text(
+        "python " + " ".join(shlex.quote(arg) for arg in sys.argv) + "\n"
+    )
 
 
 def main():
